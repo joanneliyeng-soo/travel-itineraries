@@ -192,8 +192,7 @@ const THEMES=[
  ['<img src="img/halloween.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Halloween on the High Seas','done','Disney Wonder, Sep 2022 · Disney Wish, Sep 2026','Sailed twice'],
  ['<img src="img/marvel-day.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Marvel Day at Sea','done','Disney Magic, Jan 2026 from Galveston','Sailed'],
  ['<img src="img/very-merrytime.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Very Merrytime','done','Disney Destiny, Nov 25–30, 2026','Aboard now'],
- ['<img src="img/pixar-day.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Pixar Day at Sea','','Five-night Disney Fantasy sailings from Port Canaveral',''],
- ['⭐','Star Wars Day at Sea','','Not on the current schedule','']];
+ ['<img src="img/pixar-day.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Pixar Day at Sea','','Five-night Disney Fantasy sailings from Port Canaveral','']];
 document.getElementById('themes').innerHTML=THEMES.map(t=>'<div class="th '+t[2]+'"><span class="ic" aria-hidden="true">'+t[0]+'</span><b>'+t[1]+'</b>'+(t[4]?'<span class="flag">'+t[4]+'</span>':'')+'<p>'+t[3]+'</p></div>').join('');
 document.getElementById('thn').textContent=THEMES.filter(t=>t[2]==='done').length+' of '+THEMES.length+(THEMES.some(t=>t[2]==='now')?' · '+THEMES.filter(t=>t[2]==='now').length+' underway':'');
 document.getElementById('is').innerHTML=ISLES.map(c=>'<span class="pen isle">'+c+'</span>').join('');
