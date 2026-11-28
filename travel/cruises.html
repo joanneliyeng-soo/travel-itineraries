@@ -67,6 +67,7 @@ h2 small{order:2;font:600 .8rem 'Karla',sans-serif;color:var(--mute);white-space
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
 .th{border-radius:12px;padding:14px;background:rgba(11,36,66,.7);border:1px dashed #2A4A70;display:grid;gap:6px;align-content:start}
 .th .ic{font-size:1.8rem;line-height:1;filter:grayscale(1);opacity:.45}
+.th .ic img{display:block;width:36px;height:36px}
 .th b{font:400 1.08rem 'DM Serif Display',Georgia,serif;color:#9DB0C8}
 .th p{margin:0;font-size:.78rem;color:var(--mute);line-height:1.4}
 .th.done{background:var(--cream);border:1px solid var(--brass);color:#2B2418}
@@ -189,7 +190,7 @@ document.getElementById('pc').innerHTML=grp(CALLS);
 
 const THEMES=[
  ['🎃','Halloween on the High Seas','done','Disney Wonder, Sep 2022 · Disney Wish, Sep 2026','Sailed twice'],
- ['🦸','Marvel Day at Sea','done','Disney Magic, Jan 2026 from Galveston','Sailed'],
+ ['<img src="img/marvel-day.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Marvel Day at Sea','done','Disney Magic, Jan 2026 from Galveston','Sailed'],
  ['🎄','Very Merrytime','done','Disney Destiny, Nov 25–30, 2026','Aboard now'],
  ['🧸','Pixar Day at Sea','','Five-night Disney Fantasy sailings from Port Canaveral',''],
  ['⭐','Star Wars Day at Sea','','Not on the current schedule','']];
