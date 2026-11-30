@@ -65,7 +65,7 @@ const VL=['Tech dining room','Themed dining room','Elegant dining room','Adults-
 const SHIPS=['Magic','Wonder','Dream','Fantasy','Wish','Treasure','Destiny','Adventure','Believe','Imagination'];
 const SAILED=['Magic','Wonder','Dream','Wish','Destiny'];
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const head='<thead><tr><th scope="col"></th>'+SHIPS.map(s=>'<th scope="col" class="'+(SAILED.includes(s)?'sailed':'')+'"><div class="ph"><img src="img/ships/'+s.toLowerCase()+'.webp" alt="" loading="lazy" decoding="async"></div><b>'+s+'</b><small>'+(SAILED.includes(s)?'Sailed ✓':'&nbsp;')+'</small></th>').join('')+'</tr></thead>';
+const head='<thead><tr><th scope="col"></th>'+SHIPS.map(s=>'<th scope="col" class="'+(SAILED.includes(s)?'sailed':'')+'"><div class="ph"><img src="img/ships/'+s.toLowerCase()+'.webp" alt="" loading="lazy" decoding="async"></div><b>'+s+'</b></th>').join('')+'</tr></thead>';
 const cell=(s,i)=>{const L=(VEN[s]||[]).filter(v=>v[0]===i);const c=SAILED.includes(s)?' s':'';
  if(!L.length)return '<td class="none'+c+'">—</td>';
  return '<td class="'+c.trim()+'">'+L.map(v=>'<div class="v"><span>'+esc(v[1])+'</span><b class="dk'+(v[2]?'':' tba')+'">D'+(v[2]||'?')+'</b></div>').join('')+'</td>'};
