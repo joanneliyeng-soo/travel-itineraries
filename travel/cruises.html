@@ -137,7 +137,7 @@ h2 small{order:2;font:600 .8rem 'Karla',sans-serif;color:var(--mute);white-space
     <div class="side">
       <div class="gauges">
         <div class="gauge"><b>7</b><span>sailings</span></div>
-        <div class="gauge"><b>21</b><span>nights at sea</span></div>
+        <div class="gauge"><b id="nts">26</b><span>nights at sea</span></div>
         <div class="gauge"><b>5</b><span>ports of call</span></div>
         <div class="gauge"><b>2 / 2</b><span>Disney islands</span></div>
       </div>
@@ -212,6 +212,7 @@ const grp=G=>G.map(g=>{const d=g[1].filter(h=>h[1]).length;return '<div class="g
 
 document.getElementById('hp').innerHTML=grp(HOME);
 document.getElementById('pc').innerHTML=grp(CALLS);
+{const n=LOG.reduce((t,r)=>t+(+(/(\d+) nights?/.exec(r[1])||[0,0])[1]),0);if(n)document.getElementById('nts').textContent=n;}
 {const all=CALLS.flatMap(g=>g[1]);document.getElementById('pcn').textContent=all.filter(h=>h[1]).length+' of '+all.length;}
 {const all=HOME.flatMap(g=>g[1]);document.getElementById('hpn').textContent=all.filter(h=>h[1]).length+' of '+all.length;}
 
