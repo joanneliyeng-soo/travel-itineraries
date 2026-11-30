@@ -61,6 +61,13 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.02 'DM Serif Display',Georgia,serif;margi
 .knot:not(.on) img{filter:grayscale(1);opacity:.35}
 
 .waves{position:absolute;left:50%;bottom:0;width:100vw;transform:translateX(-50%);height:70px}
+.waves{overflow:hidden}
+.waves .w1{animation:wv1 16s linear infinite}
+.waves .w2{animation:wv2 24s linear infinite}
+@keyframes wv1{from{transform:translateX(0)}to{transform:translateX(-720px)}}
+@keyframes wv2{from{transform:translateX(-840px)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.waves .w1,.waves .w2{animation:none}}
+
 .sea{background:var(--sea);padding:8px 0 48px}
 h2{font:400 1.5rem 'DM Serif Display',Georgia,serif;margin:30px 0 14px;display:flex;align-items:center;gap:12px}
 h2::after{content:'';flex:1;height:6px;background:repeating-linear-gradient(115deg,var(--brass-d) 0 3px,transparent 3px 7px);opacity:.7;border-radius:3px}
@@ -176,8 +183,8 @@ h2 small{order:2;font:600 .8rem 'Karla',sans-serif;color:var(--mute);white-space
     </div>
   </div>
   <svg class="waves" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 34 C120 14 240 54 360 34 S600 14 720 34 960 54 1080 34 1320 14 1440 34 V70 H0Z" fill="#123E69" opacity=".7"/>
-    <path d="M0 46 C140 28 280 62 420 46 S700 28 840 46 1120 62 1260 46 1400 34 1440 46 V70 H0Z" fill="#0F3357"/>
+    <path class="w1" d="M0 34 C120 14 240 54 360 34 S600 14 720 34 S960 54 1080 34 S1320 14 1440 34 S1680 54 1800 34 S2040 14 2160 34 S2400 54 2520 34 V70 H0Z" fill="#123E69" opacity=".7"/>
+    <path class="w2" d="M0 46 C140 28 280 62 420 46 S700 28 840 46 S1120 62 1260 46 S1540 28 1680 46 S1960 62 2100 46 S2380 28 2520 46 S2800 62 2940 46 V70 H0Z" fill="#0F3357"/>
   </svg>
 </header>
 </div>
