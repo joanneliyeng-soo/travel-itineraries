@@ -43,6 +43,16 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.02 'DM Serif Display',Georgia,serif;margi
 .knot i{width:18px;height:18px;border-radius:50%;background:#0B2442;box-shadow:inset 0 0 0 2px rgba(212,169,79,.45)}
 .knot.on i{background:var(--brass);box-shadow:0 0 0 3px rgba(212,169,79,.25)}
 .knot.on{color:var(--brass);font-weight:700}
+.club-top b{display:inline-flex;align-items:center;gap:8px;color:#F2BE45}
+.club-top .tier{width:30px;height:30px;object-fit:contain}
+.knots::before{top:13px}
+.knot i{margin:4px 0}
+.knot.t-silver{--tc:#C3C7CC}.knot.t-gold{--tc:#F2BE45}.knot.t-platinum{--tc:#B7D0DE}.knot.t-pearl{--tc:#E8A3A8}
+.knot[class*=t-]{color:var(--tc)}.knot[class*=t-]:not(.on){color:color-mix(in srgb,var(--tc) 60%,transparent)}
+.knot .lg{position:relative;z-index:1;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#0E2A4A;margin:-3px 0}
+.knot img{width:26px;height:26px;object-fit:contain}
+.knot:not(.on) img{filter:grayscale(1);opacity:.35}
+
 .waves{position:absolute;left:50%;bottom:0;width:100vw;transform:translateX(-50%);height:70px}
 .sea{background:var(--sea);padding:8px 0 48px}
 h2{font:400 1.5rem 'DM Serif Display',Georgia,serif;margin:30px 0 14px;display:flex;align-items:center;gap:12px}
@@ -153,8 +163,8 @@ h2 small{order:2;font:600 .8rem 'Karla',sans-serif;color:var(--mute);white-space
         <div class="gauge"><b>2 / 2</b><span>Disney islands</span></div>
       </div>
       <div class="club">
-        <div class="club-top"><span>Castaway Club</span><b>Gold</b></div>
-        <div class="knots"><div class="knot on"><i></i>Silver</div><div class="knot on"><i></i>Gold</div><div class="knot"><i></i>Platinum</div><div class="knot"><i></i>Pearl</div></div>
+        <div class="club-top"><span>Castaway Club</span><b><img class="tier" src="img/club/gold.webp" alt="" width="30" height="30">Gold</b></div>
+        <div class="knots"><div class="knot on t-silver"><span class="lg"><img src="img/club/silver.webp" alt="" width="26" height="26"></span>Silver</div><div class="knot on t-gold"><span class="lg"><img src="img/club/gold.webp" alt="" width="26" height="26"></span>Gold</div><div class="knot t-platinum"><span class="lg"><img src="img/club/platinum.webp" alt="" width="26" height="26"></span>Platinum</div><div class="knot t-pearl"><span class="lg"><img src="img/club/pearl.webp" alt="" width="26" height="26"></span>Pearl</div></div>
       </div>
     </div>
   </div>
