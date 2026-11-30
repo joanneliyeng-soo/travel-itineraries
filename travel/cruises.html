@@ -124,6 +124,11 @@ h2 small{order:2;font:600 .8rem 'Karla',sans-serif;color:var(--mute);white-space
 @media (max-width:680px){.grp{grid-template-columns:minmax(0,1fr)}.grp .rg{margin:0}}
 .pk{font:400 1.05rem 'DM Serif Display',Georgia,serif;color:var(--brass);margin-bottom:10px}
 .pennants{display:flex;flex-wrap:wrap;gap:8px}
+.isles{display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px}
+.isle .port{background:#1B5C8F}
+.isle .port svg{width:100%;height:100%;margin:0;animation:none}
+.isle .iv{font:700 .72rem 'Karla',sans-serif;color:var(--brass);letter-spacing:.04em}
+.isle.todo .port{filter:grayscale(1);opacity:.5}
 .rg{font:700 .68rem 'Karla',sans-serif;color:var(--mute);margin:10px 0 6px}.rg:first-child{margin-top:0}
 .pkn{font:700 .72rem 'Karla',sans-serif;color:var(--mute);margin-left:6px}
 .pen{position:relative;font-size:.82rem;font-weight:600;padding:6px 18px 6px 12px;background:var(--cream);color:#2B2418;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%)}
@@ -176,7 +181,7 @@ h2 small{order:2;font:600 .8rem 'Karla',sans-serif;color:var(--mute);white-space
 <section class="ports">
   <div><div class="pk">Home ports <span class="pkn" id="hpn"></span></div><div id="hp"></div></div>
   <div><div class="pk">Ports of call <span class="pkn" id="pcn"></span></div><div id="pc"></div></div>
-  <div><div class="pk">Disney islands</div><div class="pennants" id="is"></div></div>
+  <div><div class="pk">Disney islands</div><div class="isles" id="is"></div></div>
 </section>
 
 <div id="fieldkit" data-here="cruises" data-theme="dark"><footer><a href="index.html">← My Travel Hub</a></footer></div>
@@ -206,7 +211,9 @@ const LOG=[
  ['SEP 2022','San Diego to Cabo San Lucas · 4 nights','Disney Wonder · <img class="tic" src="img/halloween.webp" alt="" width="18" height="18">Halloween on the High Seas','2602',0,{team:[['Server','Putu','🇮🇩'],['Assistant server','Rukhshar','🇮🇳']],album:'https://photos.app.goo.gl/j82jntSeXkDEu3Xt8'}]];
 const HOME=[['US and Caribbean',[['Port Canaveral',1],['Fort Lauderdale',1],['San Diego',1],['Galveston',1],['San Juan',0],['New York',0]]],['Canada',[['Vancouver',0]]],['Europe',[['Barcelona',0],['Rome (Civitavecchia)',0],['Southampton',0]]],['Asia',[['Singapore',0],['Tokyo',0]]]];
 const CALLS=[['Bahamas and Bermuda',[['Nassau',1],['Bermuda',0]]],['Caribbean',[['Cozumel',0],['Costa Maya',0],['Grand Cayman',0],['Falmouth, Jamaica',0],['Puerto Plata',0],['St. Thomas',0],['Tortola',0],['St. Maarten',0],['St. Kitts',0],['Antigua',0],['Dominica',0],['Martinique',0],['St. Lucia',0],['Barbados',0],['Aruba',0],['Curaçao',0],['Bonaire',0]]],['Mexico and California',[['Cabo San Lucas',1],['Ensenada',1],['Catalina Island',1],['Progreso',1],['Puerto Vallarta',0],['Mazatlán',0]]],['Panama Canal and Central America',[['Cartagena, Colombia',0],['Colón',0],['Fuerte Amador',0],['Puntarenas, Costa Rica',0]]],['Alaska and British Columbia',[['Juneau',0],['Ketchikan',0],['Skagway',0],['Sitka',0],['Icy Strait Point',0],['Victoria',0],['Dawes Glacier',0],['Hubbard Glacier',0],['Tracy Arm',0],['Stikine Icecap',0]]],['New England and Canada',[['Boston',0],['Saint John',0],['Halifax',0]]],['Mediterranean',[['Palma de Mallorca',0],['Livorno',0],['Genoa',0],['Naples',0],['Messina',0],['Trieste',0],['Cagliari',0],['Ajaccio',0],['Valletta',0],['Dubrovnik',0],['Zadar',0],['Corfu',0],['Piraeus',0],['Mykonos',0],['Santorini',0],['Rhodes',0],['Chania',0]]],['Iberia and the Atlantic',[['Lisbon',0],['Funchal',0],['Ponta Delgada',0],['Gibraltar',0],['Cádiz',0],['Málaga',0],['Cartagena, Spain',0],['Vigo',0],['La Coruña',0],['Bilbao',0]]],['Northern Europe',[['Copenhagen',0],['Skagen',0],['Kristiansand',0],['Stavanger',0],['Haugesund',0],['Bergen',0],['Olden',0],['Hellesylt',0],['Ålesund',0],['Rotterdam',0],['Zeebrugge',0]]],['British Isles',[['Portland',0],['Liverpool',0],['Greenock',0],['Belfast',0],['Cobh',0]]],['Southeast Asia',[['Langkawi',0]]]];
-const ISLES=['Castaway Cay','Lookout Cay'];
+const PALM='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 80 q42 -14 84 0 V100 H8z" fill="#E9D6A6"/><path d="M46 80 Q48 52 55 40" stroke="#6B4A2A" stroke-width="4" fill="none"/><path d="M55 40 q-15 -3 -23 6 M55 40 q14 -6 23 3 M55 40 q-4 -12 -15 -14 M55 40 q11 -11 20 -9" stroke="#2F8F5B" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="74" cy="24" r="6" fill="#F3E9D2"/></svg>';
+const LIGHT='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 82 q44 -10 88 0 V100 H6z" fill="#E9D6A6"/><path d="M43 38 h14 l3 44 h-20z" fill="#F3E9D2"/><path d="M42 50 h16 v6 h-16z M41 66 h18 v6 h-18z" fill="#C8102E"/><rect x="44" y="28" width="12" height="10" fill="#F6D77A"/><path d="M41 28 h18 l-9 -9z" fill="#C8102E"/></svg>';
+const ISLES=[['Castaway Cay','Great Abaco, Bahamas',PALM],['Lookout Cay','Eleuthera, Bahamas',LIGHT]];
 
 const LOGO=['Magic','Wonder','Dream','Wish','Destiny','Fantasy','Treasure','Adventure','Believe','Imagination'];
 document.getElementById('fleet').innerHTML=FLEET.map(s=>'<div class="ship '+s[1]+'"><div class="port">'+(LOGO.includes(s[0])?'<img src="img/ships/'+s[0].toLowerCase()+'.webp" alt="" width="84" loading="lazy" decoding="async">':SHIP)+'</div><b>Disney '+s[0]+'</b>'+(s[3]?'<span class="flag">'+s[3]+'</span>':'')+'<p>'+s[2]+'</p></div>').join('');
@@ -229,7 +236,7 @@ const THEMES=[
  ['<img src="img/pixar-day.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Pixar Day at Sea','','Five-night Disney Fantasy sailings from Port Canaveral','']];
 document.getElementById('themes').innerHTML=THEMES.map(t=>'<div class="th '+t[2]+'"><span class="ic" aria-hidden="true">'+t[0]+'</span><b>'+t[1]+'</b>'+(t[4]?'<span class="flag">'+t[4]+'</span>':'')+'<p>'+t[3]+'</p></div>').join('');
 document.getElementById('thn').textContent=THEMES.filter(t=>t[2]==='done').length+' of '+THEMES.length+(THEMES.some(t=>t[2]==='now')?' · '+THEMES.filter(t=>t[2]==='now').length+' underway':'');
-document.getElementById('is').innerHTML=ISLES.map(c=>'<span class="pen isle">'+c+'</span>').join('');
+document.getElementById('is').innerHTML=ISLES.map(c=>{const n=LOG.filter(r=>r[1].includes(c[0])).length;return '<div class="ship isle'+(n?' done':' todo')+'"><div class="port">'+c[2]+'</div><b>'+c[0]+'</b><span class="iv">'+(n?n+(n>1?' visits':' visit'):'Not yet')+'</span><p>'+c[1]+'</p></div>'}).join('');
 
 /* ship's wheel: 10 spokes, one per ship */
 const st=['done','done','done','done','done','','','','',''],names=['Magic','Wonder','Dream','Wish','Destiny','Fantasy','Treasure','Adventure','Believe','Imagination'];
