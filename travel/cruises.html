@@ -101,6 +101,12 @@ h2 small{order:2;font:600 .8rem 'Karla',sans-serif;color:var(--mute);white-space
 .log .card .album:hover{transform:scale(1.1)}.log .card .album:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:6px}
 .log .card .crew small{display:block;font:600 .66rem 'Karla',sans-serif;color:#9A8257}
 @media (max-width:540px){.log{padding:0 12px 0 20px}.log li{grid-template-columns:62px minmax(0,1fr);gap:8px}.room{grid-column:2;justify-self:start;display:flex;gap:6px;align-items:baseline;min-width:0;padding:2px 8px;font-size:.85rem}}
+.vlink{display:flex;align-items:center;gap:14px;margin:26px 0 0;padding:14px 18px;border:1.5px solid var(--line);border-radius:12px;background:#0B2442;color:var(--cream);text-decoration:none}
+.vlink:hover,.vlink:focus-visible{border-color:var(--brass);outline:none}
+.vli{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--brass);color:#0B2442;font-size:1.1rem}
+.vlink b{display:block;font:400 1.2rem 'DM Serif Display',Georgia,serif}
+.vlink small{display:block;color:var(--mute);font-size:.82rem;margin-top:2px}
+.vla{margin-left:auto;color:var(--brass);font-size:1.3rem}
 .ports{display:grid;gap:26px}
 .grp{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 18px;align-items:start;padding:10px 0;border-top:1px solid rgba(212,169,79,.14)}
 .grp:first-child{border-top:0;padding-top:0}
@@ -148,6 +154,8 @@ h2 small{order:2;font:600 .8rem 'Karla',sans-serif;color:var(--mute);white-space
 <div class="sea"><div class="wrap">
 <h2>The fleet <small>5 sailed · 5 to go</small></h2>
 <section class="fleet" id="fleet"></section>
+
+<a class="vlink" href="cruise-venues.html"><span class="vli" aria-hidden="true">⚓</span><span><b>Onboard venues</b><small>Dining rooms, lounges and decks for all 10 ships, side by side</small></span><span class="vla" aria-hidden="true">→</span></a>
 
 <h2>Themed sailings <small id="thn"></small></h2>
 <section class="themes" id="themes"></section>
@@ -198,6 +206,7 @@ const card=d=>{let h='<div class="ci">';if(d.team)h+='<span class="k">🍽 Dinin
 document.getElementById('log').innerHTML=LOG.map((r,i)=>{const c=[r[4]?'now':'',r[5]?'has':''].filter(Boolean).join(' ');return '<li'+(c?' class="'+c+'"':'')+'><span class="when">'+r[0]+'</span><span><span class="rt">'+r[1]+'</span><span class="sh">'+r[2]+(r[5]?'<button type="button" class="more" aria-expanded="false" aria-controls="lc'+i+'" aria-label="Show sailing details">▾</button>':'')+'</span></span><span class="room'+(r[3]?'':' gty')+'"><small>Stateroom</small>'+(r[3]||'Guarantee')+'</span>'+(r[5]?'<div class="card" id="lc'+i+'">'+card(r[5])+'</div>':'')+'</li>'}).join('');
 document.getElementById('log').addEventListener('click',e=>{const li=e.target.closest('li.has');if(!li||e.target.closest('.card'))return;const o=li.classList.toggle('open');li.querySelector('.more').setAttribute('aria-expanded',o)});
 const grp=G=>G.map(g=>{const d=g[1].filter(h=>h[1]).length;return '<div class="grp"><div class="rg">'+g[0]+'<em>'+d+' of '+g[1].length+'</em></div><div class="pennants">'+g[1].slice().sort((a,b)=>b[1]-a[1]).map(h=>'<span class="pen'+(h[1]?'':' no')+'">'+h[0]+'</span>').join('')+'</div></div>'}).join('');
+
 document.getElementById('hp').innerHTML=grp(HOME);
 document.getElementById('pc').innerHTML=grp(CALLS);
 {const all=CALLS.flatMap(g=>g[1]);document.getElementById('pcn').textContent=all.filter(h=>h[1]).length+' of '+all.length;}

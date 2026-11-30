@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Onboard Venues · Disney Cruise Tracker</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Karla:wght@400;600;700&display=swap">
+<style>
+/* VOICE: the Cruise Tracker's bridge at night, brass on deep water
+   IDEA: a ship's deck directory placard, one column per ship
+   PICTURE: the grid itself, ship logos in portholes along the top
+   COLOUR and TYPE: navy, brass #D4A94F, cream #F3E9D2; DM Serif Display and Karla, same as the tracker
+   LAYOUT: back link, title, one wide grid that scrolls sideways on a phone with the venue types pinned */
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--brass:#D4A94F;--brass-d:#8C6A2A;--cream:#F3E9D2;--sea:#0F3357;--line:rgba(212,169,79,.28);--mute:#9DB0C8;--ink:#0B2442}
+html,body{background:#071A2F !important;color:#F3E9D2 !important;color-scheme:dark;margin:0}
+body{font-family:'Karla','Helvetica Neue',Arial,sans-serif;background:linear-gradient(#0B2442 0,#071A2F 420px,#06162A 100%) !important}
+*{box-sizing:border-box;min-width:0}
+.wrap{max-width:1500px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
+.back{display:inline-block;color:var(--mute);text-decoration:none;font-size:.85rem;margin:24px 0 10px}
+.back:hover{color:var(--cream)}
+h1{font:400 clamp(2rem,5vw,3rem)/1.05 'DM Serif Display',Georgia,serif;margin:4px 0 6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:.82rem;margin:0 0 16px}
+.key i{display:inline-block;vertical-align:-2px;margin-right:6px}
+.key .dk{font-style:normal}
+.scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:12px;background:#0B2442;-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1340px;font-size:.9rem}
+th,td{padding:8px 10px;vertical-align:top;text-align:left;border-bottom:1px dashed rgba(212,169,79,.16)}
+thead th{position:sticky;top:0;background:#0B2442;z-index:2;border-bottom:1.5px solid var(--line);text-align:center;padding:12px 8px}
+.ph{width:56px;height:56px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 120%,#1B5C8F 0 45%,#0A2440 46%);box-shadow:inset 0 0 0 4px #3A4C62,0 0 0 1px #22303F;overflow:hidden}
+.ph img{width:44px;filter:grayscale(1) brightness(.8);opacity:.5}
+.sailed .ph{box-shadow:inset 0 0 0 4px var(--brass),0 0 0 1px var(--brass-d)}
+.sailed .ph img{filter:none;opacity:1}
+thead b{display:block;font:400 1rem 'DM Serif Display',Georgia,serif;color:var(--cream)}
+thead small{display:block;font:600 .68rem 'Karla',sans-serif;color:var(--mute);margin-top:2px}
+.sailed small{color:var(--brass)}
+tbody th{position:sticky;left:0;z-index:1;background:#0B2442;width:150px;min-width:150px;font:700 .74rem 'Karla',sans-serif;color:var(--mute);border-right:1.5px solid var(--line)}
+thead th:first-child{left:0;z-index:3;border-right:1.5px solid var(--line)}
+tr.grp th{position:sticky;left:0;font:700 .68rem 'Karla',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);background:#0F2C4E;border-right:0;padding:7px 10px}
+tr.grp td{background:#0F2C4E}
+td.s{background:rgba(212,169,79,.05)}
+.v{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:0 0 5px}
+.v:last-child{margin:0}
+.v span{font:400 .95rem/1.2 'DM Serif Display',Georgia,serif;color:var(--cream)}
+.dk{flex:none;font:700 .66rem 'Karla',sans-serif;color:var(--ink);background:var(--brass);border-radius:999px;padding:2px 6px;white-space:nowrap}
+.dk.tba{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+td.none{color:rgba(157,176,200,.45)}
+.foot{color:var(--mute);font-size:.8rem;margin-top:12px;line-height:1.5}
+.foot a{color:var(--mute)}
+@media (max-width:640px){tbody th{width:112px;min-width:112px;font-size:.7rem}table{min-width:1180px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="cruises.html">← Disney Cruise Tracker</a>
+<h1>Onboard venues</h1>
+<p class="key"><span><i class="dk">D4</i>Deck</span><span><i class="dk tba">D?</i>Deck not announced yet</span><span>Brass portholes are ships you've sailed</span></p>
+<div class="scroll"><table id="grid"></table></div>
+<p class="foot">Groupings follow how fans compare the ships, not an official Disney list. Believe's decks and Imagination's venues haven't been announced.</p>
+</div>
+<script>
+{
+const VEN={"Magic":[[0,"Animator's Palate",4],[2,"Lumiere's",3],[1,"Rapunzel's Royal Table",3],[3,"Palo",10],[14,"Cove Café",9],[4,"D Lounge",4],[6,"Fathoms",3],[8,"Keys",3],[9,"O'Gills Pub",3],[15,"Signals",9],[10,"Soul Cat Lounge",3]],"Wonder":[[0,"Animator's Palate",4],[1,"Tiana's Place",3],[2,"Triton's",3],[3,"Palo",10],[6,"Azure",3],[8,"Cadillac Lounge",3],[14,"Cove Café",9],[9,"Crown & Fin Pub",3],[4,"D Lounge",4],[10,"French Quarter Lounge",3],[15,"Signals",9]],"Dream":[[0,"Animator's Palate",3],[1,"Enchanted Garden",2],[2,"Royal Palace",3],[3,"Palo",12],[3,"Remy",12],[13,"Bon Voyage",3],[14,"Cove Café",11],[15,"Currents",13],[4,"D Lounge",4],[8,"District Lounge",4],[6,"Evolution",4],[12,"Meridian",12],[11,"Pink: Wine and Champagne Bar",4],[9,"Pub 687",4],[11,"Skyline",4],[13,"Vista Café",4]],"Fantasy":[[0,"Animator's Palate",3],[1,"Enchanted Garden",2],[2,"Royal Court",3],[3,"Palo",12],[3,"Remy",12],[13,"Bon Voyage",3],[14,"Cove Café",11],[15,"Currents",13],[4,"D Lounge",4],[8,"La Piazza",4],[12,"Meridian",12],[9,"O'Gills Pub",4],[11,"Ooh La La",4],[11,"Skyline",4],[6,"The Tube",4],[13,"Vista Café",4]],"Wish":[[2,"1923",3],[1,"Arendelle: A Frozen Dining Adventure",5],[0,"Worlds of Marvel",4],[3,"Enchanté",12],[3,"Palo Steakhouse",12],[14,"Cove Café",13],[15,"Currents",14],[9,"Keg & Compass",5],[5,"Luna",4],[8,"Nightingale's",3],[10,"Star Wars: Hyperspace Lounge",3],[7,"The Bayou",3],[12,"The Rose",12],[4,"Triton Lounge",5]],"Treasure":[[2,"1923",3],[1,"Plaza de Coco",5],[0,"Worlds of Marvel",4],[3,"Enchanté",12],[3,"Palo Steakhouse",12],[14,"Cove Café",13],[15,"Currents",14],[10,"Haunted Mansion Parlor",3],[9,"Periscope Pub",5],[5,"Sarabi",4],[8,"Scat Cat Lounge",3],[7,"Skipper Society",3],[12,"The Rose",12],[4,"Triton Lounge",5]],"Destiny":[[2,"1923",3],[1,"Pride Lands: Feast of The Lion King",5],[0,"Worlds of Marvel",4],[3,"Enchanté",12],[3,"Palo Steakhouse",12],[9,"Cask & Cannon",5],[14,"Cove Café",13],[15,"Currents",14],[8,"De Vil's",3],[10,"Haunted Mansion Parlor",3],[5,"Saga",4],[12,"The Rose",12],[7,"The Sanctum",3],[4,"Triton Lounge",5]],"Adventure":[[1,"Navigator's Club",6],[0,"Animator's Palate",5],[1,"Pixar Market Restaurant",17],[1,"Hollywood Spotlight Club",8],[0,"Animator's Table",9],[1,"Enchanted Summer Restaurant",6],[3,"Palo Trattoria",10],[9,"Buccaneer Bar",6],[4,"D Lounge",7],[15,"Infinity Bar",17],[10,"Royal Court Lounge",6],[10,"Spellbound",6],[9,"Taverna Portorosso",11],[10,"Tiana's Bayou Lounge",5],[15,"Wayfinder Bar",10]],"Believe":[[2,"1923",null],[1,"Oaken's Table: A Frozen Family Feast",null],[0,"Worlds of Marvel",null],[3,"Enchanté",null],[3,"Palo Steakhouse",null],[10,"Haunted Mansion Parlor",null],[8,"Sea Notes",null],[9,"Skygazers",null],[12,"The Rose",null],[7,"Wishing Well",null]]};
+const VL=['Tech dining room','Themed dining room','Elegant dining room','Adults-only dining','Family lounge','Family by day, club by night','Nightclub','Central lounge','Piano bar','Pub','Signature lounge','Wine & cocktail bar','Pre-dinner bar','Atrium bar','Coffee café','Pool bar'];
+const SHIPS=['Magic','Wonder','Dream','Fantasy','Wish','Treasure','Destiny','Adventure','Believe','Imagination'];
+const SAILED=['Magic','Wonder','Dream','Wish','Destiny'];
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const head='<thead><tr><th scope="col"></th>'+SHIPS.map(s=>'<th scope="col" class="'+(SAILED.includes(s)?'sailed':'')+'"><div class="ph"><img src="img/ships/'+s.toLowerCase()+'.webp" alt="" loading="lazy" decoding="async"></div><b>'+s+'</b><small>'+(SAILED.includes(s)?'Sailed ✓':'&nbsp;')+'</small></th>').join('')+'</tr></thead>';
+const cell=(s,i)=>{const L=(VEN[s]||[]).filter(v=>v[0]===i);const c=SAILED.includes(s)?' s':'';
+ if(!L.length)return '<td class="none'+c+'">—</td>';
+ return '<td class="'+c.trim()+'">'+L.map(v=>'<div class="v"><span>'+esc(v[1])+'</span><b class="dk'+(v[2]?'':' tba')+'">D'+(v[2]||'?')+'</b></div>').join('')+'</td>'};
+const grp=t=>'<tr class="grp"><th scope="rowgroup">'+t+'</th><td colspan="'+SHIPS.length+'"></td></tr>';
+let body='<tbody>'+grp('Dining');
+VL.forEach((l,i)=>{if(i===4)body+=grp('Lounges &amp; bars');body+='<tr><th scope="row">'+l+'</th>'+SHIPS.map(s=>cell(s,i)).join('')+'</tr>'});
+document.getElementById('grid').innerHTML=head+body+'</tbody>';
+}
+</script>
+</body>
+</html>
