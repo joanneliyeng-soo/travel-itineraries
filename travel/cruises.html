@@ -34,7 +34,7 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.02 'DM Serif Display',Georgia,serif;margi
 .gauge b{display:block;font:400 1.7rem/1 'DM Serif Display',Georgia,serif;color:var(--cream)}
 .gauge span{font-size:.78rem;color:var(--mute)}
 .club{border:1px solid var(--line);border-radius:10px;padding:12px;background:rgba(15,51,87,.55)}
-.club-top{display:flex;justify-content:space-between;align-items:baseline}
+.club-top{display:flex;justify-content:space-between;align-items:center}
 .club-top span{font-size:.8rem;color:var(--mute)}
 .club-top b{font:400 1.25rem 'DM Serif Display',Georgia,serif;color:var(--brass)}
 .knots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px;position:relative}
@@ -43,14 +43,21 @@ h1{font:400 clamp(2.2rem,6vw,3.4rem)/1.02 'DM Serif Display',Georgia,serif;margi
 .knot i{width:18px;height:18px;border-radius:50%;background:#0B2442;box-shadow:inset 0 0 0 2px rgba(212,169,79,.45)}
 .knot.on i{background:var(--brass);box-shadow:0 0 0 3px rgba(212,169,79,.25)}
 .knot.on{color:var(--brass);font-weight:700}
-.club-top b{display:inline-flex;align-items:center;gap:8px;color:#F2BE45}
-.club-top .tier{width:30px;height:30px;object-fit:contain}
-.knots::before{top:13px}
+.club-top b{display:inline-flex;align-items:center;gap:8px;color:#F2BE45;line-height:1}
+.club-top .tier{width:26px;height:26px;object-fit:contain}
+.knots::before{top:22px}
 .knot i{margin:4px 0}
 .knot.t-silver{--tc:#C3C7CC}.knot.t-gold{--tc:#F2BE45}.knot.t-platinum{--tc:#B7D0DE}.knot.t-pearl{--tc:#E8A3A8}
 .knot[class*=t-]{color:var(--tc)}.knot[class*=t-]:not(.on){color:color-mix(in srgb,var(--tc) 60%,transparent)}
-.knot .lg{position:relative;z-index:1;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#0E2A4A;margin:-3px 0}
-.knot img{width:26px;height:26px;object-fit:contain}
+.knot .lg.fill{position:relative;box-shadow:0 0 0 1.5px rgba(183,208,222,.35)}
+.knot .lg.fill img{position:absolute;left:4px;top:4px}
+.knot .lg.fill img:first-child{filter:grayscale(1);opacity:.35}
+.knot .lg.fill img:last-child{filter:none;opacity:1;clip-path:inset(calc(100% - var(--pc)) 0 0 0)}
+.knot{align-content:start}
+.knot.next{color:var(--tc)}
+.knot.next small{font-size:.62rem;color:var(--mute);font-weight:600;margin-top:-2px}
+.knot .lg{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#0E2A4A;margin:0}
+.knot img{width:36px;height:36px;object-fit:contain}
 .knot:not(.on) img{filter:grayscale(1);opacity:.35}
 
 .waves{position:absolute;left:50%;bottom:0;width:100vw;transform:translateX(-50%);height:70px}
@@ -163,8 +170,8 @@ h2 small{order:2;font:600 .8rem 'Karla',sans-serif;color:var(--mute);white-space
         <div class="gauge"><b>2 / 2</b><span>Disney islands</span></div>
       </div>
       <div class="club">
-        <div class="club-top"><span>Castaway Club</span><b><img class="tier" src="img/club/gold.webp" alt="" width="30" height="30">Gold</b></div>
-        <div class="knots"><div class="knot on t-silver"><span class="lg"><img src="img/club/silver.webp" alt="" width="26" height="26"></span>Silver</div><div class="knot on t-gold"><span class="lg"><img src="img/club/gold.webp" alt="" width="26" height="26"></span>Gold</div><div class="knot t-platinum"><span class="lg"><img src="img/club/platinum.webp" alt="" width="26" height="26"></span>Platinum</div><div class="knot t-pearl"><span class="lg"><img src="img/club/pearl.webp" alt="" width="26" height="26"></span>Pearl</div></div>
+        <div class="club-top"><span>Castaway Club</span><b id="tierNow"></b></div>
+        <div class="knots" id="knots"></div>
       </div>
     </div>
   </div>
@@ -246,6 +253,15 @@ const THEMES=[
  ['<img src="img/pixar-day.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Pixar Day at Sea','','Five-night Disney Fantasy sailings from Port Canaveral','']];
 document.getElementById('themes').innerHTML=THEMES.map(t=>'<div class="th '+t[2]+'"><span class="ic" aria-hidden="true">'+t[0]+'</span><b>'+t[1]+'</b>'+(t[4]?'<span class="flag">'+t[4]+'</span>':'')+'<p>'+t[3]+'</p></div>').join('');
 document.getElementById('thn').textContent=THEMES.filter(t=>t[2]==='done').length+' of '+THEMES.length+(THEMES.some(t=>t[2]==='now')?' · '+THEMES.filter(t=>t[2]==='now').length+' underway':'');
+
+{const T=[['Silver',1],['Gold',5],['Platinum',10],['Pearl',25]];const n=LOG.filter(r=>!r[4]).length;
+let cur=-1;T.forEach((t,i)=>{if(n>=t[1])cur=i});const nx=cur+1<T.length?cur+1:-1;
+const img=t=>'<img src="img/club/'+t.toLowerCase()+'.webp" alt="" width="26" height="26">';
+if(cur>=0)document.getElementById('tierNow').innerHTML='<img class="tier" src="img/club/'+T[cur][0].toLowerCase()+'.webp" alt="" width="26" height="26">'+T[cur][0];
+document.getElementById('knots').innerHTML=T.map((t,i)=>{const k=t[0].toLowerCase();
+ if(i===nx){const lo=cur>=0?T[cur][1]:0,pc=Math.round((n-lo)/(t[1]-lo)*100),left=t[1]-n;
+  return '<div class="knot next t-'+k+'"><span class="lg fill" style="--pc:'+pc+'%">'+img(t[0])+img(t[0])+'</span>'+t[0]+'<small>'+left+' to go</small></div>'}
+ return '<div class="knot'+(i<=cur?' on':'')+' t-'+k+'"><span class="lg">'+img(t[0])+'</span>'+t[0]+'</div>'}).join('');}
 document.getElementById('is').innerHTML=ISLES.map(c=>{const n=LOG.filter(r=>r[1].includes(c[0])).length;return '<div class="ship isle'+(n?' done':' todo')+'"><div class="port">'+c[2]+'</div><b>'+c[0]+'</b><span class="iv">'+(n?n+(n>1?' visits':' visit'):'Not yet')+'</span><p>'+c[1]+'</p></div>'}).join('');
 
 /* ship's wheel: 10 spokes, one per ship */
