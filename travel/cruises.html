@@ -112,7 +112,7 @@ h2 small{order:2;font:600 .8rem 'Karla',sans-serif;color:var(--mute);white-space
   <h1>Disney Cruise Tracker</h1>
   <div class="subtitle">Ten ships in the fleet. Every sailing so far.</div>
   <div class="bridge">
-    <svg class="helm" id="helm" viewBox="0 0 240 240" role="img" aria-label="Ship's wheel: 5 of 10 Disney ships sailed, aboard the Destiny now"></svg>
+    <svg class="helm" id="helm" viewBox="0 0 240 240" role="img" aria-label="Ship's wheel: 5 of 10 Disney ships sailed"></svg>
     <div class="side">
       <div class="gauges">
         <div class="gauge"><b>7</b><span>sailings</span></div>
@@ -161,14 +161,14 @@ const FLEET=[
  ['Wonder','done','Sep 2022 and Apr 2026 from San Diego','Sailed'],
  ['Dream','done','May 2025 from Fort Lauderdale','Sailed'],
  ['Wish','done','Jul 2024 and Sep 2026 from Port Canaveral','Sailed'],
- ['Destiny','done','Boarded Nov 25, 2026 at Fort Lauderdale','Aboard now'],
+ ['Destiny','done','Nov 2026 from Fort Lauderdale','Sailed'],
  ['Fantasy','','Sails from Port Canaveral',''],
  ['Treasure','','Only does 7-night sailings',''],
  ['Adventure','','Sails from Singapore',''],
  ['Believe','','Newest ship, expected to sail from Florida',''],
  ['Imagination','','Disney Cruise Line Japan, from Tokyo starting spring 2029','']];
 const LOG=[
- ['NOV 2026','Fort Lauderdale to Nassau and Castaway Cay · 5 nights','Disney Destiny · 🎄 Very Merrytime','7510',1],
+ ['NOV 2026','Fort Lauderdale to Nassau and Castaway Cay · 5 nights','Disney Destiny · 🎄 Very Merrytime','7510'],
  ['SEP 2026','Port Canaveral to Nassau and Castaway Cay · 3 nights','Disney Wish · 🎃 Halloween on the High Seas','6200'],
  ['APR 2026','San Diego to Catalina and Ensenada · 3 nights','Disney Wonder','6072'],
  ['JAN 2026','Galveston to Progreso · 4 nights','Disney Magic · Marvel Day at Sea','7066'],
@@ -191,7 +191,7 @@ document.getElementById('pc').innerHTML=grp(CALLS);
 const THEMES=[
  ['<img src="img/halloween.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Halloween on the High Seas','done','Disney Wonder, Sep 2022 · Disney Wish, Sep 2026','Sailed twice'],
  ['<img src="img/marvel-day.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Marvel Day at Sea','done','Disney Magic, Jan 2026 from Galveston','Sailed'],
- ['<img src="img/very-merrytime.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Very Merrytime','done','Disney Destiny, Nov 25–30, 2026','Aboard now'],
+ ['<img src="img/very-merrytime.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Very Merrytime','done','Disney Destiny, Nov 2026 from Fort Lauderdale','Sailed'],
  ['<img src="img/pixar-day.webp" alt="" width="36" height="36" loading="lazy" decoding="async">','Pixar Day at Sea','','Five-night Disney Fantasy sailings from Port Canaveral','']];
 document.getElementById('themes').innerHTML=THEMES.map(t=>'<div class="th '+t[2]+'"><span class="ic" aria-hidden="true">'+t[0]+'</span><b>'+t[1]+'</b>'+(t[4]?'<span class="flag">'+t[4]+'</span>':'')+'<p>'+t[3]+'</p></div>').join('');
 document.getElementById('thn').textContent=THEMES.filter(t=>t[2]==='done').length+' of '+THEMES.length+(THEMES.some(t=>t[2]==='now')?' · '+THEMES.filter(t=>t[2]==='now').length+' underway':'');
