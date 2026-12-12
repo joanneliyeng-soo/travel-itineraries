@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
-<title>Washington Long Weekend · Trip Book</title>
+<title>North Cascades &amp; San Juan Weekend · Trip Book</title>
 <style>
-  html, body { margin:0 !important; padding:0 !important; background:#182330 !important; color:#1F2D3C !important; height:100%; overflow:hidden; }
+  html, body { margin:0 !important; padding:0 !important; background:#251B28 !important; color:#2E2232 !important; height:100%; overflow:hidden; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size:15px; line-height:1.45; }
   .serif { font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
 
   .app { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; padding:max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
-  .topbar, .bottombar { width:100%; max-width:520px; display:flex; align-items:center; justify-content:space-between; color:#B9C6D2; font-size:13px; }
+  .topbar, .bottombar { width:100%; max-width:520px; display:flex; align-items:center; justify-content:space-between; color:#CFE0DE; font-size:13px; }
   .topbar { padding:2px 4px 8px; }
   .topbar .t { font-weight:600; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0 10px; }
-  .btn-ghost { background:#283A4C; color:#EEF2F5; border:0; border-radius:999px; padding:7px 13px; font-size:13px; font-weight:600; cursor:pointer; }
-  .pgnum { font-variant-numeric:tabular-nums; color:#E3B75A; white-space:nowrap; }
+  .btn-ghost { background:#36293B; color:#F1F5F4; border:0; border-radius:999px; padding:7px 13px; font-size:13px; font-weight:600; cursor:pointer; }
+  .pgnum { font-variant-numeric:tabular-nums; color:#6FC7C4; white-space:nowrap; }
 
   .book { position:relative; flex:1; width:100%; max-width:520px; perspective:1800px; }
-  .book::before { content:""; position:absolute; left:-4px; top:6px; bottom:-4px; right:4px; background:#E3E9EE; border-radius:6px 16px 16px 6px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
-  .page { position:absolute; inset:0; display:none; background:#FAFBFC; border-radius:4px 14px 14px 4px; overflow:hidden; transform-origin:left center; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .book::before { content:""; position:absolute; left:-4px; top:6px; bottom:-4px; right:4px; background:#D8E3E1; border-radius:6px 16px 16px 6px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
+  .page { position:absolute; inset:0; display:none; background:#F8FAF9; border-radius:4px 14px 14px 4px; overflow:hidden; transform-origin:left center; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
   .page::before { content:""; position:absolute; left:0; top:0; bottom:0; width:18px; background:linear-gradient(90deg, rgba(38,36,63,.16), rgba(38,36,63,0)); pointer-events:none; z-index:2; }
   .page .scroll { position:absolute; inset:0; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:20px 20px 28px 26px; }
   .page.show { display:block; }
@@ -37,50 +37,50 @@
   @media (prefers-reduced-motion: reduce) { .page.flip-out, .page.flip-in { animation-duration:.01s; } }
 
   .bottombar { padding-top:10px; gap:10px; }
-  .nav { background:#EEF2F5; color:#1F2D3C; border:0; border-radius:12px; padding:11px 16px; font-size:15px; font-weight:700; cursor:pointer; min-width:92px; }
-  .nav.next { background:#C8423E; color:#FFFFFF; }
+  .nav { background:#F1F5F4; color:#2E2232; border:0; border-radius:12px; padding:11px 16px; font-size:15px; font-weight:700; cursor:pointer; min-width:92px; }
+  .nav.next { background:#C8457E; color:#FFFFFF; }
   .nav:disabled { opacity:.35; }
-  .progress { flex:1; height:6px; background:#283A4C; border-radius:99px; overflow:hidden; }
-  .progress i { display:block; height:100%; background:#C8423E; width:0; transition:width .4s; }
+  .progress { flex:1; height:6px; background:#36293B; border-radius:99px; overflow:hidden; }
+  .progress i { display:block; height:100%; background:#C8457E; width:0; transition:width .4s; }
 
   /* shared page bits */
   .kicker { font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-  h1, h2 { margin:0; font-weight:700; color:#1F2D3C; }
+  h1, h2 { margin:0; font-weight:700; color:#2E2232; }
   h1 { font-size:30px; line-height:1.1; }
   h2 { font-size:25px; line-height:1.15; }
-  .muted { color:#5A6B7C; }
-  .chip { display:inline-block; font-size:12px; font-weight:700; padding:3px 9px; border-radius:99px; background:#E9EEF2; color:#1F2D3C; margin:0 4px 4px 0; }
-  .map { display:block; width:100%; border-radius:12px; background:#EDF1F4; margin:14px 0 4px; }
-  .map .st { fill:#F6F3EC; stroke:#B9C6D2; stroke-width:1; vector-effect:non-scaling-stroke; }
+  .muted { color:#5F5866; }
+  .chip { display:inline-block; font-size:12px; font-weight:700; padding:3px 9px; border-radius:99px; background:#E4EFEE; color:#2E2232; margin:0 4px 4px 0; }
+  .map { display:block; width:100%; border-radius:12px; background:#E9EFEE; margin:14px 0 4px; }
+  .map .st { fill:#F6F3EC; stroke:#B4C4C2; stroke-width:1; vector-effect:non-scaling-stroke; }
   .map .st.on { fill:#FFFFFF; }
-  .map .sl { fill:#8FA0B1; font-weight:700; letter-spacing:.12em; text-anchor:middle; }
-  .map .cl { fill:#5A6B7C; text-anchor:middle; }
-  .map .cd { fill:#5A6B7C; }
+  .map .sl { fill:#9AA8A6; font-weight:700; letter-spacing:.12em; text-anchor:middle; }
+  .map .cl { fill:#5F5866; text-anchor:middle; }
+  .map .cd { fill:#5F5866; }
   .map .rt { fill:none; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
-  .map .leg { fill:none; stroke:#1F2D3C; stroke-width:3.5; stroke-dasharray:7 6; vector-effect:non-scaling-stroke; animation:dash 1.2s linear infinite; }
+  .map .leg { fill:none; stroke:#2E2232; stroke-width:3.5; stroke-dasharray:7 6; vector-effect:non-scaling-stroke; animation:dash 1.2s linear infinite; }
   @keyframes dash { to { stroke-dashoffset:-26; } }
   .map .pin text { fill:#FFFFFF; font-weight:800; text-anchor:middle; dominant-baseline:central; }
   .map .pin circle { stroke:#FFFFFF; vector-effect:non-scaling-stroke; stroke-width:2; }
-  .map .pin.now circle { stroke:#1F2D3C; stroke-width:3; }
+  .map .pin.now circle { stroke:#2E2232; stroke-width:3; }
   .map .pin.dim { opacity:.35; }
-  .map .end rect { fill:#1F2D3C; }
+  .map .end rect { fill:#2E2232; }
   .map .end text { fill:#FFFFFF; font-weight:800; text-anchor:middle; dominant-baseline:central; }
 
   /* cover */
-  .cover .scroll { background:#1F2D3C; color:#EEF2F5; padding-top:22px; }
+  .cover .scroll { background:#2E2232; color:#F1F5F4; padding-top:22px; }
   .cover h1 { color:#FFFFFF; font-size:31px; }
-  .cover .sub { color:#D0DAE3; margin-top:8px; font-size:14px; }
-  .cover .chip { background:#365066; color:#EEF2F5; }
-  .cover .chip.hot { background:#C8423E; color:#FFFFFF; }
-  .cover .ph { display:inline-block; border:1px dashed #E3B75A; color:#D0DAE3; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; border-radius:99px; margin-bottom:12px; }
+  .cover .sub { color:#C4D6D4; margin-top:8px; font-size:14px; }
+  .cover .chip { background:#4A3850; color:#F1F5F4; }
+  .cover .chip.hot { background:#C8457E; color:#FFFFFF; }
+  .cover .ph { display:inline-block; border:1px dashed #6FC7C4; color:#C4D6D4; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; border-radius:99px; margin-bottom:12px; }
   .legend { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
-  .legend button { display:flex; align-items:center; gap:9px; background:#2E4458; border:0; color:#EEF2F5; padding:9px 10px; border-radius:10px; text-align:left; font-size:13px; cursor:pointer; }
+  .legend button { display:flex; align-items:center; gap:9px; background:#3F2F44; border:0; color:#F1F5F4; padding:9px 10px; border-radius:10px; text-align:left; font-size:13px; cursor:pointer; }
   .legend .sw { width:14px; height:14px; border-radius:50%; flex:none; }
   .legend b { display:block; font-size:13.5px; }
-  .legend span.s { color:#E3B75A; font-size:11.5px; }
-  .backlink { display:block; text-align:center; margin-top:10px; color:#D0DAE3; font-size:13px; font-weight:700; text-decoration:none; }
-  .swipe { margin-top:16px; text-align:center; color:#E3B75A; font-size:13px; }
-  .tally { margin-top:14px; background:#2E4458; border-radius:12px; padding:11px 13px; display:flex; align-items:center; justify-content:space-between; }
+  .legend span.s { color:#6FC7C4; font-size:11.5px; }
+  .backlink { display:block; text-align:center; margin-top:10px; color:#C4D6D4; font-size:13px; font-weight:700; text-decoration:none; }
+  .swipe { margin-top:16px; text-align:center; color:#6FC7C4; font-size:13px; }
+  .tally { margin-top:14px; background:#3F2F44; border-radius:12px; padding:11px 13px; display:flex; align-items:center; justify-content:space-between; }
   .tally .n { font-size:24px; font-weight:800; color:#FFFFFF; }
 
   /* day intro */
@@ -89,60 +89,60 @@
   .dayband .kicker { color:rgba(255,255,255,.85); }
   .dayband .meta { margin-top:6px; font-size:13.5px; color:rgba(255,255,255,.92); }
   .tl { list-style:none; margin:14px 0 0; padding:0; }
-  .tl li { display:grid; grid-template-columns:62px 1fr; gap:10px; padding:9px 0; border-bottom:1px solid #E3E9EE; cursor:pointer; }
+  .tl li { display:grid; grid-template-columns:62px 1fr; gap:10px; padding:9px 0; border-bottom:1px solid #E7EEED; cursor:pointer; }
   .tl li:last-child { border-bottom:0; }
-  .tl .tm { font-size:12.5px; font-weight:700; color:#5A6B7C; font-variant-numeric:tabular-nums; }
+  .tl .tm { font-size:12.5px; font-weight:700; color:#5F5866; font-variant-numeric:tabular-nums; }
   .tl .nm { font-weight:700; }
-  .tl .nm small { display:block; font-weight:400; color:#5A6B7C; font-size:12.5px; }
+  .tl .nm small { display:block; font-weight:400; color:#5F5866; font-size:12.5px; }
   .tl .num { display:inline-flex; width:20px; height:20px; border-radius:50%; color:#FFFFFF; font-size:11px; font-weight:800; align-items:center; justify-content:center; margin-right:6px; vertical-align:1px; }
-  .cut { margin-top:14px; background:#FFF4F0; border-left:4px solid #C8423E; border-radius:8px; padding:10px 12px; font-size:13.5px; }
-  .gmaps { display:block; text-align:center; margin-top:14px; background:#1F2D3C; color:#FFFFFF; text-decoration:none; font-weight:700; padding:12px; border-radius:12px; }
+  .cut { margin-top:14px; background:#FCEDF3; border-left:4px solid #C8457E; border-radius:8px; padding:10px 12px; font-size:13.5px; }
+  .gmaps { display:block; text-align:center; margin-top:14px; background:#2E2232; color:#FFFFFF; text-decoration:none; font-weight:700; padding:12px; border-radius:12px; }
 
   /* stop page */
-  .drive { display:flex; align-items:stretch; gap:10px; background:#F2F5F7; border-radius:14px; padding:11px 12px; }
+  .drive { display:flex; align-items:stretch; gap:10px; background:#F2F7F6; border-radius:14px; padding:11px 12px; }
   .drive .car { font-size:22px; line-height:1; padding-top:2px; }
   .drive .dt { font-size:20px; font-weight:800; }
-  .drive .fr { font-size:12.5px; color:#5A6B7C; }
-  .drive .tz { display:inline-block; margin-top:5px; font-size:11.5px; font-weight:700; background:#1F2D3C; color:#FFFFFF; padding:2px 8px; border-radius:99px; }
+  .drive .fr { font-size:12.5px; color:#5F5866; }
+  .drive .tz { display:inline-block; margin-top:5px; font-size:11.5px; font-weight:700; background:#2E2232; color:#FFFFFF; padding:2px 8px; border-radius:99px; }
   .arr { margin-left:auto; text-align:right; flex:none; }
-  .arr .lab { font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:#5A6B7C; font-weight:700; }
+  .arr .lab { font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:#5F5866; font-weight:700; }
   .arr .t { white-space:nowrap; font-size:19px; font-weight:800; font-variant-numeric:tabular-nums; }
-  .arr .z { font-size:11.5px; color:#5A6B7C; font-weight:700; }
+  .arr .z { font-size:11.5px; color:#5F5866; font-weight:700; }
   .stopname { margin-top:14px; }
   .stopname .num { display:inline-flex; width:30px; height:30px; border-radius:50%; color:#FFFFFF; font-size:14px; font-weight:800; align-items:center; justify-content:center; margin-bottom:8px; }
-  .place { margin-top:4px; color:#5A6B7C; font-size:13.5px; }
+  .place { margin-top:4px; color:#5F5866; font-size:13.5px; }
   .stampbox { margin-top:14px; border:2px dashed; border-radius:14px; padding:12px 13px; }
   .stampbox .kicker { margin-bottom:4px; }
   .stampbox .where { font-weight:700; }
   .stampbox .hrs { font-size:13.5px; margin-top:2px; }
-  .got { margin-top:11px; width:100%; border:0; border-radius:10px; padding:11px; font-size:15px; font-weight:800; cursor:pointer; background:#E9EEF2; color:#1F2D3C; }
+  .got { margin-top:11px; width:100%; border:0; border-radius:10px; padding:11px; font-size:15px; font-weight:800; cursor:pointer; background:#E4EFEE; color:#2E2232; }
   .got.on { color:#FFFFFF; }
   .actions { display:flex; gap:8px; margin-top:10px; }
-  .actions a { flex:1; text-align:center; text-decoration:none; font-weight:700; font-size:14px; padding:11px 8px; border-radius:10px; background:#1F2D3C; color:#FFFFFF; }
-  .actions a.alt { background:#E9EEF2; color:#1F2D3C; }
+  .actions a { flex:1; text-align:center; text-decoration:none; font-weight:700; font-size:14px; padding:11px 8px; border-radius:10px; background:#2E2232; color:#FFFFFF; }
+  .actions a.alt { background:#E4EFEE; color:#2E2232; }
   .note { margin-top:10px; border-radius:10px; padding:9px 12px; font-size:13.5px; }
-  .note.warn { background:#FFF4F0; border-left:4px solid #C8423E; }
+  .note.warn { background:#FCEDF3; border-left:4px solid #C8457E; }
   .note.acc { background:#EEF6F7; border-left:4px solid #2E8C9A; }
   .note.ok { background:#F0F6EE; border-left:4px solid #5E9A4E; }
   .about { margin-top:14px; font-size:14.5px; }
-  .about .kicker { color:#5A6B7C; margin-bottom:3px; }
-  .foot { margin-top:18px; font-size:12px; color:#8FA0B1; text-align:center; }
+  .about .kicker { color:#5F5866; margin-bottom:3px; }
+  .foot { margin-top:18px; font-size:12px; color:#9AA8A6; text-align:center; }
 
   /* night / final */
   .moon { font-size:44px; margin-top:6px; }
   .chk { list-style:none; padding:0; margin:12px 0 0; }
-  .chk li { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #E3E9EE; font-size:14px; cursor:pointer; }
-  .chk .bx { width:22px; height:22px; border-radius:6px; border:2px solid #D0DAE3; flex:none; display:flex; align-items:center; justify-content:center; color:#FFFFFF; font-size:13px; font-weight:800; }
-  .chk li small { color:#5A6B7C; display:block; font-size:12px; }
+  .chk li { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #E7EEED; font-size:14px; cursor:pointer; }
+  .chk .bx { width:22px; height:22px; border-radius:6px; border:2px solid #C4D6D4; flex:none; display:flex; align-items:center; justify-content:center; color:#FFFFFF; font-size:13px; font-weight:800; }
+  .chk li small { color:#5F5866; display:block; font-size:12px; }
 
   /* contents */
   .toc { position:fixed; inset:0; background:rgba(20,19,36,.6); display:none; z-index:50; }
   .toc.open { display:block; }
-  .toc .panel { position:absolute; left:0; top:0; bottom:0; width:min(86vw, 380px); background:#FAFBFC; overflow-y:auto; padding:max(18px, env(safe-area-inset-top)) 16px 24px; box-shadow:4px 0 24px rgba(0,0,0,.35); }
+  .toc .panel { position:absolute; left:0; top:0; bottom:0; width:min(86vw, 380px); background:#F8FAF9; overflow-y:auto; padding:max(18px, env(safe-area-inset-top)) 16px 24px; box-shadow:4px 0 24px rgba(0,0,0,.35); }
   .toc h3 { margin:16px 0 6px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
-  .toc a { display:flex; justify-content:space-between; gap:8px; padding:8px 4px; color:#1F2D3C; text-decoration:none; border-bottom:1px solid #E3E9EE; font-size:14px; }
+  .toc a { display:flex; justify-content:space-between; gap:8px; padding:8px 4px; color:#2E2232; text-decoration:none; border-bottom:1px solid #E7EEED; font-size:14px; }
   .toc a.cur { font-weight:800; }
-  .toc a span { color:#8FA0B1; font-variant-numeric:tabular-nums; font-size:12.5px; }
+  .toc a span { color:#9AA8A6; font-variant-numeric:tabular-nums; font-size:12.5px; }
 
   /* Narrow tall phones (e.g. Galaxy Z Fold8 Ultra cover screen folded, ~21:9).
      Tighter gutters, and on stop pages the stamp box and Navigate come before the leg map. */
@@ -189,7 +189,7 @@
 <div class="app">
   <div class="topbar">
     <button class="btn-ghost" id="tocBtn" aria-label="Contents">☰ Pages</button>
-    <div class="t">Washington</div>
+    <div class="t">North Cascades</div>
     <div class="pgnum" id="pgnum">1 / 1</div>
   </div>
   <div class="book" id="book"></div>
@@ -201,11 +201,11 @@
 </div>
 <div class="toc" id="toc"><div class="panel" id="tocPanel"></div></div>
 
-<svg width="0" height="0" style="position:absolute"><g id="basemap"><path class="st" d="M838.4,1500L846.3,1489.8L867.4,1482.1L896.9,1489.3L937.7,1483.6L977.1,1471L1003.8,1485.5L1027.7,1489.8L1053,1483.1L1095,1500L838.4,1500ZM1246.3,1500L1307.4,1477.3L1328.5,1460.4L1358,1464.8L1387.5,1489.3L1418.5,1486.4L1466.3,1473.9L1494.4,1471.5L1500,1464.2L1500,1500ZM33.5,1500L32.4,1471L16.9,1451.3L25.3,1409.3L22.5,1369.2L12.7,1347.4L35.2,1330L36.6,1277.1L9.9,1183.4L47.8,1221.8L67.5,1228.6L63.3,1210.1L95.6,1205.3L105.5,1197L120.9,1210.6L137.8,1195.6L158.9,1195.6L187,1170.8L187,1170.8L216.5,1165.9L234.8,1187.8L233.4,1214.5L257.3,1234.9L292.4,1235.4L337.4,1210.6L357.1,1212.6L440,1270.4L449.9,1299.9L475.2,1339.2L476.6,1366.7L486.4,1391.9L482.2,1424.2L496.3,1466.7L490.6,1486.4L493,1500L33.5,1500Z"/><path class="st on" d="M587.6,541.5L593.3,489.3L607.3,453.4L624.2,479.3L621.4,508.2L648.1,524.1L622.8,537.5L615.8,550.4L590.5,556.4ZM538.4,-154.4L538.4,-174.7L566.6,-153.9L542.7,-140.7ZM510.3,-262.8L518.8,-270L555.3,-211.4L530,-232.8ZM503.3,-175.2L514.5,-190L531.4,-166.1L510.3,-149.3ZM492,35.1L510.3,-9.9L530,-39.7L532.8,-67.6L555.3,-73.2L565.2,-63.5L565.2,-38.7L591.9,-19.5L596.1,-6.3L575,3.3L551.1,-4.3L549.7,10.4L531.4,27.5L511.7,31.1L515.9,43.2L548.3,38.1L563.7,59.3L575,101.7L569.4,108.8L583.4,159.1L594.7,145.5L587.6,111.8L601.7,113.3L624.2,142L646.7,148.5L656.5,195.8L645.3,224.9L625.6,218.4L608.7,175.2L579.2,187.8L582,172.7L555.3,150.6L559.5,103.7L552.5,75.5L527.2,77.5L523,62.4ZM410.5,-299.6L426,-297.5L473.8,-270.5L462.5,-266.4L431.6,-276.6ZM374,-244L397.9,-257.2L400.7,-240.4ZM366.9,-424L388,-424L393.6,-409.1L369.7,-408.1ZM321.9,-182.3L331.8,-197.6L359.9,-198.1L362.7,-183.4L383.8,-166.6L407.7,-162L382.4,-197.1L434.4,-252.1L451.3,-251.1L503.3,-221.5L476.6,-196.1L492,-162.5L489.2,-131L473.8,-118.3L479.4,-83.3L451.3,-77.2L430.2,-102.6L417.5,-96.5L386.6,-102.1L343,-133.5L334.6,-172.2ZM309.3,-237.3L334.6,-232.2L359.9,-204.7L317.7,-225.6ZM1500,1464.2L1494.4,1471.5L1466.3,1473.9L1418.5,1486.4L1387.5,1489.3L1358,1464.8L1328.5,1460.4L1307.4,1477.3L1246.3,1500L1095,1500L1095,1500L1053,1483.1L1027.7,1489.8L1003.8,1485.5L977.1,1471L937.7,1483.6L896.9,1489.3L867.4,1482.1L846.3,1489.8L838.4,1500L493,1500L493,1500L490.6,1486.4L496.3,1466.7L482.2,1424.2L486.4,1391.9L476.6,1366.7L475.2,1339.2L449.9,1299.9L440,1270.4L357.1,1212.6L337.4,1210.6L292.4,1235.4L257.3,1234.9L233.4,1214.5L234.8,1187.8L216.5,1165.9L187,1170.8L139.2,1166.4L135,1149.8L118.1,1146.9L104,1162L85.8,1157.1L59.1,1181.9L46.4,1178.5L16.9,1142.5L2.8,1138.6L-7,1161.5L-21.1,1166.4L-12.6,1098.6L-11.2,1038.1L-16.9,957.4L1.4,987.2L-1.4,1036.1L4.2,1103L28.1,1103L29.5,1085L15.5,1065.5L15.5,1035.7L32.4,1053.7L52,1013.2L25.3,956.4L40.8,935.8L75.9,909.8L52,891.6L43.6,904.9L18.3,905.9L23.9,917.1L1.4,915.2L-26.7,893.6L-28.1,866.6L-43.6,802.6L-32.3,798.7L-23.9,824.3L-8.4,809L64.7,778L50.6,764.7L2.8,753.3L0,731.1L-37.9,724.2L-49.2,736.1L-37.9,780.4L-60.4,790.8L-56.2,772.1L-61.8,670.3L-81.5,583.2L-115.3,543.5L-127.9,440.5L-134.9,402.1L-156,321.1L-175.7,303.1L-181.3,275.6L-201,264L-208,248.5L-234.8,234L-251.6,178.7L-262.9,127.9L-261.5,101.2L-276.9,73L-260.1,43.7L-247.4,-26.1L-274.1,-49.4L-269.9,-60.5L-246,-61L-189.8,-33.1L-144.8,-0.8L-130.7,-0.3L-95.6,19.5L-87.1,13.4L-29.5,41.2L-30.9,51.3L18.3,72L97,77.5L126.5,71L170.1,89.6L182.8,80L196.8,89.1L230.6,85.6L247.4,101.7L305.1,100.7L350.1,64.9L345.8,77L376.8,98.2L386.6,120.9L410.5,112.3L434.4,114.8L430.2,130.9L449.9,141L451.3,170.7L465.3,167.7L469.6,141L449.9,123.9L449.9,103.7L466.7,89.6L496.3,84.6L500.5,100.2L479.4,117.3L493.5,142.5L503.3,139.5L506.1,115.3L520.2,108.3L531.4,158.6L510.3,163.6L525.8,184.7L537,223.9L555.3,234.5L544.1,247L521.6,246L524.4,267.1L500.5,285.1L487.8,341.6L468.2,346.1L483.6,289.6L475.2,281.1L448.5,331.6L442.8,358.1L413.3,393.1L359.9,484.3L341.6,543.5L358.5,539.5L390.8,545.9L407.7,532.5L437.2,524.1L441.4,505.2L379.6,536L355.7,522.6L414.7,410.1L458.3,373.1L499.1,359.1L503.3,322.6L525.8,286.1L569.4,252L556.7,203.3L587.6,223.4L607.3,317.1L576.4,317.1L580.6,337.1L596.1,344.1L590.5,372.1L600.3,381.6L600.3,408.1L580.6,427L579.2,446L600.3,453.9L586.2,477.8L577.8,521.1L583.4,531.5L569.4,559.8L579.2,584.2L558.1,623.3L520.2,584.7L531.4,537L508.9,557.9L500.5,589.1L542.7,630.3L528.6,638.2L530,661.9L514.5,674.8L492,652L463.9,600L480.8,581.7L482.2,551.4L472.4,539L472.4,564.3L455.5,592.6L465.3,628.3L456.9,652L475.2,645.1L490.6,677.8L528.6,688.6L544.1,670.3L544.1,654L562.3,646.1L573.6,607L587.6,580.7L584.8,565.8L620,594.6L634,582.2L628.4,564.3L666.4,547.4L666.4,522.6L655.1,493.8L643.9,488.3L652.3,470.9L638.3,450.9L628.4,415.5L659.3,396.6L625.6,367.6L648.1,326.6L639.7,281.1L660.7,258L673.4,198.3L704.3,185.8L702.9,151.1L683.2,139.5L650.9,96.2L652.3,58.8L638.3,34.1L617.2,32.1L621.4,44.2L605.9,58.3L620,92.1L645.3,117.3L646.7,135L610.1,92.1L593.3,90.1L583.4,60.9L586.2,22L611.5,9.8L634,21L648.1,-0.3L634,-23L594.7,-45.8L576.4,-70.1L577.8,-89.9L537,-73.2L527.2,-89.9L532.8,-112.7L514.5,-104.1L518.8,-123.9L552.5,-138.1L570.8,-130.5L583.4,-105.6L610.1,-109.2L596.1,-164L620,-167.1L627,-184.4L597.5,-218L590.5,-251.6L601.7,-274.1L583.4,-289.4L559.5,-286.3L544.1,-265.4L556.7,-243L530,-263.3L541.3,-292.4L527.2,-305.2L514.5,-298.1L513.1,-331.3L483.6,-358.9L499.1,-369.6L492,-388.1L473.8,-396.3L496.3,-424L754.9,-424L891.3,-420.9L1095.1,-423.4L1296.2,-422.4L1500,-422.4L1500,1464.2Z"/><text class="sl" x="617.5" y="834.4">WASHINGTON</text><circle class="cd" cx="662.5" cy="390.2" r="3"/><text class="cl" x="662.5" y="390.2">Seattle</text><circle class="cd" cx="619.8" cy="602.7" r="3"/><text class="cl" x="619.8" y="602.7">Tacoma</text><circle class="cd" cx="441.2" cy="725.4" r="3"/><text class="cl" x="441.2" y="725.4">Olympia</text><circle class="cd" cx="233.7" cy="99.4" r="3"/><text class="cl" x="233.7" y="99.4">Port Angeles</text><circle class="cd" cx="362.9" cy="624.6" r="3"/><text class="cl" x="362.9" y="624.6">Shelton</text></g></svg>
+<svg width="0" height="0" style="position:absolute"><g id="basemap"><path class="st" d="M-75.1,1500L-90.1,1447.2L-57,1480.7L-39.8,1486.6L-43.5,1470.5L-15.3,1466.3L-6.7,1459L6.8,1470.9L21.5,1457.8L39.9,1457.8L64.5,1436.1L64.5,1436.1L90.2,1431.9L106.2,1451L105,1474.3L125.8,1492.1L156.5,1492.5L195.7,1470.9L212.9,1472.6L252.2,1500L-75.1,1500Z"/><path class="st on" d="M414.1,886.9L419,841.4L431.3,810.1L446,832.7L443.6,857.9L466.9,871.8L444.8,883.5L438.7,894.7L416.6,899.9ZM371.2,279.6L371.2,261.9L395.7,280.1L374.9,291.6ZM346.6,185L354,178.8L385.9,229.9L363.8,211.2ZM340.5,261.4L350.3,248.6L365.1,269.4L346.6,284.1ZM330.7,445L346.6,405.8L363.8,379.7L366.3,355.4L385.9,350.5L394.5,358.9L394.5,380.6L417.8,397.4L421.5,408.8L403.1,417.2L382.2,410.6L381,423.4L365.1,438.4L347.9,441.5L351.6,452.1L379.8,447.7L393.3,466.2L403.1,503.1L398.2,509.3L410.4,553.2L420.3,541.4L414.1,511.9L426.4,513.2L446,538.3L465.7,544L474.2,585.3L464.4,610.7L447.3,605L432.5,567.3L406.8,578.2L409.2,565.1L385.9,545.8L389.6,504.9L383.5,480.3L361.4,482L357.7,468.8ZM259.5,152.9L273,154.7L314.7,178.3L304.9,181.9L277.9,173ZM227.6,201.5L248.5,189.9L251,204.6ZM221.5,44.4L239.9,44.4L244.8,57.3L224,58.2ZM182.2,255.2L190.8,241.9L215.4,241.5L217.8,254.3L236.2,269L257.1,273L235,242.4L280.4,194.3L295.1,195.2L340.5,221L317.2,243.2L330.7,272.5L328.2,300L314.7,311.1L319.7,341.7L295.1,347L276.7,324.8L265.7,330.2L238.7,325.3L200.6,297.8L193.3,264.1ZM171.2,207.2L193.3,211.7L215.4,235.7L178.6,217.5ZM252.2,1500L212.9,1472.6L195.7,1470.9L156.5,1492.5L125.8,1492.1L105,1474.3L106.2,1451L90.2,1431.9L64.5,1436.1L22.7,1432.3L19.1,1417.8L4.3,1415.3L-7.9,1428.5L-23.9,1424.2L-47.2,1445.9L-58.2,1442.9L-84,1411.5L-96.3,1408.1L-104.8,1428L-117.1,1432.3L-109.8,1373.2L-108.5,1320.3L-113.4,1249.9L-97.5,1276L-99.9,1318.6L-95,1377L-74.2,1377L-72.9,1361.3L-85.2,1344.2L-85.2,1318.2L-70.5,1334L-53.3,1298.6L-76.6,1249L-63.1,1231.1L-32.5,1208.4L-53.3,1192.5L-60.7,1204.1L-82.8,1204.9L-77.9,1214.8L-97.5,1213.1L-122,1194.2L-123.3,1170.6L-136.7,1114.8L-126.9,1111.4L-119.6,1133.7L-106.1,1120.4L-42.3,1093.3L-54.5,1081.7L-96.3,1071.8L-98.7,1052.4L-131.8,1046.4L-141.7,1056.7L-131.8,1095.5L-151.5,1104.5L-147.8,1088.2L-152.7,999.4L-169.9,923.3L-199.3,888.7L-210.4,798.8L-216.5,765.3L-234.9,694.6L-252.1,678.9L-257,654.9L-274.2,644.8L-280.3,631.2L-303.6,618.6L-318.3,570.3L-328.1,526L-326.9,502.7L-340.4,478.1L-325.7,452.5L-314.6,391.6L-338,371.3L-334.3,361.6L-313.4,361.1L-264.3,385.4L-225.1,413.7L-212.8,414.1L-182.1,431.3L-174.8,426.1L-124.5,450.3L-125.7,459.1L-82.8,477.2L-14.1,482L11.7,476.3L49.7,492.6L60.8,484.2L73.1,492.1L102.5,489.1L117.2,503.1L167.5,502.3L206.8,471L203.1,481.6L230.1,500.1L238.7,519.8L259.5,512.4L280.4,514.6L276.7,528.6L293.9,537.4L295.1,563.3L307.4,560.7L311.1,537.4L293.9,522.5L293.9,504.9L308.6,492.6L334.4,488.2L338.1,501.8L319.7,516.8L331.9,538.7L340.5,536.1L343,515L355.2,508.9L365.1,552.8L346.6,557.2L360.1,575.6L370,609.8L385.9,619L376.1,629.9L356.5,629.1L358.9,647.4L338.1,663.2L327,712.5L309.8,716.5L323.3,667.1L316,659.7L292.7,703.8L287.8,726.9L262,757.4L215.4,837L199.4,888.7L214.1,885.2L242.4,890.8L257.1,879.1L282.8,871.8L286.5,855.3L232.5,882.2L211.7,870.5L263.2,772.2L301.3,740L336.8,727.8L340.5,695.9L360.1,664.1L398.2,634.3L387.1,591.8L414.1,609.4L431.3,691.1L404.3,691.1L408,708.6L421.5,714.7L416.6,739.1L425.2,747.4L425.2,770.5L408,787L406.8,803.6L425.2,810.5L412.9,831.4L405.5,869.2L410.4,878.3L398.2,903L406.8,924.2L388.4,958.4L355.2,924.6L365.1,883L345.4,901.2L338.1,928.5L374.9,964.4L362.6,971.3L363.8,992.1L350.3,1003.3L330.7,983.4L306.2,938L320.9,922L322.1,895.6L313.5,884.8L313.5,906.9L298.8,931.5L307.4,962.7L300,983.4L316,977.4L329.5,1005.9L362.6,1015.4L376.1,999.4L376.1,985.1L392,978.2L401.9,944.1L414.1,921.2L411.7,908.2L442.3,933.3L454.6,922.5L449.7,906.9L482.8,892.1L482.8,870.5L473,845.3L463.2,840.5L470.6,825.3L458.3,807.9L449.7,777L476.7,760.5L447.3,735.2L466.9,699.4L459.5,659.7L477.9,639.6L489,587.4L516,576.5L514.7,546.2L497.6,536.1L469.3,498.3L470.6,465.7L458.3,444.1L439.9,442.4L443.6,452.9L430.1,465.3L442.3,494.8L464.4,516.8L465.7,532.1L433.8,494.8L419,493L410.4,467.5L412.9,433.6L435,423L454.6,432.7L466.9,414.1L454.6,394.3L420.3,374.4L404.3,353.2L405.5,335.9L370,350.5L361.4,335.9L366.3,316L350.3,323.5L354,306.2L383.5,293.8L399.4,300.5L410.4,322.2L433.8,319.1L421.5,271.2L442.3,268.5L448.5,253.5L422.7,224.1L416.6,194.8L426.4,175.2L410.4,161.8L389.6,164.5L376.1,182.8L387.1,202.3L363.8,184.5L373.6,159.2L361.4,148L350.3,154.2L349.1,125.3L323.3,101.2L336.8,91.8L330.7,75.7L314.7,68.5L334.4,44.4L560.1,44.4L679.1,47.1L857,44.8L1032.5,45.7L1265.6,45.7L1472.9,45.7L1500,45.7L1500,1500Z"/><text class="sl" x="747.8" y="688.9">WASHINGTON</text><circle class="cd" cx="479.5" cy="754.9" r="3"/><text class="cl" x="479.5" y="754.9">Seattle</text><circle class="cd" cx="525.6" cy="571.7" r="3"/><text class="cl" x="525.6" y="571.7">Everett</text><circle class="cd" cx="481.2" cy="346.1" r="3"/><text class="cl" x="481.2" y="346.1">Mount Vernon</text><circle class="cd" cx="385.5" cy="299.7" r="3"/><text class="cl" x="385.5" y="299.7">Anacortes</text><circle class="cd" cx="260.7" cy="278" r="3"/><text class="cl" x="260.7" y="278">Friday Harbor</text><circle class="cd" cx="513.3" cy="303.3" r="3"/><text class="cl" x="513.3" y="303.3">Sedro-Woolley</text><circle class="cd" cx="785.4" cy="289.4" r="3"/><text class="cl" x="785.4" y="289.4">Marblemount</text></g></svg>
 
 <script>
-const PT = {"seah":[677.1,508.5],"w_i5":[637.1,662.1],"w_elbe":[719.3,883],"w_ash":[809.4,887],"lomu":[867.3,891.8],"para":[896.8,871.1],"npi":[866.8,891.9],"w_oly":[441.2,725.4],"w_she":[362.9,627.5],"w_hood":[347.3,517.8],"w_qui":[449.1,273.8],"w_seq":[362.9,121.7],"palu":[233.7,103],"olvc":[235.4,110.4],"hr":[206.8,186.6],"pal":[246.3,107],"w_hcb":[550.9,250.4],"w_pou":[543.1,326.2],"bain":[593.6,388.2],"colm":[661.4,400.2],"klse":[663.8,402.2],"sea":[678.8,482.3]};
-const TRIP = {"slug":"washington-olympic","book":"washington","emoji":"🏔️","poster":"volcano","title":"Washington Long Weekend","short":"Washington","placeholder":"Placeholder · best mid-June to September","subtitle":"Paradise on Mount Rainier on Day 1, across the water to Olympic on Day 2, and the Klondike’s gold in Seattle on Day 3. Two national parks, three new stamps, no backtracking.","chips":["3 new stamps","2 national parks","Pacific time"],"itinerary":"../washington-olympic.html","theme":{"#182330":"#182330","#1F2D3C":"#1F2D3C","#283A4C":"#283A4C","#2E4458":"#2E4458","#365066":"#365066","#C8423E":"#C8423E","#EEF2F5":"#EEF2F5","#B9C6D2":"#B9C6D2","#E3B75A":"#E3B75A","#D0DAE3":"#D0DAE3","#EEF2F5":"#EEF2F5","#E9EEF2":"#E9EEF2","#F2F5F7":"#F2F5F7","#5A6B7C":"#5A6B7C","#8FA0B1":"#8FA0B1","#E3E9EE":"#E3E9EE","#FAFBFC":"#FAFBFC","#E3E9EE":"#E3E9EE","#EDF1F4":"#EDF1F4","#E3B75A":"#E3B75A","#B9C6D2":"#B9C6D2","#5A6B7C":"#5A6B7C","#FFF4F0":"#FFF4F0"},"legMinW":340,"airports":[["sea","SEA"]],"route":["seah","w_i5","w_elbe","w_ash","lomu","para","npi","w_ash","w_elbe","w_oly","w_she","w_hood","w_qui","w_seq","palu","olvc","hr","pal","w_seq","w_hcb","w_pou","bain","colm","klse","sea"],"days":[{"n":0,"dow":"","dowLong":"","kicker":"Day 0 · date TBD","title":"Arrive in Seattle","color":"#2E4458","meta":"No stamps · travel only","html":"<div class=\"moon\" style=\"margin-top:18px\">✈︎<\/div>\n<h2 class=\"serif\" style=\"font-size:21px;margin-top:4px\">Fly into SeaTac<\/h2>\n<p>Pick up the round-trip rental (Costco Travel) at the SeaTac Rental Car Facility. Any car works on these roads in summer.<\/p>\n<p>Sleep at the <b>Best Western Seattle Airport Hotel<\/b>, 20717 International Blvd. Staying at the airport skips downtown traffic on the drive to Rainier.<\/p>\n<div class=\"actions\"><a href=\"https://www.google.com/maps/dir/?api=1&destination=Best+Western+Seattle+Airport+Hotel,+20717+International+Blvd\" target=\"_blank\" rel=\"noopener\">Navigate to hotel ↗<\/a><\/div>\n<div class=\"cut\"><b>Once dates are set:<\/b> Day 3 must fall Wednesday–Sunday for Klondike, so a Thursday Day 0 is the cleanest fit. Book the National Park Inn first (summer rooms go months ahead), then Olympic Lodge by Ayres and this hotel. Mount Rainier had no timed-entry reservations in 2026; confirm for your dates.<\/div>"},{"n":1,"dow":"","dowLong":"","kicker":"Day 1 · date TBD","title":"Mount Rainier and Paradise","sub":"SeaTac → Longmire → Paradise → Longmire","color":"#C8423E","drive":"~3h","stamps":1,"start":"seah","end":"npi","tzline":"Pacific time","cutLabel":"Good to know","cut":"Summer weekends at Paradise fill the parking lots by late morning, so don’t linger at breakfast. Road status line: 360-569-2211.","gmaps":"https://www.google.com/maps/dir/Best+Western+Seattle+Airport+Hotel/Longmire+Museum%2C+Mount+Rainier/Henry+M.+Jackson+Memorial+Visitor+Center%2C+Paradise/National+Park+Inn%2C+Longmire"},{"n":2,"dow":"","dowLong":"","kicker":"Day 2 · date TBD","title":"Over the water to the Olympics","sub":"Longmire → Port Angeles → Hurricane Ridge → Port Angeles","color":"#2F6B8A","drive":"~5h","stamps":1,"start":"npi","end":"pal","tzline":"Pacific time","cutLabel":"Good to know","cut":"The long drive is in the morning. Hurricane Ridge road status: 360-565-3131. Summer wildfire smoke can close roads or hide the views.","gmaps":"https://www.google.com/maps/dir/National+Park+Inn%2C+Longmire/Olympic+National+Park+Visitor+Center%2C+Port+Angeles/Hurricane+Ridge/Olympic+Lodge+by+Ayres%2C+Port+Angeles"},{"n":3,"dow":"","dowLong":"","kicker":"Day 3 · date TBD","title":"Ferry to the gold","sub":"Port Angeles → Bainbridge ferry → Pioneer Square → SeaTac","color":"#E3B75A","drive":"~2h","stamps":1,"start":"pal","end":"sea","tzline":"Pacific time","cutLabel":"Good to know","cut":"Klondike is closed Monday and Tuesday, so Day 3 must be Wednesday–Sunday. Check the Bainbridge–Seattle sailing times once dates are set.","gmaps":"https://www.google.com/maps/dir/Olympic+Lodge+by+Ayres%2C+Port+Angeles/Bainbridge+Island+Ferry+Terminal/Klondike+Gold+Rush+National+Historical+Park%2C+Seattle/SeaTac+Rental+Car+Facility"}],"stops":[{"d":1,"kind":"stop","k":"lomu","color":"#C8423E","ink":"#FFFFFF","boxColor":"#C8423E","from":"SeaTac","leave":"7:30 AM","drive":"~2h","arrive":"9:30 AM","z":"PT","via":"I-5 S → WA-7 → WA-706 through Ashford and the Nisqually Entrance.","name":"Mount Rainier NP","type":"National Park","place":"Longmire Museum","addr":"Longmire Museum, Mount Rainier National Park","where":"Longmire Museum","hrs":"Open daily, about 9 AM – 4:30 PM. May close noon – 1 PM in winter.","ok":"New park for the 64. Drop the bags at the National Park Inn next door.","about":"A 14,410-foot volcano wrapped in glaciers, the tallest peak in the Cascades. Longmire was the park’s first headquarters."},{"d":1,"kind":"point","k":"para","from":"Longmire","drive":"~30m","arrive":"10:30 AM","z":"PT","via":"Leave about 10:00. Up the Paradise road, 12 mi.","name":"Paradise + Jackson Visitor Center","place":"Mount Rainier NP","addr":"Henry M. Jackson Memorial Visitor Center, Paradise, Mount Rainier","bonus":{"title":"Paradise stamp variant · optional","where":"Henry M. Jackson Visitor Center","hrs":"Daily in summer, about 10 AM – 4:30 PM (to 5:30 PM mid-July to Labor Day). Weekends and holidays only in winter."},"note":"Mount Rainier straight from the parking lot, with wildflower meadows from mid-July into August. Paved paths start right behind the visitor center; go as far as feels good. Lunch at the historic Paradise Inn, open in summer.","ok":"No rush to leave in summer; stay for evening light on the mountain if you like."},{"d":1,"kind":"night","k":"npi","from":"Paradise","drive":"~30m","arrive":"4:15 PM","z":"PT","via":"Leave about 3:30. Back down to Longmire.","name":"Longmire, WA","addr":"National Park Inn, 47009 Paradise Rd, Ashford, WA","note":"National Park Inn, inside the park. Dinner in the inn’s dining room. Tomorrow starts at 8:00 AM."},{"d":2,"kind":"point","k":"palu","from":"Longmire","leave":"8:00 AM","drive":"~3h 50m","arrive":"11:50 AM","z":"PT","via":"Out via Elbe, then US-101 along Hood Canal through Olympia and Shelton, about 167 mi. The Tacoma Narrows / Hood Canal Bridge route takes about the same.","name":"Lunch in Port Angeles","place":"Right before the visitor center","addr":"Port Angeles, WA","note":"Leave about 12:45 for the visitor center, a few minutes up the hill."},{"d":2,"kind":"stop","k":"olvc","color":"#2F6B8A","ink":"#FFFFFF","boxColor":"#2F6B8A","from":"Port Angeles","drive":"~5m","arrive":"12:50 PM","z":"PT","via":"Up Race St to Mount Angeles Rd.","name":"Olympic NP","type":"National Park","place":"Olympic National Park Visitor Center, Port Angeles","addr":"Olympic National Park Visitor Center, 3002 Mount Angeles Rd, Port Angeles, WA","where":"Olympic National Park Visitor Center","hrs":"Open daily, about 9 AM – 4 PM (longer in summer). Closed Thanksgiving and Christmas.","ok":"New park for the 64.","about":"Nearly a million acres of glaciated peaks, temperate rain forest and wild Pacific coastline."},{"d":2,"kind":"point","k":"hr","from":"the visitor center","drive":"~35m","arrive":"2:05 PM","z":"PT","via":"Leave about 1:30. Hurricane Ridge Rd, 17 mi.","name":"Hurricane Ridge","place":"Olympic NP","addr":"Hurricane Ridge, Olympic National Park","note":"The Olympic range spread out from the parking area, often with deer grazing the meadows. The old lodge burned in 2023; temporary trailers have restrooms and a contact station.","warn":"No drinking water on the ridge during the utilities project, so bring your own. Work in summer 2026 also closed the road Monday–Thursday from May to early July; check road status (360-565-3131) for your dates.","ok":"Your phone may roam onto Canadian networks up here."},{"d":2,"kind":"night","k":"pal","from":"Hurricane Ridge","drive":"~40m","arrive":"4:10 PM","z":"PT","via":"Leave about 3:30. Back down Hurricane Ridge Rd.","name":"Port Angeles, WA","addr":"Olympic Lodge by Ayres, 140 S Del Guzzi Dr, Port Angeles, WA","note":"Olympic Lodge by Ayres, 140 S Del Guzzi Dr. Tomorrow starts at 8:30 AM."},{"d":3,"kind":"point","k":"bain","from":"Port Angeles","leave":"8:30 AM","drive":"~1h 40m","arrive":"10:10 AM","z":"PT","via":"US-101 east, then over the Hood Canal Bridge to Bainbridge Island, about 71 mi.","name":"Bainbridge Island ferry","place":"Washington State Ferries","addr":"Bainbridge Island Ferry Terminal","note":"Drive on for the ~35-minute crossing to Colman Dock in downtown Seattle. Pick a sailing once dates are set; the next stop assumes you’re off the boat by about 11:00."},{"d":3,"kind":"stop","k":"klse","unit":"Klondike Gold Rush – Seattle NHP","color":"#E3B75A","ink":"#1D2A38","boxColor":"#B8892E","from":"Colman Dock","drive":"~35m ferry + 5m","arrive":"11:15 AM","z":"PT","via":"Off the ferry, a few blocks south to Pioneer Square.","name":"Klondike Gold Rush NHP","type":"National Historical Park · Seattle Unit","place":"Pioneer Square","addr":"Klondike Gold Rush National Historical Park, 319 2nd Ave S, Seattle, WA","where":"Visitor center, 319 Second Ave S","hrs":"Wednesday–Sunday 10 AM – 5 PM. Closed Monday and Tuesday.","warn":"Day 3 must fall Wednesday to Sunday.","ok":"The 22-minute gold rush film runs every half hour. Lunch in Pioneer Square afterward. Street parking is metered and limited to two hours.","about":"In 1897 Seattle outfitted tens of thousands of stampeders bound for the Yukon. The museum sits in the old Cadillac Hotel."},{"d":3,"kind":"home","k":"sea","from":"Pioneer Square","drive":"~20m","arrive":"afternoon","z":"PT","title":"Seattle → home","note":"After lunch, return the car at the SeaTac Rental Car Facility and fly home.","navTo":"SeaTac Rental Car Facility","navLabel":"Navigate to car return ↗"}],"library":"index.html"};
+const PT = {"sea":[488.4,840.9],"sea0":[488.4,840.8],"w_sea5":[494.9,790.4],"w_sea":[484.6,734.6],"w_lynn":[494.9,653.3],"w_ev":[525.6,571.7],"w_mar":[532.5,520.6],"w_mv":[481.2,346.1],"burl":[481.9,321.1],"burl2":[481.9,321],"w_mp":[406,317.7],"w_ana":[378.7,307.4],"anaf":[362.1,301.5],"w_tp":[317.1,291.9],"w_up":[276.1,276.4],"fhar":[247.6,286.5],"amca":[244.1,322.6],"fhtn":[246.5,287.3],"w_bur2":[488,315.2],"w_sw":[513.3,303.3],"w_con":[679.5,284.2],"w_rock":[730.7,311],"w_mm":[785.4,289.4],"noca":[846.9,215.6],"w_gorge":[874.3,201.5],"diab":[903,194.3]};
+const TRIP = {"slug":"washington-cascades-sanjuan","book":"cascades-sanjuan","emoji":"🏔️","poster":"ridges","title":"North Cascades & San Juan Weekend","short":"North Cascades","placeholder":"Placeholder · late May to early September","subtitle":"Fly into Seattle Friday night. Saturday is a ferry to San Juan Island for the Pig War stamp; Sunday runs up the North Cascades Highway to Newhalem for North Cascades, Ross Lake and Lake Chelan in one stop, with Diablo Lake on the way home.","chips":["4 new stamps","+1 national park","2 ferry crossings","Pacific time"],"itinerary":"../washington-cascades-sanjuan.html","theme":{"#251B28":"#251B28","#2E2232":"#2E2232","#36293B":"#36293B","#3F2F44":"#3F2F44","#4A3850":"#4A3850","#C8457E":"#C8457E","#F1F5F4":"#F1F5F4","#CFE0DE":"#CFE0DE","#6FC7C4":"#6FC7C4","#C4D6D4":"#C4D6D4","#F1F5F4":"#F1F5F4","#6FC7C4":"#6FC7C4","#B4C4C2":"#B4C4C2","#E4EFEE":"#E4EFEE","#F2F7F6":"#F2F7F6","#5F5866":"#5F5866","#9AA8A6":"#9AA8A6","#E7EEED":"#E7EEED","#F8FAF9":"#F8FAF9","#D8E3E1":"#D8E3E1","#E9EFEE":"#E9EFEE","#5F5866":"#5F5866","#FCEDF3":"#FCEDF3"},"legMinW":300,"airports":[["sea","SEA"]],"route":["sea0","w_sea5","w_sea","w_lynn","w_ev","w_mar","w_mv","burl","w_mp","w_ana","anaf","w_tp","w_up","fhar","amca","fhtn","w_up","w_tp","anaf","w_ana","w_mp","burl2","w_bur2","w_sw","w_con","w_rock","w_mm","noca","w_gorge","diab","w_gorge","noca","w_mm","w_rock","w_con","w_sw","w_bur2","w_mv","w_mar","w_ev","w_lynn","w_sea","w_sea5","sea"],"days":[{"n":0,"dow":"Fri","dowLong":"Friday","kicker":"Day 0 · Friday · date TBD","title":"Fly to Seattle","color":"#3F2F44","meta":"No stamps · travel only","html":"<div class=\"moon\" style=\"margin-top:18px\">✈︎<\/div>\n<h2 class=\"serif\" style=\"font-size:21px;margin-top:4px\">OAK → SEA after work<\/h2>\n<p>Pick up the round-trip rental (Costco Travel) at the SeaTac rental car facility and drive north about 1½ hours on I-5.<\/p>\n<p>Sleep two nights at the <b>Best Western Plus Burlington – Skagit Valley Inn<\/b>, 900 Andis Rd, right off I-5 exit 230. It’s 25 minutes from the Anacortes ferry and the start of SR-20 to the mountains.<\/p>\n<div class=\"actions\"><a href=\"https://www.google.com/maps/dir/?api=1&destination=Best+Western+Plus+Burlington+Skagit+Valley+Inn,+900+Andis+Rd,+Burlington,+WA\" target=\"_blank\" rel=\"noopener\">Navigate to hotel ↗<\/a><\/div>\n<div class=\"cut\"><b>Once dates are set:<\/b> reserve both ferry crossings the moment that season’s space opens. Saturday morning from Anacortes is a peak sailing.<\/div>"},{"n":1,"dow":"Sat","dowLong":"Saturday","kicker":"Day 1 · Saturday · date TBD","title":"Ferry to San Juan Island","sub":"Burlington → Anacortes ferry → Friday Harbor → American Camp → back","color":"#3C7DA6","drive":"~1h + 2 ferries","stamps":1,"start":"burl","end":"burl2","tzline":"Pacific time","cutLabel":"Good to know","cut":"Be in the Anacortes ferry line 45–60 minutes before your reserved sailing. American Camp’s visitor center keeps Thu–Mon 10–3 hours; English Camp (daily 9–5 in summer) is the backup.","gmaps":"https://www.google.com/maps/dir/Best+Western+Plus+Burlington+Skagit+Valley+Inn/Anacortes+Ferry+Terminal/American+Camp+Visitor+Center,+4668+Cattle+Point+Rd,+Friday+Harbor,+WA/Friday+Harbor+Ferry+Terminal"},{"n":2,"dow":"Sun","dowLong":"Sunday","kicker":"Day 2 · Sunday · date TBD","title":"Up the North Cascades Highway","sub":"Burlington → Newhalem → Diablo Lake Overlook → SEA","color":"#C8457E","drive":"~4h 45m","stamps":3,"start":"burl2","end":"sea","tzline":"Pacific time","cutLabel":"Good to know","cut":"The visitor center opens at 9. Call (360) 854-7200 before the trip to confirm all three complex stamps are at Newhalem. Book a flight home at 5 PM or later.","gmaps":"https://www.google.com/maps/dir/Best+Western+Plus+Burlington+Skagit+Valley+Inn/North+Cascades+Visitor+Center,+Newhalem,+WA/Diablo+Lake+Overlook/Seattle-Tacoma+International+Airport"}],"stops":[{"d":1,"kind":"point","k":"anaf","from":"Burlington","leave":"~7:45 AM","drive":"~25m","arrive":"~8:10 AM","z":"PT","name":"Anacortes ferry terminal","place":"Washington State Ferries","addr":"Anacortes Ferry Terminal, 2100 Ferry Terminal Rd, Anacortes, WA","via":"SR-20 W through March Point and Anacortes, then Oakes Ave to the terminal.","note":"Plan around a morning sailing to Friday Harbor (pick it when you reserve). The crossing is about an hour direct, longer if the boat stops at Lopez or Orcas.","warn":"Vehicle reservations are strongly recommended on this route. Arrive 45–60 minutes before your reserved sailing."},{"d":1,"kind":"stop","k":"amca","from":"Friday Harbor","drive":"~15m","arrive":"~10:45 AM","z":"PT","name":"San Juan Island NHP","type":"National Historical Park","place":"American Camp Visitor Center","addr":"American Camp Visitor Center, 4668 Cattle Point Rd, Friday Harbor, WA","where":"American Camp Visitor Center","hrs":"Thu–Mon 10–3 (confirm in the NPS app)","color":"#3C7DA6","via":"Spring St → Mullis St, which becomes Cattle Point Rd. About 6 miles south of town.","ok":"Backup: English Camp visitor center, 9 miles northwest of town on West Valley Rd, open daily 9–5 from late May to early September.","about":"In 1859 an American settler shot a British pig, and the two countries camped troops at opposite ends of this island for 12 years over a border neither would give up. Kaiser Wilhelm I settled it in 1872. The only casualty was the pig."},{"d":1,"kind":"point","k":"fhtn","from":"American Camp","drive":"~15m","arrive":"~12:00 PM","z":"PT","name":"Lunch in Friday Harbor","place":"Steps from the ferry","addr":"Friday Harbor, WA","note":"Eat near the ferry dock, then get in the line for your reserved sailing back to Anacortes."},{"d":1,"kind":"night","k":"burl2","from":"Anacortes","drive":"~25m","arrive":"~4:00 PM","z":"PT","name":"Burlington, WA","addr":"Best Western Plus Burlington Skagit Valley Inn, 900 Andis Rd, Burlington, WA","via":"Early-afternoon ferry back to Anacortes (reserve this one too), then SR-20 E.","note":"Best Western Plus Burlington – Skagit Valley Inn, second night. Easy evening; tomorrow leaves at 7:45."},{"d":2,"kind":"stop","k":"noca","from":"Burlington","leave":"7:45 AM","drive":"~1h 30m","arrive":"~9:15 AM","z":"PT","name":"North Cascades NP","unit":"North Cascades NP","type":"National Park","place":"North Cascades Visitor Center, Newhalem","addr":"North Cascades Visitor Center, Newhalem, WA","where":"North Cascades Visitor Center","hrs":"Daily 9–5 in season (late May – late Sept in 2025)","color":"#2E8C8A","via":"SR-20 E through Sedro-Woolley, Concrete and Marblemount, 63 miles. Turn at milepost 120 and cross the river to the visitor center.","also":[{"id":"rola","name":"Ross Lake NRA","where":"North Cascades Visitor Center","hrs":"Same desk"},{"id":"lach","name":"Lake Chelan NRA","where":"North Cascades Visitor Center","hrs":"Same desk"},{"id":"pct","name":"Pacific Crest NST","where":"North Cascades Visitor Center","hrs":"If it’s on the desk","bonus":true}],"warn":"Not every complex stamp is at every location. Call (360) 854-7200 to confirm Newhalem has Ross Lake and Lake Chelan.","ok":"New park for the 64. Lake Chelan without the four-hour boat to Stehekin.","about":"Over 300 glaciers, more than any other park in the lower 48. Newhalem is a company town Seattle City Light built in the 1920s to run the Skagit River dams that still power the city."},{"d":2,"kind":"point","k":"diab","from":"Newhalem","drive":"~20m","arrive":"~10:45 AM","z":"PT","name":"Diablo Lake Overlook","place":"SR-20, milepost 132","addr":"Diablo Lake Overlook, North Cascades Hwy, WA","note":"A paved pullout above the lake. Glacial silt turns the water bright turquoise, brightest in midday sun. View from the parking area, no hike needed.","ok":"Turn around here; the drive home is back the way you came."},{"d":2,"kind":"home","k":"sea","from":"Diablo Lake","leave":"~11:15 AM","drive":"~3h","arrive":"~2:15 PM","z":"PT","title":"Seattle → home","note":"Lunch on the way (Burlington or Everett), return the car at the SeaTac rental car facility, fly home in the evening.","navTo":"Seattle-Tacoma International Airport Rental Car Facility, 3150 S 160th St, SeaTac, WA","navLabel":"Navigate to car return ↗","via":"SR-20 W back to I-5 at Burlington, then I-5 S. Sunday southbound traffic builds after 3 PM near Everett."}],"library":"index.html"};
 const ROUTE = TRIP.route, DAYS = TRIP.days, STOPS = TRIP.stops;
 const LASTDAY = DAYS.length - 1;
 let n = 0; const NUMOF = {};
@@ -220,10 +220,11 @@ const SKEY = TRIP.slug + '-book-stamps', PKEY = TRIP.slug + '-book-page';
 const UNITS = [];
 STOPS.filter(s => s.kind === 'stop' && !s.stampId).forEach(s => {
   UNITS.push({ id: s.k, name: s.unit || s.name, d: s.d, place: s.place, label: s.num, color: s.boxColor || stopColor(s) });
-  (s.also || []).forEach(u => UNITS.push({ id: u.id, name: u.name, d: s.d, place: s.place, label: s.num + '+', color: u.color || stopColor(s) }));
+  (s.also || []).forEach(u => UNITS.push({ id: u.id, name: u.name, d: s.d, place: s.place, label: s.num + '+', color: u.color || stopColor(s), bonus: !!u.bonus }));
 });
 const UNIT = Object.fromEntries(UNITS.map(u => [u.id, u]));
-const NSTAMPS = UNITS.length;
+// bonus cancellations (also[].bonus) get a toggle but don't count toward the trip's stamps
+const NSTAMPS = UNITS.filter(u => !u.bonus).length;
 let got = {};
 try { got = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { got = {}; }
 // stamps already collected (past trips): checked unless unticked on this device
@@ -254,7 +255,7 @@ function buildMap(svg, o) {
   base.querySelectorAll('.cl').forEach(t => t.setAttribute('dy', (-s * 9).toFixed(1)));
   svg.appendChild(base);
   // whole route, faint
-  el('path', { d: routeD(ROUTE), class: 'rt', stroke: '#B9C6D2', 'stroke-width': 2 }, svg);
+  el('path', { d: routeD(ROUTE), class: 'rt', stroke: '#B4C4C2', 'stroke-width': 2 }, svg);
   // day segments
   for (let d = 1; d <= LASTDAY; d++) {
     if (!DAYS[d].start) continue;
@@ -272,12 +273,12 @@ function buildMap(svg, o) {
   });
   // overnight dots
   STOPS.filter(x => x.kind === 'night').map(x => x.k).forEach(k => {
-    const c = el('circle', { cx: PT[k][0], cy: PT[k][1], r: s * 7, fill: '#1F2D3C', stroke: '#FFFFFF', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }, svg);
+    const c = el('circle', { cx: PT[k][0], cy: PT[k][1], r: s * 7, fill: '#2E2232', stroke: '#FFFFFF', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }, svg);
   });
   // points of interest (no stamp)
   STOPS.filter(x => x.kind === 'point').forEach(x => {
     const now = x.k === o.now;
-    el('circle', { cx: PT[x.k][0], cy: PT[x.k][1], r: s * (now ? 11 : 6), fill: now ? DAYS[x.d].color : '#FFFFFF', stroke: '#1F2D3C', 'stroke-width': now ? 3 : 1.5, 'vector-effect': 'non-scaling-stroke', opacity: o.dayFocus && o.dayFocus !== x.d ? .4 : 1 }, svg);
+    el('circle', { cx: PT[x.k][0], cy: PT[x.k][1], r: s * (now ? 11 : 6), fill: now ? DAYS[x.d].color : '#FFFFFF', stroke: '#2E2232', 'stroke-width': now ? 3 : 1.5, 'vector-effect': 'non-scaling-stroke', opacity: o.dayFocus && o.dayFocus !== x.d ? .4 : 1 }, svg);
   });
   // pins (draw current last)
   const r = s * (o.pinR || 16);
@@ -313,7 +314,7 @@ const pageOfStop = {};
 // Cover
 addPage('cover', `
   ${TRIP.placeholder ? `<div class="ph">${esc(TRIP.placeholder)}</div>` : ''}
-  <div class="kicker" style="color:#C8423E">Trip book</div>
+  <div class="kicker" style="color:#C8457E">Trip book</div>
   <h1 class="serif">${esc(TRIP.title)}</h1>
   <div class="sub">${esc(TRIP.subtitle)}</div>
   <svg class="map" id="coverMap" style="aspect-ratio:1/1.05"></svg>
@@ -321,7 +322,7 @@ addPage('cover', `
     ${TRIP.chips.map((c, i) => `<span class="chip${i ? '' : ' hot'}">${esc(c)}</span>`).join('')}
   </div>
   <div class="legend" id="legend"></div>
-  <div class="tally"><div><div style="font-size:12px;color:#E3B75A;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Stamps this trip</div><div class="n"><span class="gotN">0</span> / ${NSTAMPS}</div></div><div style="font-size:30px">◈</div></div>
+  <div class="tally"><div><div style="font-size:12px;color:#6FC7C4;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Stamps this trip</div><div class="n"><span class="gotN">0</span> / ${NSTAMPS}</div></div><div style="font-size:30px">◈</div></div>
   <div class="swipe">Swipe or tap Next to turn the page ›</div>
   ${TRIP.itinerary ? `<a class="backlink" href="${TRIP.itinerary}">← Full itinerary page</a>` : ''}
   ${TRIP.library ? `<a class="backlink" href="${TRIP.library}">📚 All trip books</a>` : ''}
@@ -382,7 +383,7 @@ for (let d = 1; d <= LASTDAY; d++) {
         <div><div class="fr">${s.leave ? 'Leave ' + esc(s.from) + ' ' + s.leave : 'From ' + esc(s.from)}</div><div class="dt">${s.drive}</div>${s.tz ? `<div class="tz">${s.tz}</div>` : ''}</div>
         <div class="arr"><div class="lab">${s.arriveLabel || 'Arrive'}</div><div class="t">${s.arrive}</div><div class="z">${s.z}</div></div>
       </div>
-      ${s.via ? `<div class="note" style="background:#F2F5F7">${esc(s.via)}</div>` : ''}`;
+      ${s.via ? `<div class="note" style="background:#F2F7F6">${esc(s.via)}</div>` : ''}`;
     const mapSvg = `<svg class="map" style="aspect-ratio:1.7/1" data-map="${fromKey},${s.k}"></svg>`;
     let html, label;
     if (s.kind === 'stop') {
@@ -419,7 +420,7 @@ for (let d = 1; d <= LASTDAY; d++) {
         ${driveCard}
         ${mapSvg}
         <div class="stopname"><h2 class="serif">${esc(s.name)}</h2>${s.place ? `<div class="place">${esc(s.place)}</div>` : ''}</div>
-        ${s.bonus ? `<div class="stampbox" style="border-color:#8FA0B1"><div class="kicker" style="color:#5A6B7C">◈ ${esc(s.bonus.title || 'Bonus cancellation · optional')}</div><div class="where">${esc(s.bonus.where)}</div>${s.bonus.hrs ? `<div class="hrs">${esc(s.bonus.hrs)}</div>` : ''}</div>` : ''}
+        ${s.bonus ? `<div class="stampbox" style="border-color:#9AA8A6"><div class="kicker" style="color:#5F5866">◈ ${esc(s.bonus.title || 'Bonus cancellation · optional')}</div><div class="where">${esc(s.bonus.where)}</div>${s.bonus.hrs ? `<div class="hrs">${esc(s.bonus.hrs)}</div>` : ''}</div>` : ''}
         ${s.note ? `<p>${esc(s.note)}</p>` : ''}
         ${s.warn ? `<div class="note warn">⚠ ${esc(s.warn)}</div>` : ''}
         ${s.acc ? `<div class="note acc">♿ ${esc(s.acc)}</div>` : ''}
@@ -440,7 +441,7 @@ for (let d = 1; d <= LASTDAY; d++) {
         <p>${esc(s.note)}</p>
         ${s.html || ''}
         <div class="actions"><a href="${nav(s.addr || s.name)}" target="_blank" rel="noopener">Navigate ↗</a></div>
-        <div class="cut" style="background:#F2F5F7;border-left-color:${next.color}"><b>Tomorrow · ${DL(d + 1)}: ${esc(next.title)}</b><br>${nextLine}</div>`;
+        <div class="cut" style="background:#F2F7F6;border-left-color:${next.color}"><b>Tomorrow · ${DL(d + 1)}: ${esc(next.title)}</b><br>${nextLine}</div>`;
       label = '☾ Sleep in ' + s.name;
     } else {
       html = `
@@ -453,7 +454,7 @@ for (let d = 1; d <= LASTDAY; d++) {
         <p>${esc(s.note)}</p>
         ${s.html || ''}
         <div class="actions"><a href="${nav(s.navTo)}" target="_blank" rel="noopener">${esc(s.navLabel || 'Navigate ↗')}</a></div>
-        <div class="tally" style="background:#1F2D3C;color:#EEF2F5;margin-top:16px"><div><div style="font-size:12px;color:#E3B75A;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Stamps collected</div><div class="n"><span class="gotN">0</span> / ${NSTAMPS}</div></div><div style="font-size:30px">◈</div></div>
+        <div class="tally" style="background:#2E2232;color:#F1F5F4;margin-top:16px"><div><div style="font-size:12px;color:#6FC7C4;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Stamps collected</div><div class="n"><span class="gotN">0</span> / ${NSTAMPS}</div></div><div style="font-size:30px">◈</div></div>
         <ul class="chk" id="chk"></ul>`;
       label = '✈︎ ' + s.title;
     }
@@ -472,16 +473,16 @@ document.getElementById('chk').innerHTML = UNITS.map(u =>
   `<li data-got="${u.id}"><span class="bx"></span><span>${u.label}. ${esc(u.name)}<small>${DL(u.d)} · ${esc(u.place)}</small></span></li>`).join('');
 
 function renderGot() {
-  const c = UNITS.filter(u => got[u.id]).length;
+  const c = UNITS.filter(u => got[u.id] && !u.bonus).length;
   document.querySelectorAll('.gotN').forEach(e => e.textContent = c);
   document.querySelectorAll('button.got').forEach(b => {
     const on = !!got[b.dataset.got], col = UNIT[b.dataset.got].color;
-    b.classList.toggle('on', on); b.style.background = on ? col : '#E9EEF2';
+    b.classList.toggle('on', on); b.style.background = on ? col : '#E4EFEE';
     b.textContent = on ? '✓ Stamp collected' : 'Tap when you’ve got the stamp';
   });
   document.querySelectorAll('.chk li').forEach(li => {
     const on = !!got[li.dataset.got], bx = li.querySelector('.bx'), col = UNIT[li.dataset.got].color;
-    bx.textContent = on ? '✓' : ''; bx.style.background = on ? col : 'transparent'; bx.style.borderColor = on ? col : '#D0DAE3';
+    bx.textContent = on ? '✓' : ''; bx.style.background = on ? col : 'transparent'; bx.style.borderColor = on ? col : '#C4D6D4';
   });
 }
 
@@ -535,9 +536,9 @@ document.addEventListener('click', e => {
 /* ---------- contents ---------- */
 const toc = document.getElementById('toc'), tocPanel = document.getElementById('tocPanel');
 function openToc() {
-  let h = '<div class="kicker" style="color:#C8423E">Pages</div>', grp = '';
+  let h = '<div class="kicker" style="color:#C8457E">Pages</div>', grp = '';
   pages.forEach((p, i) => {
-    if (p.group !== grp) { grp = p.group; const isDay = typeof grp === 'number'; h += `<h3 style="color:${isDay ? DAYS[grp].color : '#5A6B7C'}">${isDay ? DL(grp) + (DAYS[grp].dow ? ' · ' + DAYS[grp].dow : '') : grp}</h3>`; }
+    if (p.group !== grp) { grp = p.group; const isDay = typeof grp === 'number'; h += `<h3 style="color:${isDay ? DAYS[grp].color : '#5F5866'}">${isDay ? DL(grp) + (DAYS[grp].dow ? ' · ' + DAYS[grp].dow : '') : grp}</h3>`; }
     h += `<a href="#" data-p="${i}" class="${i === idx ? 'cur' : ''}">${esc(p.label)}<span>${i + 1}</span></a>`;
   });
   tocPanel.innerHTML = h; toc.classList.add('open');

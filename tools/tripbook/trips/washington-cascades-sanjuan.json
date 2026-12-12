@@ -1,0 +1,446 @@
+{
+ "slug": "washington-cascades-sanjuan",
+ "book": "cascades-sanjuan",
+ "emoji": "🏔️",
+ "poster": "ridges",
+ "title": "North Cascades & San Juan Weekend",
+ "short": "North Cascades",
+ "placeholder": "Placeholder · late May to early September",
+ "subtitle": "Fly into Seattle Friday night. Saturday is a ferry to San Juan Island for the Pig War stamp; Sunday runs up the North Cascades Highway to Newhalem for North Cascades, Ross Lake and Lake Chelan in one stop, with Diablo Lake on the way home.",
+ "chips": [
+  "4 new stamps",
+  "+1 national park",
+  "2 ferry crossings",
+  "Pacific time"
+ ],
+ "itinerary": "washington-cascades-sanjuan.html",
+ "theme": {
+  "#1E1D33": "#251B28",
+  "#26243F": "#2E2232",
+  "#2C2A47": "#36293B",
+  "#322F51": "#3F2F44",
+  "#38355A": "#4A3850",
+  "#E2603A": "#C8457E",
+  "#E9E6FA": "#F1F5F4",
+  "#CFCBE6": "#CFE0DE",
+  "#A9A4C8": "#6FC7C4",
+  "#C9C4E4": "#C4D6D4",
+  "#EDEAF9": "#F1F5F4",
+  "#8F8AB4": "#6FC7C4",
+  "#B8B3C8": "#B4C4C2",
+  "#EEEBF7": "#E4EFEE",
+  "#F1EFF7": "#F2F7F6",
+  "#6E6A88": "#5F5866",
+  "#9C97B4": "#9AA8A6",
+  "#ECE9F2": "#E7EEED",
+  "#FBFAF6": "#F8FAF9",
+  "#E7E3D9": "#D8E3E1",
+  "#EFEDE6": "#E9EFEE",
+  "#7C7896": "#5F5866",
+  "#FFF3EE": "#FCEDF3"
+ },
+ "legMinW": 300,
+ "map": {
+  "bbox": [
+   [
+    -123.65,
+    48.85
+   ],
+   [
+    -120.9,
+    47.38
+   ]
+  ],
+  "states": [
+   "Washington",
+   "Oregon",
+   "Idaho"
+  ],
+  "highlight": [
+   "Washington"
+  ],
+  "stateLabels": [
+   [
+    "WASHINGTON",
+    -121.55,
+    47.75
+   ]
+  ],
+  "cities": [
+   [
+    "Seattle",
+    -122.335,
+    47.62
+   ],
+   [
+    "Everett",
+    -122.2,
+    47.98
+   ],
+   [
+    "Mount Vernon",
+    -122.33,
+    48.42
+   ],
+   [
+    "Anacortes",
+    -122.61,
+    48.51
+   ],
+   [
+    "Friday Harbor",
+    -122.975,
+    48.552
+   ],
+   [
+    "Sedro-Woolley",
+    -122.236,
+    48.503
+   ],
+   [
+    "Marblemount",
+    -121.44,
+    48.53
+   ]
+  ],
+  "points": {
+   "sea": [
+    -122.3088,
+    47.4502
+   ],
+   "sea0": [
+    -122.3089,
+    47.4503
+   ],
+   "w_sea5": [
+    -122.29,
+    47.55
+   ],
+   "w_sea": [
+    -122.32,
+    47.66
+   ],
+   "w_lynn": [
+    -122.29,
+    47.82
+   ],
+   "w_ev": [
+    -122.2,
+    47.98
+   ],
+   "w_mar": [
+    -122.18,
+    48.08
+   ],
+   "w_mv": [
+    -122.33,
+    48.42
+   ],
+   "burl": [
+    -122.328,
+    48.4685
+   ],
+   "burl2": [
+    -122.3279,
+    48.4686
+   ],
+   "w_mp": [
+    -122.55,
+    48.475
+   ],
+   "w_ana": [
+    -122.63,
+    48.495
+   ],
+   "anaf": [
+    -122.6785,
+    48.5065
+   ],
+   "w_tp": [
+    -122.81,
+    48.525
+   ],
+   "w_up": [
+    -122.93,
+    48.555
+   ],
+   "fhar": [
+    -123.0135,
+    48.5355
+   ],
+   "amca": [
+    -123.0235,
+    48.4655
+   ],
+   "fhtn": [
+    -123.0165,
+    48.534
+   ],
+   "w_bur2": [
+    -122.31,
+    48.48
+   ],
+   "w_sw": [
+    -122.236,
+    48.503
+   ],
+   "w_con": [
+    -121.75,
+    48.54
+   ],
+   "w_rock": [
+    -121.6,
+    48.488
+   ],
+   "w_mm": [
+    -121.44,
+    48.53
+   ],
+   "noca": [
+    -121.2602,
+    48.6727
+   ],
+   "w_gorge": [
+    -121.18,
+    48.7
+   ],
+   "diab": [
+    -121.0959,
+    48.7139
+   ]
+  }
+ },
+ "airports": [
+  [
+   "sea",
+   "SEA"
+  ]
+ ],
+ "route": [
+  "sea0",
+  "w_sea5",
+  "w_sea",
+  "w_lynn",
+  "w_ev",
+  "w_mar",
+  "w_mv",
+  "burl",
+  "w_mp",
+  "w_ana",
+  "anaf",
+  "w_tp",
+  "w_up",
+  "fhar",
+  "amca",
+  "fhtn",
+  "w_up",
+  "w_tp",
+  "anaf",
+  "w_ana",
+  "w_mp",
+  "burl2",
+  "w_bur2",
+  "w_sw",
+  "w_con",
+  "w_rock",
+  "w_mm",
+  "noca",
+  "w_gorge",
+  "diab",
+  "w_gorge",
+  "noca",
+  "w_mm",
+  "w_rock",
+  "w_con",
+  "w_sw",
+  "w_bur2",
+  "w_mv",
+  "w_mar",
+  "w_ev",
+  "w_lynn",
+  "w_sea",
+  "w_sea5",
+  "sea"
+ ],
+ "days": [
+  {
+   "n": 0,
+   "dow": "Fri",
+   "dowLong": "Friday",
+   "kicker": "Day 0 · Friday · date TBD",
+   "title": "Fly to Seattle",
+   "color": "#3F2F44",
+   "meta": "No stamps · travel only",
+   "html": "<div class=\"moon\" style=\"margin-top:18px\">✈︎</div>\n<h2 class=\"serif\" style=\"font-size:21px;margin-top:4px\">OAK → SEA after work</h2>\n<p>Pick up the round-trip rental (Costco Travel) at the SeaTac rental car facility and drive north about 1½ hours on I-5.</p>\n<p>Sleep two nights at the <b>Best Western Plus Burlington – Skagit Valley Inn</b>, 900 Andis Rd, right off I-5 exit 230. It’s 25 minutes from the Anacortes ferry and the start of SR-20 to the mountains.</p>\n<div class=\"actions\"><a href=\"https://www.google.com/maps/dir/?api=1&destination=Best+Western+Plus+Burlington+Skagit+Valley+Inn,+900+Andis+Rd,+Burlington,+WA\" target=\"_blank\" rel=\"noopener\">Navigate to hotel ↗</a></div>\n<div class=\"cut\"><b>Once dates are set:</b> reserve both ferry crossings the moment that season’s space opens. Saturday morning from Anacortes is a peak sailing.</div>"
+  },
+  {
+   "n": 1,
+   "dow": "Sat",
+   "dowLong": "Saturday",
+   "kicker": "Day 1 · Saturday · date TBD",
+   "title": "Ferry to San Juan Island",
+   "sub": "Burlington → Anacortes ferry → Friday Harbor → American Camp → back",
+   "color": "#3C7DA6",
+   "drive": "~1h + 2 ferries",
+   "stamps": 1,
+   "start": "burl",
+   "end": "burl2",
+   "tzline": "Pacific time",
+   "cutLabel": "Good to know",
+   "cut": "Be in the Anacortes ferry line 45–60 minutes before your reserved sailing. American Camp’s visitor center keeps Thu–Mon 10–3 hours; English Camp (daily 9–5 in summer) is the backup.",
+   "gmaps": "https://www.google.com/maps/dir/Best+Western+Plus+Burlington+Skagit+Valley+Inn/Anacortes+Ferry+Terminal/American+Camp+Visitor+Center,+4668+Cattle+Point+Rd,+Friday+Harbor,+WA/Friday+Harbor+Ferry+Terminal"
+  },
+  {
+   "n": 2,
+   "dow": "Sun",
+   "dowLong": "Sunday",
+   "kicker": "Day 2 · Sunday · date TBD",
+   "title": "Up the North Cascades Highway",
+   "sub": "Burlington → Newhalem → Diablo Lake Overlook → SEA",
+   "color": "#C8457E",
+   "drive": "~4h 45m",
+   "stamps": 3,
+   "start": "burl2",
+   "end": "sea",
+   "tzline": "Pacific time",
+   "cutLabel": "Good to know",
+   "cut": "The visitor center opens at 9. Call (360) 854-7200 before the trip to confirm all three complex stamps are at Newhalem. Book a flight home at 5 PM or later.",
+   "gmaps": "https://www.google.com/maps/dir/Best+Western+Plus+Burlington+Skagit+Valley+Inn/North+Cascades+Visitor+Center,+Newhalem,+WA/Diablo+Lake+Overlook/Seattle-Tacoma+International+Airport"
+  }
+ ],
+ "stops": [
+  {
+   "d": 1,
+   "kind": "point",
+   "k": "anaf",
+   "from": "Burlington",
+   "leave": "~7:45 AM",
+   "drive": "~25m",
+   "arrive": "~8:10 AM",
+   "z": "PT",
+   "name": "Anacortes ferry terminal",
+   "place": "Washington State Ferries",
+   "addr": "Anacortes Ferry Terminal, 2100 Ferry Terminal Rd, Anacortes, WA",
+   "via": "SR-20 W through March Point and Anacortes, then Oakes Ave to the terminal.",
+   "note": "Plan around a morning sailing to Friday Harbor (pick it when you reserve). The crossing is about an hour direct, longer if the boat stops at Lopez or Orcas.",
+   "warn": "Vehicle reservations are strongly recommended on this route. Arrive 45–60 minutes before your reserved sailing."
+  },
+  {
+   "d": 1,
+   "kind": "stop",
+   "k": "amca",
+   "from": "Friday Harbor",
+   "drive": "~15m",
+   "arrive": "~10:45 AM",
+   "z": "PT",
+   "name": "San Juan Island NHP",
+   "type": "National Historical Park",
+   "place": "American Camp Visitor Center",
+   "addr": "American Camp Visitor Center, 4668 Cattle Point Rd, Friday Harbor, WA",
+   "where": "American Camp Visitor Center",
+   "hrs": "Thu–Mon 10–3 (confirm in the NPS app)",
+   "color": "#3C7DA6",
+   "via": "Spring St → Mullis St, which becomes Cattle Point Rd. About 6 miles south of town.",
+   "ok": "Backup: English Camp visitor center, 9 miles northwest of town on West Valley Rd, open daily 9–5 from late May to early September.",
+   "about": "In 1859 an American settler shot a British pig, and the two countries camped troops at opposite ends of this island for 12 years over a border neither would give up. Kaiser Wilhelm I settled it in 1872. The only casualty was the pig."
+  },
+  {
+   "d": 1,
+   "kind": "point",
+   "k": "fhtn",
+   "from": "American Camp",
+   "drive": "~15m",
+   "arrive": "~12:00 PM",
+   "z": "PT",
+   "name": "Lunch in Friday Harbor",
+   "place": "Steps from the ferry",
+   "addr": "Friday Harbor, WA",
+   "note": "Eat near the ferry dock, then get in the line for your reserved sailing back to Anacortes."
+  },
+  {
+   "d": 1,
+   "kind": "night",
+   "k": "burl2",
+   "from": "Anacortes",
+   "drive": "~25m",
+   "arrive": "~4:00 PM",
+   "z": "PT",
+   "name": "Burlington, WA",
+   "addr": "Best Western Plus Burlington Skagit Valley Inn, 900 Andis Rd, Burlington, WA",
+   "via": "Early-afternoon ferry back to Anacortes (reserve this one too), then SR-20 E.",
+   "note": "Best Western Plus Burlington – Skagit Valley Inn, second night. Easy evening; tomorrow leaves at 7:45."
+  },
+  {
+   "d": 2,
+   "kind": "stop",
+   "k": "noca",
+   "from": "Burlington",
+   "leave": "7:45 AM",
+   "drive": "~1h 30m",
+   "arrive": "~9:15 AM",
+   "z": "PT",
+   "name": "North Cascades NP",
+   "unit": "North Cascades NP",
+   "type": "National Park",
+   "place": "North Cascades Visitor Center, Newhalem",
+   "addr": "North Cascades Visitor Center, Newhalem, WA",
+   "where": "North Cascades Visitor Center",
+   "hrs": "Daily 9–5 in season (late May – late Sept in 2025)",
+   "color": "#2E8C8A",
+   "via": "SR-20 E through Sedro-Woolley, Concrete and Marblemount, 63 miles. Turn at milepost 120 and cross the river to the visitor center.",
+   "also": [
+    {
+     "id": "rola",
+     "name": "Ross Lake NRA",
+     "where": "North Cascades Visitor Center",
+     "hrs": "Same desk"
+    },
+    {
+     "id": "lach",
+     "name": "Lake Chelan NRA",
+     "where": "North Cascades Visitor Center",
+     "hrs": "Same desk"
+    },
+    {
+     "id": "pct",
+     "name": "Pacific Crest NST",
+     "where": "North Cascades Visitor Center",
+     "hrs": "If it’s on the desk",
+     "bonus": true
+    }
+   ],
+   "warn": "Not every complex stamp is at every location. Call (360) 854-7200 to confirm Newhalem has Ross Lake and Lake Chelan.",
+   "ok": "New park for the 64. Lake Chelan without the four-hour boat to Stehekin.",
+   "about": "Over 300 glaciers, more than any other park in the lower 48. Newhalem is a company town Seattle City Light built in the 1920s to run the Skagit River dams that still power the city."
+  },
+  {
+   "d": 2,
+   "kind": "point",
+   "k": "diab",
+   "from": "Newhalem",
+   "drive": "~20m",
+   "arrive": "~10:45 AM",
+   "z": "PT",
+   "name": "Diablo Lake Overlook",
+   "place": "SR-20, milepost 132",
+   "addr": "Diablo Lake Overlook, North Cascades Hwy, WA",
+   "note": "A paved pullout above the lake. Glacial silt turns the water bright turquoise, brightest in midday sun. View from the parking area, no hike needed.",
+   "ok": "Turn around here; the drive home is back the way you came."
+  },
+  {
+   "d": 2,
+   "kind": "home",
+   "k": "sea",
+   "from": "Diablo Lake",
+   "leave": "~11:15 AM",
+   "drive": "~3h",
+   "arrive": "~2:15 PM",
+   "z": "PT",
+   "title": "Seattle → home",
+   "note": "Lunch on the way (Burlington or Everett), return the car at the SeaTac rental car facility, fly home in the evening.",
+   "navTo": "Seattle-Tacoma International Airport Rental Car Facility, 3150 S 160th St, SeaTac, WA",
+   "navLabel": "Navigate to car return ↗",
+   "via": "SR-20 W back to I-5 at Burlington, then I-5 S. Sunday southbound traffic builds after 3 PM near Everett."
+  }
+ ]
+}
