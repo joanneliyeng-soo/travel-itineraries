@@ -1,0 +1,414 @@
+{
+ "slug": "feb2027-washington-winter",
+ "book": "washington-winter",
+ "emoji": "🌲",
+ "poster": "ridges",
+ "title": "Washington Winter Weekend",
+ "short": "Washington",
+ "start": "2027-02-26",
+ "end": "2027-02-28",
+ "subtitle": "Fri Feb 26 – Sun Feb 28, 2027. Longmire, Port Angeles and the Bainbridge memorial on Saturday, then a Whidbey ferry hop to Ebey’s Landing and the Klondike in Pioneer Square on Sunday.",
+ "chips": [
+  "5 new stamps",
+  "+2 national parks",
+  "3 ferry crossings",
+  "Pacific time"
+ ],
+ "itinerary": "feb2027-washington-winter.html",
+ "theme": {
+  "#1E1D33": "#24292E",
+  "#26243F": "#2E3338",
+  "#2C2A47": "#363C42",
+  "#322F51": "#3E454C",
+  "#38355A": "#48505A",
+  "#E2603A": "#C0573A",
+  "#E9E6FA": "#F3F1EC",
+  "#CFCBE6": "#D6DBD8",
+  "#A9A4C8": "#9FC9BC",
+  "#C9C4E4": "#C2CBC7",
+  "#EDEAF9": "#F3F1EC",
+  "#8F8AB4": "#9FC9BC",
+  "#B8B3C8": "#AEB8B4",
+  "#EEEBF7": "#E3ECE8",
+  "#F1EFF7": "#F2F6F4",
+  "#6E6A88": "#5A646B",
+  "#9C97B4": "#8FA39C",
+  "#ECE9F2": "#E6EAE8",
+  "#FBFAF6": "#F7F6F3",
+  "#E7E3D9": "#D6DBD8",
+  "#EFEDE6": "#E8ECEA",
+  "#7C7896": "#5A646B",
+  "#FFF3EE": "#FBEDE8"
+ },
+ "map": {
+  "bbox": [
+   [
+    -123.75,
+    48.35
+   ],
+   [
+    -121.6,
+    46.65
+   ]
+  ],
+  "states": [
+   "Washington",
+   "Oregon",
+   "Idaho"
+  ],
+  "highlight": [
+   "Washington"
+  ],
+  "stateLabels": [
+   [
+    "WASHINGTON",
+    -122.85,
+    46.85
+   ]
+  ],
+  "cities": [
+   [
+    "Seattle",
+    -122.335,
+    47.62
+   ],
+   [
+    "Tacoma",
+    -122.444,
+    47.253
+   ],
+   [
+    "Port Angeles",
+    -123.43,
+    48.118
+   ],
+   [
+    "Everett",
+    -122.2,
+    47.98
+   ],
+   [
+    "Bremerton",
+    -122.63,
+    47.567
+   ]
+  ],
+  "points": {
+   "w_hcb": [
+    -122.62,
+    47.86
+   ],
+   "seah": [
+    -122.2978,
+    47.416
+   ],
+   "w_ash": [
+    -121.96,
+    46.758
+   ],
+   "mini": [
+    -122.5085,
+    47.6155
+   ],
+   "cli": [
+    -122.354,
+    47.976
+   ],
+   "w_i5": [
+    -122.4,
+    47.15
+   ],
+   "w_tac": [
+    -122.44,
+    47.25
+   ],
+   "w_lynn": [
+    -122.29,
+    47.82
+   ],
+   "w_free": [
+    -122.53,
+    48.01
+   ],
+   "colm": [
+    -122.3379,
+    47.6028
+   ],
+   "ebla": [
+    -122.6876,
+    48.2213
+   ],
+   "klse": [
+    -122.3318,
+    47.5993
+   ],
+   "w_pou": [
+    -122.64,
+    47.73
+   ],
+   "muk": [
+    -122.3045,
+    47.948
+   ],
+   "sea": [
+    -122.2935,
+    47.4613
+   ],
+   "lomu": [
+    -121.8123,
+    46.7497
+   ],
+   "wins": [
+    -122.5104,
+    47.6229
+   ],
+   "olvc": [
+    -123.4257,
+    48.0993
+   ],
+   "bwps": [
+    -122.3353,
+    47.6016
+   ],
+   "w_seq": [
+    -123.1,
+    48.08
+   ],
+   "w_elbe": [
+    -122.19,
+    46.765
+   ],
+   "w_bre": [
+    -122.66,
+    47.57
+   ],
+   "w_nar": [
+    -122.55,
+    47.27
+   ],
+   "w_gig": [
+    -122.59,
+    47.35
+   ]
+  }
+ },
+ "airports": [
+  [
+   "sea",
+   "SEA"
+  ]
+ ],
+ "route": [
+  "seah",
+  "w_i5",
+  "w_elbe",
+  "w_ash",
+  "lomu",
+  "w_ash",
+  "w_elbe",
+  "w_i5",
+  "w_tac",
+  "w_nar",
+  "w_gig",
+  "w_bre",
+  "w_pou",
+  "w_hcb",
+  "w_seq",
+  "olvc",
+  "w_seq",
+  "w_hcb",
+  "w_pou",
+  "mini",
+  "wins",
+  "colm",
+  "bwps",
+  "w_lynn",
+  "muk",
+  "cli",
+  "w_free",
+  "ebla",
+  "w_free",
+  "cli",
+  "muk",
+  "w_lynn",
+  "klse",
+  "sea"
+ ],
+ "days": [
+  {
+   "n": 0,
+   "dow": "Fri",
+   "dowLong": "Friday",
+   "date": "Feb 26",
+   "title": "Fly to Seattle",
+   "color": "#3E454C",
+   "meta": "No stamps · travel only",
+   "html": "<div class=\"moon\" style=\"margin-top:18px\">✈︎</div>\n<h2 class=\"serif\" style=\"font-size:21px;margin-top:4px\">OAK → SEA after work</h2>\n<p><b>Southwest WN 4441</b> · OAK 10:00 PM → SEA 12:05 AM, nonstop. Conf. <b>AQSP43</b>.</p>\n<p>Pick up the car (Costco Travel) at the SeaTac rental facility, then straight to the <b>Best Western Seattle Airport Hotel</b>, 20717 International Blvd.</p>\n<div class=\"actions\"><a href=\"https://www.google.com/maps/dir/?api=1&destination=Best+Western+Seattle+Airport+Hotel,+20717+International+Blvd,+SeaTac,+WA\" target=\"_blank\" rel=\"noopener\">Navigate to hotel ↗</a></div>\n<div class=\"note warn\"><b>In the car before Rainier:</b> Autosocks or chains. The park requires every vehicle to carry them Nov 1–May 1, even just to Longmire.</div>"
+  },
+  {
+   "n": 1,
+   "dow": "Sat",
+   "dowLong": "Saturday",
+   "date": "Feb 27",
+   "title": "Rainier, Olympic, Bainbridge",
+   "sub": "SeaTac → Longmire → Port Angeles → Bainbridge → ferry to Seattle",
+   "color": "#4E7A8C",
+   "stamps": 3,
+   "start": "seah",
+   "end": "bwps",
+   "drive": "~6h + ferry",
+   "tzline": "Pacific time",
+   "cut": "Olympic closes at 4 and Bainbridge likely around 4 too. Keep lunch to a quick grab-and-go, and leave Port Angeles by 2:00. If Bainbridge is shut, the History Museum in Winslow (closes 4) is the backup.",
+   "gmaps": "https://www.google.com/maps/dir/Best+Western+Seattle+Airport+Hotel/Longmire+Museum/Olympic+National+Park+Visitor+Center/Bainbridge+Island+Japanese+American+Exclusion+Memorial/Bainbridge+Island+Ferry+Terminal"
+  },
+  {
+   "n": 2,
+   "dow": "Sun",
+   "dowLong": "Sunday",
+   "date": "Feb 28",
+   "title": "Whidbey and the Klondike",
+   "sub": "Seattle → Mukilteo ferry → Coupeville → back across → Pioneer Square → SEA",
+   "color": "#A8432B",
+   "stamps": 2,
+   "start": "bwps",
+   "end": "sea",
+   "drive": "~3h + 2 ferries",
+   "tzline": "Pacific time",
+   "cut": "Coupeville museum opens at 11 on Sundays. Sunday afternoon lines for the Clinton → Mukilteo ferry can be long; Klondike is open until 5, so there’s room.",
+   "gmaps": "https://www.google.com/maps/dir/Best+Western+Plus+Pioneer+Square+Hotel/Mukilteo+Ferry+Terminal/Island+County+Historical+Museum,+Coupeville/Clinton+Ferry+Terminal/Klondike+Gold+Rush+National+Historical+Park,+Seattle/Seattle-Tacoma+International+Airport"
+  }
+ ],
+ "stops": [
+  {
+   "d": 1,
+   "kind": "stop",
+   "k": "lomu",
+   "from": "SeaTac",
+   "leave": "7:15 AM",
+   "drive": "~2h",
+   "arrive": "9:15 AM",
+   "z": "PT",
+   "name": "Mount Rainier NP",
+   "type": "National Park",
+   "place": "Longmire Museum",
+   "addr": "Longmire Museum, Mount Rainier National Park, WA",
+   "where": "Longmire Museum",
+   "hrs": "Open year-round. Check today’s hours in the NPS app.",
+   "color": "#5C7FA3",
+   "via": "I-5 S → WA-7 → WA-706 through Elbe and Ashford, in at the Nisqually Entrance (the only winter vehicle entrance).",
+   "warn": "Chains or Autosocks must be in the car to enter the park Nov 1–May 1. Longmire–Nisqually stays open in winter but can close in big storms; check the park’s road status before you leave.",
+   "ok": "No need to go up to Paradise; Longmire’s stamp is the Mount Rainier stamp.",
+   "about": "Longmire is the park’s oldest developed area, where James Longmire’s mineral-springs resort stood in the 1880s. The museum is in the 1916 park headquarters building."
+  },
+  {
+   "d": 1,
+   "kind": "stop",
+   "k": "olvc",
+   "from": "Longmire",
+   "drive": "~3h40",
+   "arrive": "~1:25 PM",
+   "z": "PT",
+   "name": "Olympic NP",
+   "type": "National Park",
+   "place": "Olympic National Park Visitor Center",
+   "addr": "3002 Mount Angeles Rd, Port Angeles, WA",
+   "where": "Olympic National Park Visitor Center",
+   "hrs": "Daily 9–4 outside summer",
+   "color": "#5E9E8E",
+   "via": "WA-706 → WA-7 to Tacoma → Narrows Bridge → WA-16 → WA-3 → Hood Canal Bridge → US-101 W. Grab-and-go lunch on the way (Gig Harbor or Sequim).",
+   "ok": "Hurricane Ridge isn’t needed; this visitor center has the Olympic stamp.",
+   "about": "Olympic covers nearly a million acres across three ecosystems: glacier-capped mountains, temperate rain forest, and 70 miles of wild coast."
+  },
+  {
+   "d": 1,
+   "kind": "stop",
+   "k": "mini",
+   "from": "Port Angeles",
+   "drive": "~1h45",
+   "arrive": "~3:35 PM",
+   "z": "PT",
+   "name": "Minidoka NHS",
+   "unit": "Minidoka NHS (Bainbridge Island)",
+   "type": "National Historic Site",
+   "place": "Exclusion Memorial visitor center",
+   "addr": "4192 Eagle Harbor Dr NE, Bainbridge Island, WA",
+   "where": "Bainbridge Island Japanese American Exclusion Memorial visitor center",
+   "hrs": "Confirm winter Saturday hours with Minidoka staff",
+   "color": "#8E74A6",
+   "via": "US-101 E → WA-104 → Hood Canal Bridge → WA-3 → WA-305 over Agate Pass onto Bainbridge. Leave Port Angeles by 2:00.",
+   "warn": "Minidoka staff confirmed the official stamp is at the new visitor center (ask staff if it’s not on the desk). Backup: Bainbridge History Museum, 215 Ericksen Ave NE, Winslow, Wed–Sun 10–4.",
+   "ok": "Walk the memorial’s cedar story wall, which names the Bainbridge Islanders removed in 1942.",
+   "about": "In spring 1942, Bainbridge Island’s Japanese American residents were the first in the nation forced from their homes under Executive Order 9066. The memorial is a unit of Minidoka NHS in Idaho."
+  },
+  {
+   "d": 1,
+   "kind": "night",
+   "k": "bwps",
+   "from": "Bainbridge",
+   "drive": "35m ferry",
+   "arrive": "~5:30 PM",
+   "z": "PT",
+   "name": "Seattle (Pioneer Square)",
+   "note": "Best Western Plus Pioneer Square Hotel Downtown. Free breakfast; parking is in a garage (fee). Klondike is a block away, but it’s tomorrow’s last stop.",
+   "via": "Winslow terminal → Bainbridge–Seattle ferry (no reservations, about hourly; eastbound is free) → Colman Dock, a few blocks from the hotel.",
+   "addr": "Best Western Plus Pioneer Square Hotel Downtown, 77 Yesler Way, Seattle, WA"
+  },
+  {
+   "d": 2,
+   "kind": "stop",
+   "k": "ebla",
+   "from": "Pioneer Square",
+   "drive": "~1h45",
+   "arrive": "~11:30 AM",
+   "z": "PT",
+   "name": "Ebey’s Landing NH Reserve",
+   "type": "National Historical Reserve",
+   "place": "Island County Historical Museum",
+   "addr": "908 NW Alexander St, Coupeville, WA",
+   "where": "Island County Historical Museum",
+   "hrs": "Sun 11–4",
+   "color": "#A8432B",
+   "leave": "9:45 AM",
+   "via": "I-5 N → exit 182 → Mukilteo ferry (every ~30 min, 20-min crossing; pay here) → Clinton → WA-525 / WA-20 N to Coupeville.",
+   "ok": "Coupeville’s wharf and Front Street are a short walk from the museum.",
+   "about": "The first national historical reserve, protecting a working rural landscape of farms, prairies and bluffs on central Whidbey Island settled in the 1850s."
+  },
+  {
+   "d": 2,
+   "kind": "stop",
+   "k": "klse",
+   "from": "Coupeville",
+   "drive": "~1h40",
+   "arrive": "~2:30 PM",
+   "z": "PT",
+   "name": "Klondike Gold Rush NHP",
+   "type": "National Historical Park",
+   "place": "Seattle Unit visitor center",
+   "addr": "319 2nd Ave S, Seattle, WA",
+   "where": "Klondike Gold Rush visitor center",
+   "hrs": "Wed–Sun 10–5",
+   "color": "#C4902F",
+   "via": "WA-20 / WA-525 S → Clinton ferry (return is free) → Mukilteo → I-5 S to Pioneer Square.",
+   "ok": "Ask the rangers whether the REI Outdoor Recreation Information Center has North Cascades stamps.",
+   "about": "In 1897 the steamer Portland landed in Seattle with “a ton of gold,” and the city became the outfitting point for 70,000 stampeders headed north to the Klondike."
+  },
+  {
+   "d": 2,
+   "kind": "home",
+   "k": "sea",
+   "from": "Pioneer Square",
+   "drive": "~25m",
+   "arrive": "8:50 PM",
+   "z": "PT",
+   "title": "Seattle → home",
+   "note": "Southwest WN 4229 · SEA 8:50 PM → OAK 11:00 PM, nonstop. Conf. AQSP43.",
+   "navTo": "Seattle-Tacoma International Airport Rental Car Facility, 3150 S 160th St, SeaTac, WA",
+   "navLabel": "Navigate to car return ↗",
+   "leave": "~6:00 PM",
+   "arriveLabel": "Flight",
+   "via": "Dinner in Seattle first, then I-5 S to the SeaTac rental car facility."
+  }
+ ],
+ "placeholder": "",
+ "legMinW": 300
+}

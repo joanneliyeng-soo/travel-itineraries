@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<title>Washington Winter Weekend · Trip Book</title>
+<style>
+  html, body { margin:0 !important; padding:0 !important; background:#24292E !important; color:#2E3338 !important; height:100%; overflow:hidden; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size:15px; line-height:1.45; }
+  .serif { font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+
+  .app { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; padding:max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); }
+  .topbar, .bottombar { width:100%; max-width:520px; display:flex; align-items:center; justify-content:space-between; color:#D6DBD8; font-size:13px; }
+  .topbar { padding:2px 4px 8px; }
+  .topbar .t { font-weight:600; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0 10px; }
+  .btn-ghost { background:#363C42; color:#F3F1EC; border:0; border-radius:999px; padding:7px 13px; font-size:13px; font-weight:600; cursor:pointer; }
+  .pgnum { font-variant-numeric:tabular-nums; color:#9FC9BC; white-space:nowrap; }
+
+  .book { position:relative; flex:1; width:100%; max-width:520px; perspective:1800px; }
+  .book::before { content:""; position:absolute; left:-4px; top:6px; bottom:-4px; right:4px; background:#D6DBD8; border-radius:6px 16px 16px 6px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
+  .page { position:absolute; inset:0; display:none; background:#F7F6F3; border-radius:4px 14px 14px 4px; overflow:hidden; transform-origin:left center; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .page::before { content:""; position:absolute; left:0; top:0; bottom:0; width:18px; background:linear-gradient(90deg, rgba(38,36,63,.16), rgba(38,36,63,0)); pointer-events:none; z-index:2; }
+  .page .scroll { position:absolute; inset:0; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:20px 20px 28px 26px; }
+  .page.show { display:block; }
+  .page.under { z-index:1; }
+  .page.flip-out { z-index:3; animation:flipOut .6s cubic-bezier(.45,.05,.55,.95) forwards; }
+  .page.flip-in { z-index:3; animation:flipIn .6s cubic-bezier(.45,.05,.55,.95) forwards; }
+  .page .shade { position:absolute; inset:0; background:linear-gradient(90deg, rgba(30,29,51,0), rgba(30,29,51,.35)); opacity:0; pointer-events:none; z-index:4; }
+  .page.flip-out .shade { animation:shadeIn .6s forwards; }
+  .page.flip-in .shade { animation:shadeOut .6s forwards; }
+  @keyframes flipOut { from { transform:rotateY(0deg); } to { transform:rotateY(-100deg); } }
+  @keyframes flipIn { from { transform:rotateY(-100deg); } to { transform:rotateY(0deg); } }
+  @keyframes shadeIn { to { opacity:1; } }
+  @keyframes shadeOut { from { opacity:1; } to { opacity:0; } }
+  @media (prefers-reduced-motion: reduce) { .page.flip-out, .page.flip-in { animation-duration:.01s; } }
+
+  .bottombar { padding-top:10px; gap:10px; }
+  .nav { background:#F3F1EC; color:#2E3338; border:0; border-radius:12px; padding:11px 16px; font-size:15px; font-weight:700; cursor:pointer; min-width:92px; }
+  .nav.next { background:#C0573A; color:#FFFFFF; }
+  .nav:disabled { opacity:.35; }
+  .progress { flex:1; height:6px; background:#363C42; border-radius:99px; overflow:hidden; }
+  .progress i { display:block; height:100%; background:#C0573A; width:0; transition:width .4s; }
+
+  /* shared page bits */
+  .kicker { font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  h1, h2 { margin:0; font-weight:700; color:#2E3338; }
+  h1 { font-size:30px; line-height:1.1; }
+  h2 { font-size:25px; line-height:1.15; }
+  .muted { color:#5A646B; }
+  .chip { display:inline-block; font-size:12px; font-weight:700; padding:3px 9px; border-radius:99px; background:#E3ECE8; color:#2E3338; margin:0 4px 4px 0; }
+  .map { display:block; width:100%; border-radius:12px; background:#E8ECEA; margin:14px 0 4px; }
+  .map .st { fill:#F6F3EC; stroke:#AEB8B4; stroke-width:1; vector-effect:non-scaling-stroke; }
+  .map .st.on { fill:#FFFFFF; }
+  .map .sl { fill:#8FA39C; font-weight:700; letter-spacing:.12em; text-anchor:middle; }
+  .map .cl { fill:#5A646B; text-anchor:middle; }
+  .map .cd { fill:#5A646B; }
+  .map .rt { fill:none; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+  .map .leg { fill:none; stroke:#2E3338; stroke-width:3.5; stroke-dasharray:7 6; vector-effect:non-scaling-stroke; animation:dash 1.2s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset:-26; } }
+  .map .pin text { fill:#FFFFFF; font-weight:800; text-anchor:middle; dominant-baseline:central; }
+  .map .pin circle { stroke:#FFFFFF; vector-effect:non-scaling-stroke; stroke-width:2; }
+  .map .pin.now circle { stroke:#2E3338; stroke-width:3; }
+  .map .pin.dim { opacity:.35; }
+  .map .end rect { fill:#2E3338; }
+  .map .end text { fill:#FFFFFF; font-weight:800; text-anchor:middle; dominant-baseline:central; }
+
+  /* cover */
+  .cover .scroll { background:#2E3338; color:#F3F1EC; padding-top:22px; }
+  .cover h1 { color:#FFFFFF; font-size:31px; }
+  .cover .sub { color:#C2CBC7; margin-top:8px; font-size:14px; }
+  .cover .chip { background:#48505A; color:#F3F1EC; }
+  .cover .chip.hot { background:#C0573A; color:#FFFFFF; }
+  .cover .ph { display:inline-block; border:1px dashed #9FC9BC; color:#C2CBC7; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; border-radius:99px; margin-bottom:12px; }
+  .legend { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .legend button { display:flex; align-items:center; gap:9px; background:#3E454C; border:0; color:#F3F1EC; padding:9px 10px; border-radius:10px; text-align:left; font-size:13px; cursor:pointer; }
+  .legend .sw { width:14px; height:14px; border-radius:50%; flex:none; }
+  .legend b { display:block; font-size:13.5px; }
+  .legend span.s { color:#9FC9BC; font-size:11.5px; }
+  .backlink { display:block; text-align:center; margin-top:10px; color:#C2CBC7; font-size:13px; font-weight:700; text-decoration:none; }
+  .swipe { margin-top:16px; text-align:center; color:#9FC9BC; font-size:13px; }
+  .tally { margin-top:14px; background:#3E454C; border-radius:12px; padding:11px 13px; display:flex; align-items:center; justify-content:space-between; }
+  .tally .n { font-size:24px; font-weight:800; color:#FFFFFF; }
+
+  /* day intro */
+  .dayband { margin:-20px -20px 0 -26px; padding:22px 20px 18px 26px; color:#FFFFFF; }
+  .dayband h2 { color:#FFFFFF; font-size:28px; }
+  .dayband .kicker { color:rgba(255,255,255,.85); }
+  .dayband .meta { margin-top:6px; font-size:13.5px; color:rgba(255,255,255,.92); }
+  .tl { list-style:none; margin:14px 0 0; padding:0; }
+  .tl li { display:grid; grid-template-columns:62px 1fr; gap:10px; padding:9px 0; border-bottom:1px solid #E6EAE8; cursor:pointer; }
+  .tl li:last-child { border-bottom:0; }
+  .tl .tm { font-size:12.5px; font-weight:700; color:#5A646B; font-variant-numeric:tabular-nums; }
+  .tl .nm { font-weight:700; }
+  .tl .nm small { display:block; font-weight:400; color:#5A646B; font-size:12.5px; }
+  .tl .num { display:inline-flex; width:20px; height:20px; border-radius:50%; color:#FFFFFF; font-size:11px; font-weight:800; align-items:center; justify-content:center; margin-right:6px; vertical-align:1px; }
+  .cut { margin-top:14px; background:#FBEDE8; border-left:4px solid #C0573A; border-radius:8px; padding:10px 12px; font-size:13.5px; }
+  .gmaps { display:block; text-align:center; margin-top:14px; background:#2E3338; color:#FFFFFF; text-decoration:none; font-weight:700; padding:12px; border-radius:12px; }
+
+  /* stop page */
+  .drive { display:flex; align-items:stretch; gap:10px; background:#F2F6F4; border-radius:14px; padding:11px 12px; }
+  .drive .car { font-size:22px; line-height:1; padding-top:2px; }
+  .drive .dt { font-size:20px; font-weight:800; }
+  .drive .fr { font-size:12.5px; color:#5A646B; }
+  .drive .tz { display:inline-block; margin-top:5px; font-size:11.5px; font-weight:700; background:#2E3338; color:#FFFFFF; padding:2px 8px; border-radius:99px; }
+  .arr { margin-left:auto; text-align:right; flex:none; }
+  .arr .lab { font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:#5A646B; font-weight:700; }
+  .arr .t { white-space:nowrap; font-size:19px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .arr .z { font-size:11.5px; color:#5A646B; font-weight:700; }
+  .stopname { margin-top:14px; }
+  .stopname .num { display:inline-flex; width:30px; height:30px; border-radius:50%; color:#FFFFFF; font-size:14px; font-weight:800; align-items:center; justify-content:center; margin-bottom:8px; }
+  .place { margin-top:4px; color:#5A646B; font-size:13.5px; }
+  .stampbox { margin-top:14px; border:2px dashed; border-radius:14px; padding:12px 13px; }
+  .stampbox .kicker { margin-bottom:4px; }
+  .stampbox .where { font-weight:700; }
+  .stampbox .hrs { font-size:13.5px; margin-top:2px; }
+  .got { margin-top:11px; width:100%; border:0; border-radius:10px; padding:11px; font-size:15px; font-weight:800; cursor:pointer; background:#E3ECE8; color:#2E3338; }
+  .got.on { color:#FFFFFF; }
+  .actions { display:flex; gap:8px; margin-top:10px; }
+  .actions a { flex:1; text-align:center; text-decoration:none; font-weight:700; font-size:14px; padding:11px 8px; border-radius:10px; background:#2E3338; color:#FFFFFF; }
+  .actions a.alt { background:#E3ECE8; color:#2E3338; }
+  .note { margin-top:10px; border-radius:10px; padding:9px 12px; font-size:13.5px; }
+  .note.warn { background:#FBEDE8; border-left:4px solid #C0573A; }
+  .note.acc { background:#EEF6F7; border-left:4px solid #2E8C9A; }
+  .note.ok { background:#F0F6EE; border-left:4px solid #5E9A4E; }
+  .about { margin-top:14px; font-size:14.5px; }
+  .about .kicker { color:#5A646B; margin-bottom:3px; }
+  .foot { margin-top:18px; font-size:12px; color:#8FA39C; text-align:center; }
+
+  /* night / final */
+  .moon { font-size:44px; margin-top:6px; }
+  .chk { list-style:none; padding:0; margin:12px 0 0; }
+  .chk li { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #E6EAE8; font-size:14px; cursor:pointer; }
+  .chk .bx { width:22px; height:22px; border-radius:6px; border:2px solid #C2CBC7; flex:none; display:flex; align-items:center; justify-content:center; color:#FFFFFF; font-size:13px; font-weight:800; }
+  .chk li small { color:#5A646B; display:block; font-size:12px; }
+
+  /* contents */
+  .toc { position:fixed; inset:0; background:rgba(20,19,36,.6); display:none; z-index:50; }
+  .toc.open { display:block; }
+  .toc .panel { position:absolute; left:0; top:0; bottom:0; width:min(86vw, 380px); background:#F7F6F3; overflow-y:auto; padding:max(18px, env(safe-area-inset-top)) 16px 24px; box-shadow:4px 0 24px rgba(0,0,0,.35); }
+  .toc h3 { margin:16px 0 6px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+  .toc a { display:flex; justify-content:space-between; gap:8px; padding:8px 4px; color:#2E3338; text-decoration:none; border-bottom:1px solid #E6EAE8; font-size:14px; }
+  .toc a.cur { font-weight:800; }
+  .toc a span { color:#8FA39C; font-variant-numeric:tabular-nums; font-size:12.5px; }
+
+  /* Narrow tall phones (e.g. Galaxy Z Fold8 Ultra cover screen folded, ~21:9).
+     Tighter gutters, and on stop pages the stamp box and Navigate come before the leg map. */
+  @media (max-width: 430px) {
+    .app { padding-left:4px; padding-right:4px; }
+    .topbar { padding:0 2px 6px; }
+    .bottombar { padding-top:6px; }
+    .nav { min-width:78px; padding:10px 12px; }
+    .page .scroll { padding:16px 14px 24px 18px; display:flex; flex-direction:column; }
+    .page .scroll > * { flex:none; }
+    .dayband { margin:-16px -14px 0 -18px; padding:18px 14px 16px 18px; }
+    .dayband h2 { font-size:25px; }
+    .page .scroll > svg[data-map] { order:1; margin-top:16px; }
+    .page .scroll > .about, .page .scroll > .foot { order:2; }
+    .drive { padding:10px; gap:8px; }
+    .drive .car { font-size:18px; }
+    .drive .fr { font-size:12px; }
+    .arr .t { font-size:17px; }
+    .legend { grid-template-columns:1fr; gap:6px; }
+    .legend button { padding:8px 10px; }
+    .cover h1 { font-size:28px; }
+  }
+
+  /* Unfolded foldables and tablets (e.g. Galaxy Z Fold8 Ultra inner screen, ~1.1:1).
+     The book widens and each page goes two-column: map on the left, details beside it. */
+  @media (min-width: 700px) and (min-aspect-ratio: 3/4) {
+    .topbar, .bottombar, .book { max-width:1120px; }
+    body { font-size:16px; }
+    .page .scroll { padding:26px 30px 34px 36px; }
+    .dayband { margin:-26px -30px 0 -36px; padding:26px 30px 22px 36px; }
+    .page .scroll > .map { float:left; width:52%; margin:14px 26px 10px 0; }
+    .page .scroll > *:not(.map):not(.drive):not(.actions):not(.legend):not(.dayband) { display:flow-root; }
+    .page .scroll > div[style*="height:8px"] { display:block; }
+    .cover h1 { font-size:38px; }
+    .cover .legend { grid-template-columns:1fr; }
+    h2 { font-size:28px; }
+    .dayband h2 { font-size:32px; }
+    .actions a { padding:13px 8px; }
+    .toc .panel { width:min(60vw, 440px); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <button class="btn-ghost" id="tocBtn" aria-label="Contents">☰ Pages</button>
+    <div class="t">Washington</div>
+    <div class="pgnum" id="pgnum">1 / 1</div>
+  </div>
+  <div class="book" id="book"></div>
+  <div class="bottombar">
+    <button class="nav" id="prev">‹ Back</button>
+    <div class="progress"><i id="bar"></i></div>
+    <button class="nav next" id="next">Next ›</button>
+  </div>
+</div>
+<div class="toc" id="toc"><div class="panel" id="tocPanel"></div></div>
+
+<svg width="0" height="0" style="position:absolute"><g id="basemap"><path class="st" d="M791.4,1500L802.2,1486L822.4,1478.7L850.5,1485.6L889.4,1480.1L926.9,1468.1L952.4,1481.9L975.2,1486L999.3,1479.6L1044.9,1498L1045.6,1500L791.4,1500ZM1176.6,1500L1179,1497.5L1242,1474.1L1262.1,1458L1290.2,1462.1L1318.4,1485.6L1347.9,1482.8L1393.5,1470.9L1420.3,1468.6L1435,1449.3L1472.6,1436.8L1500,1421.9L1500,1500ZM27.2,1500L26,1468.1L11.3,1449.3L19.3,1409.2L16.6,1371L7.2,1350.2L28.7,1333.6L30,1283.2L4.6,1193.8L40.8,1230.4L59.5,1236.9L55.5,1219.3L86.3,1214.7L95.7,1206.8L110.5,1219.8L126.6,1205.4L146.7,1205.4L173.5,1181.8L173.5,1181.8L201.6,1177.1L219.1,1198L217.7,1223.5L240.5,1243L274,1243.4L316.9,1219.8L335.7,1221.6L414.8,1276.7L424.2,1305L448.3,1342.4L449.7,1368.7L459,1392.6L455,1423.5L468.4,1464L463.1,1482.8L466.1,1500L27.2,1500Z"/><path class="st on" d="M555.6,581.6L560.9,531.9L574.3,497.7L590.4,522.4L587.7,549.9L613.2,565.1L589.1,577.9L582.4,590.2L558.3,595.8ZM508.6,-82L508.6,-101.4L535.5,-81.5L512.7,-68.9ZM481.8,-185.4L489.9,-192.2L524.7,-136.3L500.6,-156.7ZM475.1,-101.8L485.9,-115.9L501.9,-93.1L481.8,-77.1ZM464.4,98.7L481.8,55.8L500.6,27.4L503.3,0.8L524.7,-4.5L534.1,4.7L534.1,28.3L559.6,46.7L563.6,59.2L543.5,68.4L520.7,61.2L519.4,75.1L501.9,91.5L483.2,94.9L487.2,106.5L518,101.6L532.8,121.9L543.5,162.3L538.1,169L551.5,217L562.3,204L555.6,171.9L569,173.3L590.4,200.7L611.9,206.9L621.3,252L610.5,279.8L591.8,273.5L575.7,232.3L547.5,244.3L550.2,229.9L524.7,208.8L528.8,164.2L522.1,137.3L497.9,139.2L493.9,124.7ZM386.6,-220.4L401.4,-218.5L447,-192.7L436.3,-188.8L406.8,-198.5ZM351.8,-167.4L374.6,-180L377.3,-164ZM345.1,-339L365.2,-339L370.6,-324.9L347.8,-323.9ZM302.2,-108.6L311.6,-123.2L338.4,-123.7L341.1,-109.6L361.2,-93.6L384,-89.2L359.8,-122.7L409.4,-175.2L425.5,-174.2L475.1,-146L449.7,-121.7L464.4,-89.7L461.7,-59.7L447,-47.6L452.3,-14.2L425.5,-8.4L405.4,-32.6L393.3,-26.8L363.9,-32.1L322.3,-62.1L314.3,-98.9ZM290.1,-161.1L314.3,-156.2L338.4,-130L298.2,-149.9ZM1500,1421.9L1472.6,1436.8L1435,1449.3L1420.3,1468.6L1393.5,1470.9L1347.9,1482.8L1318.4,1485.6L1290.2,1462.1L1262.1,1458L1242,1474.1L1179,1497.5L1176.6,1500L1045.6,1500L1045.6,1500L1044.9,1498L999.3,1479.6L975.2,1486L952.4,1481.9L926.9,1468.1L889.4,1480.1L850.5,1485.6L822.4,1478.7L802.2,1486L791.4,1500L466.1,1500L466.1,1500L463.1,1482.8L468.4,1464L455,1423.5L459,1392.6L449.7,1368.7L448.3,1342.4L424.2,1305L414.8,1276.7L335.7,1221.6L316.9,1219.8L274,1243.4L240.5,1243L217.7,1223.5L219.1,1198L201.6,1177.1L173.5,1181.8L127.9,1177.6L123.9,1161.8L107.8,1159L94.4,1173.4L77,1168.8L51.5,1192.4L39.4,1189.2L11.3,1154.8L-2.1,1151.1L-11.5,1172.9L-24.9,1177.6L-16.9,1113L-15.6,1055.3L-20.9,978.2L-3.5,1006.7L-6.2,1053.4L-0.8,1117.2L22,1117.2L23.3,1100L9.9,1081.3L9.9,1052.9L26,1070.2L44.8,1031.5L19.3,977.3L34.1,957.7L67.6,932.9L44.8,915.6L36.7,928.2L12.6,929.1L18,939.9L-3.5,938L-30.3,917.4L-31.6,891.7L-46.4,830.7L-35.7,826.9L-27.6,851.3L-12.9,836.8L56.8,807.2L43.4,794.5L-2.1,783.7L-4.8,762.5L-41,755.9L-51.7,767.2L-41,809.5L-62.5,819.4L-58.5,801.5L-63.8,704.5L-82.6,621.4L-114.8,583.5L-126.8,485.3L-133.5,448.7L-153.6,371.5L-172.4,354.3L-177.8,328.1L-196.5,317.1L-203.2,302.3L-228.7,288.4L-244.8,235.7L-255.5,187.2L-254.2,161.8L-268.9,134.8L-252.8,106.9L-240.8,40.4L-266.3,18.2L-262.2,7.6L-239.4,7.1L-185.8,33.6L-142.9,64.5L-129.5,65L-96,83.8L-87.9,78L-33,104.5L-34.3,114.2L12.6,133.9L87.7,139.2L115.8,132.9L157.4,150.7L169.5,141.6L182.9,150.2L215,146.9L231.1,162.3L286.1,161.3L329,127.2L325,138.7L354.5,158.9L363.9,180.5L386.6,172.3L409.4,174.8L405.4,190.1L424.2,199.7L425.5,228L438.9,225.1L443,199.7L424.2,183.4L424.2,164.2L440.3,150.7L468.4,145.9L472.4,160.8L452.3,177.2L465.7,201.2L475.1,198.3L477.8,175.2L491.2,168.5L501.9,216.5L481.8,221.3L496.6,241.4L507.3,278.8L524.7,288.9L514,300.8L492.6,299.9L495.2,319.9L472.4,337.1L460.4,391.1L441.6,395.4L456.4,341.4L448.3,333.3L422.8,381.5L417.5,406.8L389.3,440.1L338.4,527.1L321,583.5L337,579.7L367.9,585.9L384,573.1L412.1,565.1L416.1,547L357.2,576.4L334.4,563.6L390.7,456.3L432.2,421.1L471.1,407.8L475.1,372.9L496.6,338.1L538.1,305.6L526.1,259.2L555.6,278.3L574.3,367.7L544.8,367.7L548.9,386.8L563.6,393.5L558.3,420.1L567.6,429.2L567.6,454.4L548.9,472.5L547.5,490.6L567.6,498.2L554.2,520.9L546.2,562.2L551.5,572.2L538.1,599.2L547.5,622.4L527.4,659.7L491.2,622.8L501.9,577.4L480.5,597.3L472.4,627.1L512.7,666.3L499.3,673.9L500.6,696.5L485.9,708.8L464.4,687.1L437.6,637.5L453.7,620L455,591.1L445.6,579.3L445.6,603.4L429.5,630.4L438.9,664.4L430.9,687.1L448.3,680.5L463.1,711.6L499.3,722L514,704.5L514,689L531.4,681.4L542.2,644.1L555.6,619L552.9,604.8L586.4,632.3L599.8,620.5L594.4,603.4L630.6,587.3L630.6,563.6L619.9,536.1L609.2,530.9L617.2,514.3L603.8,495.3L594.4,461.6L623.9,443.5L591.8,415.9L613.2,376.8L605.2,333.3L625.3,311.3L637.3,254.4L666.8,242.4L665.5,209.3L646.7,198.3L615.9,157L617.2,121.4L603.8,97.8L583.7,95.9L587.7,107.4L573,120.9L586.4,153.1L610.5,177.2L611.9,194L577,153.1L560.9,151.2L551.5,123.3L554.2,86.2L578.4,74.7L599.8,85.3L613.2,65L599.8,43.3L562.3,21.6L544.8,-1.6L546.2,-20.5L507.3,-4.5L497.9,-20.5L503.3,-42.2L485.9,-34L489.9,-52.9L522.1,-66.5L539.5,-59.2L551.5,-35.5L577,-38.9L563.6,-91.2L586.4,-94.1L593.1,-110.6L565,-142.6L558.3,-174.7L569,-196.1L551.5,-210.7L528.8,-207.8L514,-187.8L526.1,-166.4L500.6,-185.9L511.3,-213.6L497.9,-225.8L485.9,-219L484.5,-250.7L456.4,-277L471.1,-287.3L464.4,-304.8L447,-312.6L468.4,-339L715.1,-339L845.2,-336.1L1039.5,-338.6L1231.3,-337.6L1486,-337.6L1500,-337.6L1500,1421.9Z"/><text class="sl" x="434.6" y="861">WASHINGTON</text><circle class="cd" cx="627" cy="437.4" r="3"/><text class="cl" x="627" y="437.4">Seattle</text><circle class="cd" cx="586.3" cy="640" r="3"/><text class="cl" x="586.3" y="640">Tacoma</text><circle class="cd" cx="218" cy="160.1" r="3"/><text class="cl" x="218" y="160.1">Port Angeles</text><circle class="cd" cx="677.4" cy="237.2" r="3"/><text class="cl" x="677.4" y="237.2">Everett</text><circle class="cd" cx="516.8" cy="466.7" r="3"/><text class="cl" x="516.8" y="466.7">Bremerton</text></g></svg>
+
+<script>
+const PT = {"w_hcb":[520.5,304.1],"seah":[640.9,550.2],"w_ash":[767.1,911.2],"mini":[562.2,439.9],"cli":[619.9,239.4],"w_i5":[602.7,696.7],"w_tac":[587.8,641.7],"w_lynn":[643.8,326.3],"w_free":[554.2,220.5],"colm":[625.9,446.9],"ebla":[495.3,102.2],"klse":[628.2,448.9],"w_pou":[513.1,376.4],"muk":[638.4,255.1],"sea":[642.5,525.2],"lomu":[822.2,915.7],"wins":[561.5,435.8],"olvc":[219.6,170.6],"bwps":[626.9,447.6],"w_seq":[341.3,181.3],"w_elbe":[681.2,907.4],"w_bre":[505.6,465.1],"w_nar":[546.7,630.7],"w_gig":[531.7,586.6]};
+const TRIP = {"slug":"feb2027-washington-winter","book":"washington-winter","emoji":"🌲","poster":"ridges","title":"Washington Winter Weekend","short":"Washington","start":"2027-02-26","end":"2027-02-28","subtitle":"Fri Feb 26 – Sun Feb 28, 2027. Longmire, Port Angeles and the Bainbridge memorial on Saturday, then a Whidbey ferry hop to Ebey’s Landing and the Klondike in Pioneer Square on Sunday.","chips":["5 new stamps","+2 national parks","3 ferry crossings","Pacific time"],"itinerary":"../feb2027-washington-winter.html","theme":{"#24292E":"#24292E","#2E3338":"#2E3338","#363C42":"#363C42","#3E454C":"#3E454C","#48505A":"#48505A","#C0573A":"#C0573A","#F3F1EC":"#F3F1EC","#D6DBD8":"#D6DBD8","#9FC9BC":"#9FC9BC","#C2CBC7":"#C2CBC7","#F3F1EC":"#F3F1EC","#9FC9BC":"#9FC9BC","#AEB8B4":"#AEB8B4","#E3ECE8":"#E3ECE8","#F2F6F4":"#F2F6F4","#5A646B":"#5A646B","#8FA39C":"#8FA39C","#E6EAE8":"#E6EAE8","#F7F6F3":"#F7F6F3","#D6DBD8":"#D6DBD8","#E8ECEA":"#E8ECEA","#5A646B":"#5A646B","#FBEDE8":"#FBEDE8"},"airports":[["sea","SEA"]],"route":["seah","w_i5","w_elbe","w_ash","lomu","w_ash","w_elbe","w_i5","w_tac","w_nar","w_gig","w_bre","w_pou","w_hcb","w_seq","olvc","w_seq","w_hcb","w_pou","mini","wins","colm","bwps","w_lynn","muk","cli","w_free","ebla","w_free","cli","muk","w_lynn","klse","sea"],"days":[{"n":0,"dow":"Fri","dowLong":"Friday","date":"Feb 26","title":"Fly to Seattle","color":"#3E454C","meta":"No stamps · travel only","html":"<div class=\"moon\" style=\"margin-top:18px\">✈︎<\/div>\n<h2 class=\"serif\" style=\"font-size:21px;margin-top:4px\">OAK → SEA after work<\/h2>\n<p><b>Southwest WN 4441<\/b> · OAK 10:00 PM → SEA 12:05 AM, nonstop. Conf. <b>AQSP43<\/b>.<\/p>\n<p>Pick up the car (Costco Travel) at the SeaTac rental facility, then straight to the <b>Best Western Seattle Airport Hotel<\/b>, 20717 International Blvd.<\/p>\n<div class=\"actions\"><a href=\"https://www.google.com/maps/dir/?api=1&destination=Best+Western+Seattle+Airport+Hotel,+20717+International+Blvd,+SeaTac,+WA\" target=\"_blank\" rel=\"noopener\">Navigate to hotel ↗<\/a><\/div>\n<div class=\"note warn\"><b>In the car before Rainier:<\/b> Autosocks or chains. The park requires every vehicle to carry them Nov 1–May 1, even just to Longmire.<\/div>"},{"n":1,"dow":"Sat","dowLong":"Saturday","date":"Feb 27","title":"Rainier, Olympic, Bainbridge","sub":"SeaTac → Longmire → Port Angeles → Bainbridge → ferry to Seattle","color":"#4E7A8C","stamps":3,"start":"seah","end":"bwps","drive":"~6h + ferry","tzline":"Pacific time","cut":"Olympic closes at 4 and Bainbridge likely around 4 too. Keep lunch to a quick grab-and-go, and leave Port Angeles by 2:00. If Bainbridge is shut, the History Museum in Winslow (closes 4) is the backup.","gmaps":"https://www.google.com/maps/dir/Best+Western+Seattle+Airport+Hotel/Longmire+Museum/Olympic+National+Park+Visitor+Center/Bainbridge+Island+Japanese+American+Exclusion+Memorial/Bainbridge+Island+Ferry+Terminal"},{"n":2,"dow":"Sun","dowLong":"Sunday","date":"Feb 28","title":"Whidbey and the Klondike","sub":"Seattle → Mukilteo ferry → Coupeville → back across → Pioneer Square → SEA","color":"#A8432B","stamps":2,"start":"bwps","end":"sea","drive":"~3h + 2 ferries","tzline":"Pacific time","cut":"Coupeville museum opens at 11 on Sundays. Sunday afternoon lines for the Clinton → Mukilteo ferry can be long; Klondike is open until 5, so there’s room.","gmaps":"https://www.google.com/maps/dir/Best+Western+Plus+Pioneer+Square+Hotel/Mukilteo+Ferry+Terminal/Island+County+Historical+Museum,+Coupeville/Clinton+Ferry+Terminal/Klondike+Gold+Rush+National+Historical+Park,+Seattle/Seattle-Tacoma+International+Airport"}],"stops":[{"d":1,"kind":"stop","k":"lomu","from":"SeaTac","leave":"7:15 AM","drive":"~2h","arrive":"9:15 AM","z":"PT","name":"Mount Rainier NP","type":"National Park","place":"Longmire Museum","addr":"Longmire Museum, Mount Rainier National Park, WA","where":"Longmire Museum","hrs":"Open year-round. Check today’s hours in the NPS app.","color":"#5C7FA3","via":"I-5 S → WA-7 → WA-706 through Elbe and Ashford, in at the Nisqually Entrance (the only winter vehicle entrance).","warn":"Chains or Autosocks must be in the car to enter the park Nov 1–May 1. Longmire–Nisqually stays open in winter but can close in big storms; check the park’s road status before you leave.","ok":"No need to go up to Paradise; Longmire’s stamp is the Mount Rainier stamp.","about":"Longmire is the park’s oldest developed area, where James Longmire’s mineral-springs resort stood in the 1880s. The museum is in the 1916 park headquarters building."},{"d":1,"kind":"stop","k":"olvc","from":"Longmire","drive":"~3h40","arrive":"~1:25 PM","z":"PT","name":"Olympic NP","type":"National Park","place":"Olympic National Park Visitor Center","addr":"3002 Mount Angeles Rd, Port Angeles, WA","where":"Olympic National Park Visitor Center","hrs":"Daily 9–4 outside summer","color":"#5E9E8E","via":"WA-706 → WA-7 to Tacoma → Narrows Bridge → WA-16 → WA-3 → Hood Canal Bridge → US-101 W. Grab-and-go lunch on the way (Gig Harbor or Sequim).","ok":"Hurricane Ridge isn’t needed; this visitor center has the Olympic stamp.","about":"Olympic covers nearly a million acres across three ecosystems: glacier-capped mountains, temperate rain forest, and 70 miles of wild coast."},{"d":1,"kind":"stop","k":"mini","from":"Port Angeles","drive":"~1h45","arrive":"~3:35 PM","z":"PT","name":"Minidoka NHS","unit":"Minidoka NHS (Bainbridge Island)","type":"National Historic Site","place":"Exclusion Memorial visitor center","addr":"4192 Eagle Harbor Dr NE, Bainbridge Island, WA","where":"Bainbridge Island Japanese American Exclusion Memorial visitor center","hrs":"Confirm winter Saturday hours with Minidoka staff","color":"#8E74A6","via":"US-101 E → WA-104 → Hood Canal Bridge → WA-3 → WA-305 over Agate Pass onto Bainbridge. Leave Port Angeles by 2:00.","warn":"Minidoka staff confirmed the official stamp is at the new visitor center (ask staff if it’s not on the desk). Backup: Bainbridge History Museum, 215 Ericksen Ave NE, Winslow, Wed–Sun 10–4.","ok":"Walk the memorial’s cedar story wall, which names the Bainbridge Islanders removed in 1942.","about":"In spring 1942, Bainbridge Island’s Japanese American residents were the first in the nation forced from their homes under Executive Order 9066. The memorial is a unit of Minidoka NHS in Idaho."},{"d":1,"kind":"night","k":"bwps","from":"Bainbridge","drive":"35m ferry","arrive":"~5:30 PM","z":"PT","name":"Seattle (Pioneer Square)","note":"Best Western Plus Pioneer Square Hotel Downtown. Free breakfast; parking is in a garage (fee). Klondike is a block away, but it’s tomorrow’s last stop.","via":"Winslow terminal → Bainbridge–Seattle ferry (no reservations, about hourly; eastbound is free) → Colman Dock, a few blocks from the hotel.","addr":"Best Western Plus Pioneer Square Hotel Downtown, 77 Yesler Way, Seattle, WA"},{"d":2,"kind":"stop","k":"ebla","from":"Pioneer Square","drive":"~1h45","arrive":"~11:30 AM","z":"PT","name":"Ebey’s Landing NH Reserve","type":"National Historical Reserve","place":"Island County Historical Museum","addr":"908 NW Alexander St, Coupeville, WA","where":"Island County Historical Museum","hrs":"Sun 11–4","color":"#A8432B","leave":"9:45 AM","via":"I-5 N → exit 182 → Mukilteo ferry (every ~30 min, 20-min crossing; pay here) → Clinton → WA-525 / WA-20 N to Coupeville.","ok":"Coupeville’s wharf and Front Street are a short walk from the museum.","about":"The first national historical reserve, protecting a working rural landscape of farms, prairies and bluffs on central Whidbey Island settled in the 1850s."},{"d":2,"kind":"stop","k":"klse","from":"Coupeville","drive":"~1h40","arrive":"~2:30 PM","z":"PT","name":"Klondike Gold Rush NHP","type":"National Historical Park","place":"Seattle Unit visitor center","addr":"319 2nd Ave S, Seattle, WA","where":"Klondike Gold Rush visitor center","hrs":"Wed–Sun 10–5","color":"#C4902F","via":"WA-20 / WA-525 S → Clinton ferry (return is free) → Mukilteo → I-5 S to Pioneer Square.","ok":"Ask the rangers whether the REI Outdoor Recreation Information Center has North Cascades stamps.","about":"In 1897 the steamer Portland landed in Seattle with “a ton of gold,” and the city became the outfitting point for 70,000 stampeders headed north to the Klondike."},{"d":2,"kind":"home","k":"sea","from":"Pioneer Square","drive":"~25m","arrive":"8:50 PM","z":"PT","title":"Seattle → home","note":"Southwest WN 4229 · SEA 8:50 PM → OAK 11:00 PM, nonstop. Conf. AQSP43.","navTo":"Seattle-Tacoma International Airport Rental Car Facility, 3150 S 160th St, SeaTac, WA","navLabel":"Navigate to car return ↗","leave":"~6:00 PM","arriveLabel":"Flight","via":"Dinner in Seattle first, then I-5 S to the SeaTac rental car facility."}],"placeholder":"","legMinW":300,"library":"index.html"};
+const ROUTE = TRIP.route, DAYS = TRIP.days, STOPS = TRIP.stops;
+const LASTDAY = DAYS.length - 1;
+let n = 0; const NUMOF = {};
+STOPS.forEach(s => { if (s.kind === 'stop') { s.num = s.stampId ? NUMOF[s.stampId] : ++n; NUMOF[s.k] = s.num; } });
+const stopColor = s => s.color || DAYS[s.d].color;
+const dayColor = d => DAYS[d].color;
+const DL = d => DAYS[d].label || ('Day ' + d);
+const DK = d => DAYS[d].kicker || (DL(d) + ' · ' + DAYS[d].dowLong + (DAYS[d].date ? ', ' + DAYS[d].date : ''));
+
+/* ---------- stamp storage ---------- */
+const SKEY = TRIP.slug + '-book-stamps', PKEY = TRIP.slug + '-book-page';
+const UNITS = [];
+STOPS.filter(s => s.kind === 'stop' && !s.stampId).forEach(s => {
+  UNITS.push({ id: s.k, name: s.unit || s.name, d: s.d, place: s.place, label: s.num, color: s.boxColor || stopColor(s) });
+  (s.also || []).forEach(u => UNITS.push({ id: u.id, name: u.name, d: s.d, place: s.place, label: s.num + '+', color: u.color || stopColor(s), bonus: !!u.bonus }));
+});
+const UNIT = Object.fromEntries(UNITS.map(u => [u.id, u]));
+// bonus cancellations (also[].bonus) get a toggle but don't count toward the trip's stamps
+const NSTAMPS = UNITS.filter(u => !u.bonus).length;
+let got = {};
+try { got = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch (e) { got = {}; }
+// stamps already collected (past trips): checked unless unticked on this device
+(TRIP.collected || []).forEach(id => { if (!(id in got)) got[id] = true; });
+function saveGot() { try { localStorage.setItem(SKEY, JSON.stringify(got)); } catch (e) {} }
+
+/* ---------- maps ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
+function routeD(keys) { return keys.map((k, i) => (i ? 'L' : 'M') + PT[k][0] + ' ' + PT[k][1]).join(''); }
+
+function buildMap(svg, o) {
+  // o: { focus:[keys], aspect, dayFocus, leg:[a,b], now:key }
+  const pad = o.pad || 60;
+  let xs = o.focus.map(k => PT[k][0]), ys = o.focus.map(k => PT[k][1]);
+  let x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;
+  let w = Math.max(x1 - x0, o.minW || 220), h = Math.max(y1 - y0, (o.minW || 220) / o.aspect);
+  if (w / h > o.aspect) h = w / o.aspect; else w = h * o.aspect;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const vb = [cx - w / 2, cy - h / 2, w, h];
+  svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' '));
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  const s = w / 1000;
+  const base = document.getElementById('basemap').cloneNode(true); base.removeAttribute('id');
+  base.querySelectorAll('.sl').forEach(t => t.setAttribute('font-size', (s * 22).toFixed(1)));
+  base.querySelectorAll('.cl').forEach(t => t.setAttribute('font-size', (s * 17).toFixed(1)));
+  base.querySelectorAll('.cd').forEach(c => c.setAttribute('r', (s * 3.5).toFixed(1)));
+  base.querySelectorAll('.cl').forEach(t => t.setAttribute('dy', (-s * 9).toFixed(1)));
+  svg.appendChild(base);
+  // whole route, faint
+  el('path', { d: routeD(ROUTE), class: 'rt', stroke: '#AEB8B4', 'stroke-width': 2 }, svg);
+  // day segments
+  for (let d = 1; d <= LASTDAY; d++) {
+    if (!DAYS[d].start) continue;
+    const a = ROUTE.indexOf(DAYS[d].start), b = ROUTE.indexOf(DAYS[d].end);
+    const dim = o.dayFocus && o.dayFocus !== d;
+    el('path', { d: routeD(ROUTE.slice(a, b + 1)), class: 'rt', stroke: DAYS[d].color, 'stroke-width': dim ? 2.5 : 4, opacity: dim ? .35 : .9 }, svg);
+  }
+  if (o.leg) el('path', { d: routeD(o.leg), class: 'leg' }, svg);
+  // airports
+  TRIP.airports.forEach(([k, lab]) => {
+    const g = el('g', { class: 'end' }, svg), r = s * 17;
+    const wr = r * (0.9 + 0.62 * lab.length);
+    el('rect', { x: PT[k][0] - wr / 2, y: PT[k][1] - r * .8, width: wr, height: r * 1.6, rx: r * .4 }, g);
+    const t = el('text', { x: PT[k][0], y: PT[k][1], 'font-size': (r * .9).toFixed(1) }, g); t.textContent = lab;
+  });
+  // overnight dots
+  STOPS.filter(x => x.kind === 'night').map(x => x.k).forEach(k => {
+    const c = el('circle', { cx: PT[k][0], cy: PT[k][1], r: s * 7, fill: '#2E3338', stroke: '#FFFFFF', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke' }, svg);
+  });
+  // points of interest (no stamp)
+  STOPS.filter(x => x.kind === 'point').forEach(x => {
+    const now = x.k === o.now;
+    el('circle', { cx: PT[x.k][0], cy: PT[x.k][1], r: s * (now ? 11 : 6), fill: now ? DAYS[x.d].color : '#FFFFFF', stroke: '#2E3338', 'stroke-width': now ? 3 : 1.5, 'vector-effect': 'non-scaling-stroke', opacity: o.dayFocus && o.dayFocus !== x.d ? .4 : 1 }, svg);
+  });
+  // pins (draw current last)
+  const r = s * (o.pinR || 16);
+  const list = STOPS.filter(x => x.kind === 'stop' && (!x.stampId || x.k === o.now));
+  list.sort((a, b) => (a.k === o.now) - (b.k === o.now));
+  list.forEach(st => {
+    const dim = o.dayFocus && o.dayFocus !== st.d;
+    const g = el('g', { class: 'pin' + (st.k === o.now ? ' now' : '') + (dim ? ' dim' : '') }, svg);
+    const rr = st.k === o.now ? r * 1.35 : r;
+    el('circle', { cx: PT[st.k][0], cy: PT[st.k][1], r: rr, fill: stopColor(st) }, g);
+    const t = el('text', { x: PT[st.k][0], y: PT[st.k][1], 'font-size': (rr * 1.05).toFixed(1) }, g); t.textContent = st.num;
+    if (st.ink) t.style.fill = st.ink;
+  });
+}
+
+/* ---------- pages ---------- */
+const pages = []; // {el, label, group}
+const book = document.getElementById('book');
+function addPage(cls, html, label, group, after) {
+  const p = document.createElement('section');
+  p.className = 'page ' + cls;
+  p.innerHTML = '<div class="scroll">' + html + '</div><div class="shade"></div>';
+  book.appendChild(p);
+  pages.push({ el: p, label, group });
+  if (after) after(p);
+  return pages.length - 1;
+}
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const nav = a => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(a);
+const firstPageOfDay = {};
+const pageOfStop = {};
+
+// Cover
+addPage('cover', `
+  ${TRIP.placeholder ? `<div class="ph">${esc(TRIP.placeholder)}</div>` : ''}
+  <div class="kicker" style="color:#C0573A">Trip book</div>
+  <h1 class="serif">${esc(TRIP.title)}</h1>
+  <div class="sub">${esc(TRIP.subtitle)}</div>
+  <svg class="map" id="coverMap" style="aspect-ratio:1/1.05"></svg>
+  <div style="margin-top:10px">
+    ${TRIP.chips.map((c, i) => `<span class="chip${i ? '' : ' hot'}">${esc(c)}</span>`).join('')}
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="tally"><div><div style="font-size:12px;color:#9FC9BC;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Stamps this trip</div><div class="n"><span class="gotN">0</span> / ${NSTAMPS}</div></div><div style="font-size:30px">◈</div></div>
+  <div class="swipe">Swipe or tap Next to turn the page ›</div>
+  ${TRIP.itinerary ? `<a class="backlink" href="${TRIP.itinerary}">← Full itinerary page</a>` : ''}
+  ${TRIP.library ? `<a class="backlink" href="${TRIP.library}">📚 All trip books</a>` : ''}
+`, 'Cover · trip map', 'Start', p => {
+  buildMap(p.querySelector('#coverMap'), { focus: ROUTE, aspect: 1 / 1.05, pad: 34, pinR: 15 });
+});
+
+// Day 0
+const D0 = DAYS[0];
+addPage('', `
+  <div class="dayband" style="background:${D0.color}">
+    <div class="kicker">${DK(0)}</div>
+    <h2 class="serif">${esc(D0.title)}</h2>
+    <div class="meta">${esc(D0.meta || '')}</div>
+  </div>
+  ${D0.html || ''}
+`, DL(0) + ' · ' + D0.title, 0);
+
+// Days
+for (let d = 1; d <= LASTDAY; d++) {
+  const D = DAYS[d];
+  if (D.kind === 'cruise') {
+    firstPageOfDay[d] = addPage('', `
+      <div class="dayband" style="background:${D.color}">
+        <div class="kicker">${DK(d)}</div>
+        <h2 class="serif">${esc(D.title)}</h2>
+        ${D.sub ? `<div class="meta">${esc(D.sub)}</div>` : ''}
+      </div>
+      ${D.html || ''}
+    `, DL(d) + ' · ' + D.title, d);
+    continue;
+  }
+  const items = STOPS.filter(s => s.d === d);
+  const first = items[0];
+  const metaBits = [D.stamps ? D.stamps + ' stamp' + (D.stamps > 1 ? 's' : '') : '', D.drive ? '🚗 ' + D.drive + ' driving' : '', D.tzline || ''].filter(Boolean).join(' · ');
+  firstPageOfDay[d] = addPage('', `
+    <div class="dayband" style="background:${D.color}">
+      <div class="kicker">${DK(d)}</div>
+      <h2 class="serif">${D.title}</h2>
+      <div class="meta">${D.sub || ''}${metaBits ? '<br>' + metaBits : ''}</div>
+    </div>
+    <svg class="map" id="dm${d}" style="aspect-ratio:1.45/1"></svg>
+    <ul class="tl">
+      <li data-jump="first"><div class="tm">${first.leave}<br>${first.z}</div><div class="nm">Leave ${esc(first.from)}</div></li>
+      ${items.map(s => `<li data-stop="${s.k}"><div class="tm">${s.arrive}<br>${s.z}</div><div class="nm">${s.kind === 'stop' ? `<span class="num" style="background:${stopColor(s)}${s.ink ? ';color:' + s.ink : ''}">${s.num}</span>` : (s.kind === 'night' ? '☾ ' : s.kind === 'point' ? '• ' : '✈︎ ')}${esc(s.kind === 'night' ? 'Sleep in ' + s.name : (s.title || s.name))}<small>🚗 ${s.drive} from ${esc(s.from)}</small></div></li>`).join('')}
+    </ul>
+    ${D.cut ? `<div class="cut"><b>${esc(D.cutLabel || 'Hard cutoffs')}:</b> ${D.cut}</div>` : ''}
+    ${D.gmaps ? `<a class="gmaps" href="${D.gmaps}" target="_blank" rel="noopener">Open ${DL(d)} route in Google Maps ↗</a>` : ''}
+  `, DL(d) + ' · ' + D.title, d, p => {
+    buildMap(p.querySelector('#dm' + d), { focus: ROUTE.slice(ROUTE.indexOf(D.start), ROUTE.indexOf(D.end) + 1), aspect: 1.45, pad: 45, dayFocus: d });
+  });
+
+  items.forEach((s, i) => {
+    const fromKey = i === 0 ? D.start : items[i - 1].k;
+    const driveCard = `
+      <div class="drive">
+        <div class="car">🚗</div>
+        <div><div class="fr">${s.leave ? 'Leave ' + esc(s.from) + ' ' + s.leave : 'From ' + esc(s.from)}</div><div class="dt">${s.drive}</div>${s.tz ? `<div class="tz">${s.tz}</div>` : ''}</div>
+        <div class="arr"><div class="lab">${s.arriveLabel || 'Arrive'}</div><div class="t">${s.arrive}</div><div class="z">${s.z}</div></div>
+      </div>
+      ${s.via ? `<div class="note" style="background:#F2F6F4">${esc(s.via)}</div>` : ''}`;
+    const mapSvg = `<svg class="map" style="aspect-ratio:1.7/1" data-map="${fromKey},${s.k}"></svg>`;
+    let html, label;
+    if (s.kind === 'stop') {
+      const C = stopColor(s);
+      const units = [{ id: s.stampId || s.k, name: s.unit, where: s.where, hrs: s.hrs, color: s.boxColor || C }].concat((s.also || []).map(u => Object.assign({ color: u.color || C }, u)));
+      const dayStops = items.filter(x => x.kind === 'stop');
+      html = `
+        <div class="kicker" style="color:${D.color}">${DL(d)} · Stop ${dayStops.indexOf(s) + 1} of ${dayStops.length}</div>
+        <div style="height:8px"></div>
+        ${driveCard}
+        ${mapSvg}
+        <div class="stopname"><div class="num" style="background:${C}${s.ink ? ';color:' + s.ink : ''}">${s.num}</div><h2 class="serif">${esc(s.name)}</h2>
+          <div class="place">${esc(s.type)} · ${esc(s.place)}</div></div>
+        ${s.optional ? `<div class="note ok">${esc(s.optional)}</div>` : ''}
+        ${units.map(u => `
+        <div class="stampbox" style="border-color:${u.color}">
+          <div class="kicker" style="color:${u.color}">◈ ${units.length > 1 ? esc(u.name) : 'Stamp'}</div>
+          <div class="where">${esc(u.where)}</div>
+          ${u.hrs ? `<div class="hrs">${esc(u.hrs)}</div>` : ''}
+          <button class="got" data-got="${u.id}"></button>
+        </div>`).join('')}
+        ${s.warn ? `<div class="note warn">⚠ ${esc(s.warn)}</div>` : ''}
+        ${s.acc ? `<div class="note acc">♿ ${esc(s.acc)}</div>` : ''}
+        ${s.ok ? `<div class="note ok">✓ ${esc(s.ok)}</div>` : ''}
+        ${s.html || ''}
+        <div class="actions"><a href="${nav(s.addr)}" target="_blank" rel="noopener">Navigate ↗</a><a class="alt" href="#" data-jumpday="${d}">${DL(d)} overview</a></div>
+        ${s.about ? `<div class="about"><div class="kicker">About this place</div>${esc(s.about)}</div>` : ''}
+        <div class="foot">Re-check hours in the NPS app the week before.</div>`;
+      label = s.num + ' · ' + s.name;
+    } else if (s.kind === 'point') {
+      html = `
+        <div class="kicker" style="color:${D.color}">${DL(d)} · Along the way</div>
+        <div style="height:8px"></div>
+        ${driveCard}
+        ${mapSvg}
+        <div class="stopname"><h2 class="serif">${esc(s.name)}</h2>${s.place ? `<div class="place">${esc(s.place)}</div>` : ''}</div>
+        ${s.bonus ? `<div class="stampbox" style="border-color:#8FA39C"><div class="kicker" style="color:#5A646B">◈ ${esc(s.bonus.title || 'Bonus cancellation · optional')}</div><div class="where">${esc(s.bonus.where)}</div>${s.bonus.hrs ? `<div class="hrs">${esc(s.bonus.hrs)}</div>` : ''}</div>` : ''}
+        ${s.note ? `<p>${esc(s.note)}</p>` : ''}
+        ${s.warn ? `<div class="note warn">⚠ ${esc(s.warn)}</div>` : ''}
+        ${s.acc ? `<div class="note acc">♿ ${esc(s.acc)}</div>` : ''}
+        ${s.ok ? `<div class="note ok">✓ ${esc(s.ok)}</div>` : ''}
+        ${s.html || ''}
+        <div class="actions"><a href="${nav(s.addr || s.name)}" target="_blank" rel="noopener">Navigate ↗</a><a class="alt" href="#" data-jumpday="${d}">${DL(d)} overview</a></div>`;
+      label = '• ' + s.name;
+    } else if (s.kind === 'night') {
+      const next = DAYS[d + 1];
+      const nextLine = next.kind === 'cruise' ? esc(next.sub || '') : `${next.stamps ? next.stamps + (next.stamps === 1 ? ' stamp · ' : ' stamps · ') : ''}${next.drive ? '🚗 ' + next.drive + '. ' : ''}${next.cut || ''}`;
+      html = `
+        <div class="kicker" style="color:${D.color}">${DL(d)} · End of the day</div>
+        <div style="height:8px"></div>
+        ${driveCard}
+        ${mapSvg}
+        <div class="moon">☾</div>
+        <h2 class="serif">Sleep in ${esc(s.name)}</h2>
+        <p>${esc(s.note)}</p>
+        ${s.html || ''}
+        <div class="actions"><a href="${nav(s.addr || s.name)}" target="_blank" rel="noopener">Navigate ↗</a></div>
+        <div class="cut" style="background:#F2F6F4;border-left-color:${next.color}"><b>Tomorrow · ${DL(d + 1)}: ${esc(next.title)}</b><br>${nextLine}</div>`;
+      label = '☾ Sleep in ' + s.name;
+    } else {
+      html = `
+        <div class="kicker" style="color:${D.color}">${DL(d)} · Last leg</div>
+        <div style="height:8px"></div>
+        ${driveCard}
+        ${mapSvg}
+        <div class="moon">✈︎</div>
+        <h2 class="serif">${esc(s.title)}</h2>
+        <p>${esc(s.note)}</p>
+        ${s.html || ''}
+        <div class="actions"><a href="${nav(s.navTo)}" target="_blank" rel="noopener">${esc(s.navLabel || 'Navigate ↗')}</a></div>
+        <div class="tally" style="background:#2E3338;color:#F3F1EC;margin-top:16px"><div><div style="font-size:12px;color:#9FC9BC;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Stamps collected</div><div class="n"><span class="gotN">0</span> / ${NSTAMPS}</div></div><div style="font-size:30px">◈</div></div>
+        <ul class="chk" id="chk"></ul>`;
+      label = '✈︎ ' + s.title;
+    }
+    pageOfStop[s.k] = addPage('', html, label, d, p => {
+      const m = p.querySelector('[data-map]');
+      const [a, b] = m.dataset.map.split(',');
+      buildMap(m, { focus: [a, b], leg: [a, b], now: s.k, aspect: 1.7, pad: 80, minW: TRIP.legMinW || 400, dayFocus: d, pinR: 22 });
+    });
+  });
+}
+
+/* ---------- legend, checklist, stamps ---------- */
+document.getElementById('legend').innerHTML = DAYS.slice(1).map((D, i) =>
+  `<button data-jumpday="${i + 1}"><span class="sw" style="background:${D.color}"></span><span><b>${DL(i + 1)}${D.dow ? ' · ' + D.dow : ''}</b><span class="s">${esc(D.title)}${D.stamps ? ' · ' + D.stamps + (D.stamps > 1 ? ' stamps' : ' stamp') : ''}</span></span></button>`).join('');
+document.getElementById('chk').innerHTML = UNITS.map(u =>
+  `<li data-got="${u.id}"><span class="bx"></span><span>${u.label}. ${esc(u.name)}<small>${DL(u.d)} · ${esc(u.place)}</small></span></li>`).join('');
+
+function renderGot() {
+  const c = UNITS.filter(u => got[u.id] && !u.bonus).length;
+  document.querySelectorAll('.gotN').forEach(e => e.textContent = c);
+  document.querySelectorAll('button.got').forEach(b => {
+    const on = !!got[b.dataset.got], col = UNIT[b.dataset.got].color;
+    b.classList.toggle('on', on); b.style.background = on ? col : '#E3ECE8';
+    b.textContent = on ? '✓ Stamp collected' : 'Tap when you’ve got the stamp';
+  });
+  document.querySelectorAll('.chk li').forEach(li => {
+    const on = !!got[li.dataset.got], bx = li.querySelector('.bx'), col = UNIT[li.dataset.got].color;
+    bx.textContent = on ? '✓' : ''; bx.style.background = on ? col : 'transparent'; bx.style.borderColor = on ? col : '#C2CBC7';
+  });
+}
+
+/* ---------- flipping ---------- */
+let idx = 0, busy = false;
+const pg = document.getElementById('pgnum'), bar = document.getElementById('bar'), prevB = document.getElementById('prev'), nextB = document.getElementById('next');
+function chrome() {
+  pg.textContent = (idx + 1) + ' / ' + pages.length;
+  bar.style.width = ((idx) / (pages.length - 1) * 100) + '%';
+  prevB.disabled = idx === 0; nextB.disabled = idx === pages.length - 1;
+  try { localStorage.setItem(PKEY, idx); } catch (e) {}
+  try { history.replaceState(null, '', '#p' + (idx + 1)); } catch (e) {}
+}
+function show(i) { pages.forEach((p, j) => p.el.className = p.el.className.replace(/\b(show|under|flip-out|flip-in)\b/g, '').trim() + (j === i ? ' show' : '')); idx = i; chrome(); }
+function go(i) {
+  if (busy || i === idx || i < 0 || i >= pages.length) return;
+  const cur = pages[idx].el, nxt = pages[i].el;
+  nxt.querySelector('.scroll').scrollTop = 0;
+  busy = true;
+  const done = () => { pages.forEach((p, j) => { if (j !== i) p.el.classList.remove('show'); p.el.classList.remove('under', 'flip-out', 'flip-in'); }); idx = i; busy = false; chrome(); };
+  if (i > idx) {
+    nxt.classList.add('show', 'under'); cur.classList.add('flip-out');
+    cur.addEventListener('animationend', done, { once: true });
+  } else {
+    cur.classList.add('under'); nxt.classList.add('show', 'flip-in');
+    nxt.addEventListener('animationend', done, { once: true });
+  }
+  setTimeout(() => { if (busy) done(); }, 900);
+}
+prevB.onclick = () => go(idx - 1);
+nextB.onclick = () => go(idx + 1);
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft') go(idx - 1); });
+let tx = 0, ty = 0;
+book.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+book.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(idx + (dx < 0 ? 1 : -1));
+}, { passive: true });
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-got]');
+  if (g) { got[g.dataset.got] = !got[g.dataset.got]; saveGot(); renderGot(); return; }
+  const jd = e.target.closest('[data-jumpday]');
+  if (jd) { e.preventDefault(); go(firstPageOfDay[jd.dataset.jumpday]); return; }
+  const js = e.target.closest('[data-stop]');
+  if (js) { go(pageOfStop[js.dataset.stop]); return; }
+  const jf = e.target.closest('[data-jump]');
+  if (jf) { go(idx + 1); return; }
+});
+
+/* ---------- contents ---------- */
+const toc = document.getElementById('toc'), tocPanel = document.getElementById('tocPanel');
+function openToc() {
+  let h = '<div class="kicker" style="color:#C0573A">Pages</div>', grp = '';
+  pages.forEach((p, i) => {
+    if (p.group !== grp) { grp = p.group; const isDay = typeof grp === 'number'; h += `<h3 style="color:${isDay ? DAYS[grp].color : '#5A646B'}">${isDay ? DL(grp) + (DAYS[grp].dow ? ' · ' + DAYS[grp].dow : '') : grp}</h3>`; }
+    h += `<a href="#" data-p="${i}" class="${i === idx ? 'cur' : ''}">${esc(p.label)}<span>${i + 1}</span></a>`;
+  });
+  tocPanel.innerHTML = h; toc.classList.add('open');
+}
+document.getElementById('tocBtn').onclick = openToc;
+toc.addEventListener('click', e => {
+  const a = e.target.closest('[data-p]');
+  if (a) { e.preventDefault(); toc.classList.remove('open'); go(+a.dataset.p); return; }
+  if (e.target === toc) toc.classList.remove('open');
+});
+
+/* ---------- start ---------- */
+renderGot();
+let start = 0;
+const hm = /#p(\d+)/.exec(location.hash);
+if (hm) start = Math.min(pages.length - 1, Math.max(0, +hm[1] - 1));
+else { try { const s = +localStorage.getItem(PKEY); if (s > 0 && s < pages.length) start = s; } catch (e) {} }
+show(start);
+</script>
+</body>
+</html>
