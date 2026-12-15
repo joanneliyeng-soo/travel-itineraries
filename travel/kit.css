@@ -15,8 +15,12 @@
 .kitcard:is(:hover,:focus-visible) .tr-soon{animation:k-in .4s 1.5s both}
 .kitcard:is(:hover,:focus-visible) .k-plant{transform-origin:0 100%;animation:k-plant .45s 1.15s cubic-bezier(.3,1.6,.6,1) both}
 .kitcard:is(:hover,:focus-visible) .k-sun{animation:k-sun 1.6s ease-out both}
-.kitcard:is(:hover,:focus-visible) .k-book{animation:k-book 2.4s ease-in-out infinite}
-.kitcard:is(:hover,:focus-visible) .k-lean{transform-origin:0 100%;animation:k-lean 2.4s ease-in-out infinite}
+.kitcard:is(:hover,:focus-visible) .pic:has(.k-book){overflow:hidden}
+.kitcard:is(:hover,:focus-visible) .art:has(.k-book){overflow:visible}
+.kitcard:is(:hover,:focus-visible) :is(.k-book,.k-lean){animation:k-drop .5s cubic-bezier(.4,0,.7,1) both}
+.kitcard:is(:hover,:focus-visible) .k-lean{animation-delay:770ms}
+.kitcard:is(:hover,:focus-visible) .k-worm{animation:k-worm 3.6s 1.4s ease-in-out infinite}
+.kitcard:is(:hover,:focus-visible) .k-eyes{animation:k-eyes 3.6s 1.4s ease-in-out infinite}
 .kitcard:is(:hover,:focus-visible) #kit-states .art>*{transform-origin:50% 50%;animation:k-tile 2.6s var(--d,0ms) ease-in-out infinite}
 .kitcard:is(:hover,:focus-visible) .k-route{animation:k-route 1s linear infinite}
 .kitcard:is(:hover,:focus-visible) .k-pin{animation:k-pin 1.5s ease-in-out infinite}
@@ -33,8 +37,9 @@
 @keyframes k-in{from{opacity:0}}
 @keyframes k-plant{from{transform:translateY(-8px) scale(.2);opacity:0}}
 @keyframes k-sun{from{transform:translateY(16px)}}
-@keyframes k-book{0%,30%,100%{transform:none}14%{transform:translateY(-5px)}}
-@keyframes k-lean{0%,20%,70%,100%{transform:none}36%{transform:rotate(7deg)}52%{transform:rotate(-2deg)}}
+@keyframes k-drop{0%{transform:translateY(-110px)}70%{transform:none}84%{transform:translateY(-3px)}100%{transform:none}}
+@keyframes k-worm{0%,4%,92%,100%{transform:translateY(17px);opacity:1}18%,78%{transform:none;opacity:1}}
+@keyframes k-eyes{0%,28%,100%{transform:translateX(-1px)}44%,68%{transform:translateX(1px)}}
 @keyframes k-tile{0%,32%,100%{transform:none}14%{transform:scale(.6)}}
 @keyframes k-route{to{stroke-dashoffset:-6}}
 @keyframes k-pin{0%,45%,100%{transform:none}20%{transform:translateY(-5px)}}
