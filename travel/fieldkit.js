@@ -67,14 +67,15 @@
   }).catch(function(){});
 
   function setT(id,v){var e=mount.querySelector('#'+id);if(e&&v!=null&&!isNaN(v))e.textContent=v}
+  function trail(pic,done,soon){ /* parks card: the trail up the mountain is 64 parks long */
+    var a=pic&&pic.querySelector('.tr-done'),b=pic&&pic.querySelector('.tr-soon'),f=pic&&pic.querySelector('.tr-flag');if(!a||!b||!f)return;
+    a.setAttribute('stroke-dasharray',done+' 100');b.setAttribute('stroke-dasharray','0 '+done+' '+soon+' 100');
+    var q=a.getPointAtLength(a.getTotalLength()*done/64);f.setAttribute('transform','translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+')')}
   function refresh(){
-    /* 64 parks: visited count and dot grid (booked dots keep index's count) */
+    /* 64 parks: visited count and trail progress (booked stretch keeps index's count) */
     get('nationalparks.html').then(function(d){
       var pv=d.querySelectorAll('article.park.visited').length,pbEl=mount.querySelector('#kit-pb'),pb=pbEl?parseInt(pbEl.textContent,10)||0:0,pic=mount.querySelector('#kit-parks');
-      if(!pv)return;setT('kit-pv',pv);if(!pic)return;var s='';
-      for(var i=0;i<64;i++){var x=6+(i%16)*11,y=6+Math.floor(i/16)*11;
-        s+=i<pv?'<circle cx="'+x+'" cy="'+y+'" r="4.2" fill="var(--nps)"/>':i<pv+pb?'<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="none" stroke="var(--nps)" stroke-width="1.4" stroke-dasharray="2 1.6"/>':'<circle cx="'+x+'" cy="'+y+'" r="3.6" fill="none" stroke="var(--perf)" stroke-width="1.2"/>'}
-      pic.innerHTML='<svg viewBox="0 0 178 46" class="art" aria-hidden="true">'+s+'</svg>'}).catch(function(){});
+      if(!pv)return;setT('kit-pv',pv);trail(pic,pv,pb)}).catch(function(){});
     /* NPS units: mini state map in passport-region colors */
     get('npsunits.html').then(function(d){
       var pic=mount.querySelector('#kit-states'),out='';if(!pic)return;
