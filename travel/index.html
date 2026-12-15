@@ -112,19 +112,19 @@ h1{font:400 clamp(2.6rem,8vw,4.6rem)/.9 var(--display);letter-spacing:.02em;marg
 .punch{flex:none;width:12px;height:12px;border-radius:50%;background:var(--ground);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
 @media (max-width:520px){.used{grid-template-columns:72px minmax(0,1fr)}.used .when{padding-left:12px}.used .perf{display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px 10px;align-content:center}.used .tally{grid-column:2;margin-left:0}}
 
-.kit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:8px}
-@media (max-width:1000px){.kit{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:8px}
 @media (max-width:820px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.kitcard{grid-template-rows:auto auto;border-top:6px solid var(--c);transition:transform .15s,box-shadow .15s}
+.kitcard{grid-template-rows:auto 1fr;border-top:6px solid var(--c);transition:transform .15s,box-shadow .15s}
 .kitcard:hover,.kitcard:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 3px var(--hot)}
-.kitcard .pic{display:flex;align-items:center;justify-content:center;height:112px;padding:12px 14px;background:var(--paper-2)}
-.kitcard .art{width:100%;height:100%;max-width:190px}
+.kitcard .pic{display:flex;align-items:center;justify-content:center;height:140px;padding:14px;background:var(--paper-2)}
+.kitcard .art{width:100%;height:100%;max-width:240px}
 .kitcard .perf{border-left:0;border-top:2px dashed var(--perf);padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px}
 .kitcard .perf::before,.kitcard .perf::after{top:-11px;bottom:auto}
 .kitcard .perf::before{left:-10px}.kitcard .perf::after{left:auto;right:-10px}
 .kitcard b{font:400 1.45rem/1 var(--display);letter-spacing:.02em}
 .kitcard .meta{font-size:.76rem;color:var(--ink-2)}
 .kitcard .meta em{font-style:normal;font-weight:700;color:var(--c)}
+@media (max-width:820px){.kitcard .pic{height:112px;padding:12px 14px}}
 @media (max-width:440px){.kitcard .pic{height:92px}.kitcard b{font-size:1.25rem}}
 a:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
