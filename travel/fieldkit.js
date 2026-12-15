@@ -45,9 +45,9 @@
 
   var HOME='<a class="tix kitcard" href="'+BASE+'index.html" style="--c:var(--home)"><div class="pic"><svg viewBox="0 0 150 70" class="art" aria-hidden="true">'+
    '<g transform="rotate(-6 75 35)"><rect x="14" y="14" width="112" height="44" rx="5" fill="var(--paper)" stroke="var(--perf)" stroke-width="1.2"/>'+
-   '<rect x="94" y="14" width="32" height="44" rx="5" fill="var(--home)"/><path d="M94 16 L94 56" stroke="var(--paper)" stroke-width="1.6" stroke-dasharray="3 3"/>'+
    '<rect x="24" y="24" width="52" height="5" rx="2" fill="var(--ink-3)"/><rect x="24" y="34" width="38" height="4" rx="2" fill="var(--perf)"/><rect x="24" y="43" width="44" height="4" rx="2" fill="var(--perf)"/>'+
-   '<rect x="100" y="27" width="20" height="4" rx="2" fill="var(--paper)" opacity=".85"/><rect x="103" y="36" width="14" height="9" rx="2" fill="var(--paper)" opacity=".85"/></g>'+
+   '<g class="k-tear"><rect x="94" y="14" width="32" height="44" rx="5" fill="var(--home)"/><path d="M94 16 L94 56" stroke="var(--paper)" stroke-width="1.6" stroke-dasharray="3 3"/>'+
+   '<rect x="100" y="27" width="20" height="4" rx="2" fill="var(--paper)" opacity=".85"/><rect x="103" y="36" width="14" height="9" rx="2" fill="var(--paper)" opacity=".85"/></g></g>'+
    '</svg></div><div class="perf"><span class="kind">Home base</span><b>My Travel Hub</b><span class="meta">Upcoming trips, ideas and goals</span></div></a>';
 
   get('index.html').then(function(doc){
@@ -59,7 +59,8 @@
       return a.outerHTML}).filter(Boolean);
     if(cards.length>3)cards=cards.slice(0,3);
     cards.unshift(HOME);
-    if(!document.getElementById('fk-style')){var st=document.createElement('style');st.id='fk-style';st.textContent=css;document.head.appendChild(st)}
+    if(!document.getElementById('fk-style')){var st=document.createElement('style');st.id='fk-style';st.textContent=css;document.head.appendChild(st);
+      var kc=document.createElement('link');kc.rel='stylesheet';kc.href=BASE+'kit.css';document.head.appendChild(kc)}
     if(!document.querySelector('link[href*="Bebas+Neue"]')){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600;700&display=swap';document.head.appendChild(l)}
     var mode=mount.getAttribute('data-theme')==='dark'?'dark':'auto';
     mount.innerHTML='<section class="fk" data-mode="'+mode+'" aria-labelledby="fk-h"><h2 class="fk-h" id="fk-h">Field kit <small>guides, trackers and maps</small></h2><nav class="kit" aria-label="More travel pages">'+cards.join('')+'</nav></section>';
@@ -69,7 +70,7 @@
   function setT(id,v){var e=mount.querySelector('#'+id);if(e&&v!=null&&!isNaN(v))e.textContent=v}
   function trail(pic,done,soon){ /* parks card: the trail up the mountain is 64 parks long */
     var a=pic&&pic.querySelector('.tr-done'),b=pic&&pic.querySelector('.tr-soon'),f=pic&&pic.querySelector('.tr-flag');if(!a||!b||!f)return;
-    a.setAttribute('stroke-dasharray',done+' 100');b.setAttribute('stroke-dasharray','0 '+done+' '+soon+' 100');
+    a.setAttribute('stroke-dasharray',done+' 100');a.style.setProperty('--n',done);b.setAttribute('stroke-dasharray','0 '+done+' '+soon+' 100');
     var q=a.getPointAtLength(a.getTotalLength()*done/64);f.setAttribute('transform','translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+')')}
   function refresh(){
     /* 64 parks: visited count and trail progress (booked stretch keeps index's count) */
@@ -82,10 +83,10 @@
       d.querySelectorAll('.map a.tile').forEach(function(a){
         var st=a.getAttribute('style')||'',m=function(re){var k=st.match(re);return k?k[1]:''};
         var r=+m(/grid-row:\s*(\d+)/),c=+m(/grid-column:\s*(\d+)/),p=parseFloat(m(/--p:\s*([\d.]+)%/))||0,ink=m(/--ink:\s*(#[0-9A-Fa-f]+)/)||'#888',t=esc(a.getAttribute('title')||'');
-        if(!r||!c)return;var x=(c-1)*11,y=(r-1)*11;
-        if(a.classList.contains('done'))out+='<rect x="'+x+'" y="'+y+'" width="9.5" height="9.5" rx="1.5" fill="'+ink+'"><title>'+t+'</title></rect>';
-        else if(a.classList.contains('some')){var hh=Math.max(1.5,9.5*p/100);out+='<g><title>'+t+'</title><rect x="'+(x+.6)+'" y="'+(y+.6)+'" width="8.3" height="8.3" rx="1.2" fill="none" stroke="'+ink+'" stroke-width="1.2"/><rect x="'+x+'" y="'+(y+9.5-hh).toFixed(1)+'" width="9.5" height="'+hh.toFixed(1)+'" rx="1.2" fill="'+ink+'"/></g>'}
-        else if(a.classList.contains('none'))out+='<rect x="'+(x+.6)+'" y="'+(y+.6)+'" width="8.3" height="8.3" rx="1.2" fill="none" stroke="'+ink+'" stroke-opacity=".7" stroke-width="1"><title>'+t+'</title></rect>'});
+        if(!r||!c)return;var x=(c-1)*11,y=(r-1)*11,dl=' style="--d:'+(c+r)*45+'ms"';
+        if(a.classList.contains('done'))out+='<rect'+dl+' x="'+x+'" y="'+y+'" width="9.5" height="9.5" rx="1.5" fill="'+ink+'"><title>'+t+'</title></rect>';
+        else if(a.classList.contains('some')){var hh=Math.max(1.5,9.5*p/100);out+='<g'+dl+'><title>'+t+'</title><rect x="'+(x+.6)+'" y="'+(y+.6)+'" width="8.3" height="8.3" rx="1.2" fill="none" stroke="'+ink+'" stroke-width="1.2"/><rect x="'+x+'" y="'+(y+9.5-hh).toFixed(1)+'" width="9.5" height="'+hh.toFixed(1)+'" rx="1.2" fill="'+ink+'"/></g>'}
+        else if(a.classList.contains('none'))out+='<rect'+dl+' x="'+(x+.6)+'" y="'+(y+.6)+'" width="8.3" height="8.3" rx="1.2" fill="none" stroke="'+ink+'" stroke-opacity=".7" stroke-width="1"><title>'+t+'</title></rect>'});
       if(out)pic.innerHTML='<svg viewBox="-1 -1 133 89" class="art" aria-hidden="true">'+out+'</svg>'}).catch(function(){});
     /* Trip books: count of books in the library */
     get('books/').then(function(d){

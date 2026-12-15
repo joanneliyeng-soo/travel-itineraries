@@ -1,0 +1,41 @@
+/* Field kit hover animations. Shared by the hub (linked) and every other kit page (added by fieldkit.js).
+   Play only while a card is hovered or keyboard-focused; off under reduced motion. */
+.kit :is(.k-ship,.k-flag,.k-star,.k-plant,.k-sun,.k-book,.k-lean,.k-pin,.k-tear),.kit #kit-states .art>*{transform-box:fill-box}
+@media (prefers-reduced-motion:no-preference){
+.kitcard:is(:hover,:focus-visible) .k-wave{animation:k-slide 2.4s linear infinite}
+.kitcard:is(:hover,:focus-visible) .k-wave2{animation:k-slide 3.4s linear infinite reverse}
+.kitcard:is(:hover,:focus-visible) .k-ship{transform-origin:50% 90%;animation:k-bob 3.2s ease-in-out infinite}
+.kitcard:is(:hover,:focus-visible) .k-lights{animation:k-lights 1.8s linear infinite}
+.kitcard:is(:hover,:focus-visible) .k-flag{transform-origin:0 50%;animation:k-flag 1.1s ease-in-out infinite alternate}
+.kitcard:is(:hover,:focus-visible) .k-flag:nth-of-type(even){animation-delay:-.5s}
+.kitcard:is(:hover,:focus-visible) .k-star{transform-origin:50% 50%;animation:k-star 1.6s ease-in-out infinite}
+.kitcard:is(:hover,:focus-visible) .k-star:nth-child(2n){animation-delay:-.6s}
+.kitcard:is(:hover,:focus-visible) .k-star:nth-child(3n){animation-delay:-1.1s}
+.kitcard:is(:hover,:focus-visible) .tr-done{animation:k-trail 1.3s ease-in-out both}
+.kitcard:is(:hover,:focus-visible) .tr-soon{animation:k-in .4s 1.5s both}
+.kitcard:is(:hover,:focus-visible) .k-plant{transform-origin:0 100%;animation:k-plant .45s 1.15s cubic-bezier(.3,1.6,.6,1) both}
+.kitcard:is(:hover,:focus-visible) .k-sun{animation:k-sun 1.6s ease-out both}
+.kitcard:is(:hover,:focus-visible) .k-book{animation:k-book 2.4s ease-in-out infinite}
+.kitcard:is(:hover,:focus-visible) .k-lean{transform-origin:0 100%;animation:k-lean 2.4s ease-in-out infinite}
+.kitcard:is(:hover,:focus-visible) #kit-states .art>*{transform-origin:50% 50%;animation:k-tile 2.6s var(--d,0ms) ease-in-out infinite}
+.kitcard:is(:hover,:focus-visible) .k-route{animation:k-route 1s linear infinite}
+.kitcard:is(:hover,:focus-visible) .k-pin{animation:k-pin 1.5s ease-in-out infinite}
+.kitcard:is(:hover,:focus-visible) .k-pin:nth-child(2){animation-delay:.2s}
+.kitcard:is(:hover,:focus-visible) .k-pin:nth-child(3){animation-delay:.4s}
+.kitcard:is(:hover,:focus-visible) .k-tear{transform-origin:0 100%;animation:k-tear 2.2s ease-in-out infinite}
+}
+@keyframes k-slide{to{transform:translateX(24px)}}
+@keyframes k-bob{0%,100%{transform:rotate(-.9deg)}50%{transform:translateY(1.2px) rotate(1deg)}}
+@keyframes k-lights{to{stroke-dashoffset:-8.4}}
+@keyframes k-flag{from{transform:skewY(-9deg)}to{transform:skewY(11deg) scaleX(.82)}}
+@keyframes k-star{0%,100%{transform:scale(1)}50%{transform:scale(.45);opacity:.4}}
+@keyframes k-trail{from{stroke-dashoffset:var(--n,18)}to{stroke-dashoffset:0}}
+@keyframes k-in{from{opacity:0}}
+@keyframes k-plant{from{transform:translateY(-8px) scale(.2);opacity:0}}
+@keyframes k-sun{from{transform:translateY(16px)}}
+@keyframes k-book{0%,30%,100%{transform:none}14%{transform:translateY(-5px)}}
+@keyframes k-lean{0%,20%,70%,100%{transform:none}36%{transform:rotate(7deg)}52%{transform:rotate(-2deg)}}
+@keyframes k-tile{0%,32%,100%{transform:none}14%{transform:scale(.6)}}
+@keyframes k-route{to{stroke-dashoffset:-6}}
+@keyframes k-pin{0%,45%,100%{transform:none}20%{transform:translateY(-5px)}}
+@keyframes k-tear{0%,100%{transform:none}50%{transform:translateX(4px) rotate(5deg)}}
