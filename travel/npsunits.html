@@ -33,14 +33,22 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,6vw,3.3rem)
 .wrap{padding-block:30px 60px}
 .h2{font:400 1.05rem var(--display);text-transform:uppercase;letter-spacing:.04em;margin:0 0 12px;display:flex;align-items:center;gap:12px}
 .h2::after{content:"";flex:1;height:3px;background:var(--fg)}
-.regions{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sec{margin:0 0 34px}
+.sec:not([open]){margin-bottom:20px}
+.sec>summary{display:flex;align-items:center;gap:12px;min-height:32px;margin:0 0 8px;cursor:pointer;list-style:none}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary .h2{flex:1;margin:0}
+.sec>summary .chev{margin:0 4px 0 2px}
+.sec[open]>summary .chev{transform:rotate(45deg);margin-top:-4px}
+.sec>summary:hover .h2{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.regions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .regions li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:2px 10px;padding:10px 12px 12px;background:var(--paper-2);border:2px solid var(--fg);position:relative;min-width:0}
 .rn{font:700 .86rem var(--body);min-width:0}
 .regions b{font:400 1.25rem var(--display);font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--ink) var(--keep),#F3E6D2)}
 .regions small,.types small{font:700 .8rem var(--body);color:var(--fg-2)}
 .rb{grid-column:1/-1;order:3;height:8px;background:var(--paper);border:1.5px solid var(--fg);margin-top:6px}
 .rb i{display:block;height:100%;background:var(--ink)}
-.types{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.types{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .types li{display:flex;flex-direction:column;gap:4px;padding:10px 12px 12px;background:var(--block);color:var(--block-fg);min-width:0}
 .types b{font:400 1.5rem/1 var(--display);font-variant-numeric:tabular-nums}
 .types small{color:var(--block-2)}
@@ -168,11 +176,14 @@ paint();
 </div></header>
 
 <main class="inner wrap">
-<h2 class="h2">By passport region</h2>
+<details class="sec" id="sec-regions" open><summary><h2 class="h2">By passport region</h2><span class="chev" aria-hidden="true"></span></summary>
 <ul class="regions"><li style="--ink:#D49A5C;--on:#2B1F33"><span class="rb"><i style="width:33.3%"></i></span><span class="rn">North Atlantic</span><b>15<small>/45</small></b></li><li style="--ink:#6FB3E8;--on:#2B1F33"><span class="rb"><i style="width:0.0%"></i></span><span class="rn">Mid-Atlantic</span><b>0<small>/56</small></b></li><li style="--ink:#D7263D;--on:#F6EBDA"><span class="rb"><i style="width:0.0%"></i></span><span class="rn">National Capital</span><b>0<small>/24</small></b></li><li style="--ink:#C04FB5;--on:#F6EBDA"><span class="rb"><i style="width:12.9%"></i></span><span class="rn">Southeast</span><b>9<small>/70</small></b></li><li style="--ink:#EE8B2F;--on:#2B1F33"><span class="rb"><i style="width:6.4%"></i></span><span class="rn">Midwest</span><b>3<small>/47</small></b></li><li style="--ink:#BDB6D6;--on:#2B1F33"><span class="rb"><i style="width:0.0%"></i></span><span class="rn">Southwest</span><b>0<small>/43</small></b></li><li style="--ink:#F2C230;--on:#2B1F33"><span class="rb"><i style="width:11.4%"></i></span><span class="rn">Rocky Mountain</span><b>5<small>/44</small></b></li><li style="--ink:#3FA35A;--on:#F6EBDA"><span class="rb"><i style="width:63.9%"></i></span><span class="rn">Western</span><b>39<small>/61</small></b></li><li style="--ink:#2D95DE;--on:#F6EBDA"><span class="rb"><i style="width:5.4%"></i></span><span class="rn">Pacific NW &amp; Alaska</span><b>2<small>/37</small></b></li></ul>
+</details>
 
-<h2 class="h2">By unit type</h2>
+<details class="sec" id="sec-types" open><summary><h2 class="h2">By unit type</h2><span class="chev" aria-hidden="true"></span></summary>
 <ul class="types"><li><b>18<small>/64</small></b><span>Parks</span><span class="tbar"><i style="width:28.1%"></i></span></li><li><b>25<small>/84</small></b><span>Monuments</span><span class="tbar"><i style="width:29.8%"></i></span></li><li><b>13<small>/143</small></b><span>Historic sites and parks</span><span class="tbar"><i style="width:9.1%"></i></span></li><li><b>5<small>/31</small></b><span>Memorials</span><span class="tbar"><i style="width:16.1%"></i></span></li><li><b>0<small>/25</small></b><span>Battlefields and military parks</span><span class="tbar"><i style="width:0.0%"></i></span></li><li><b>7<small>/20</small></b><span>Recreation areas</span><span class="tbar"><i style="width:35.0%"></i></span></li><li><b>3<small>/13</small></b><span>Seashores and lakeshores</span><span class="tbar"><i style="width:23.1%"></i></span></li><li><b>2<small>/11</small></b><span>Preserves and reserves</span><span class="tbar"><i style="width:18.2%"></i></span></li><li><b>0<small>/24</small></b><span>Rivers, trails and parkways</span><span class="tbar"><i style="width:0.0%"></i></span></li><li><b>0<small>/12</small></b><span>Other parks</span><span class="tbar"><i style="width:0.0%"></i></span></li></ul>
+</details>
+<script>document.querySelectorAll('details.sec').forEach(function(d){var k='nps-'+d.id;try{if(localStorage.getItem(k)==='closed')d.open=false}catch(e){}d.addEventListener('toggle',function(){try{localStorage.setItem(k,d.open?'open':'closed')}catch(e){}})});</script>
 
 <h2 class="h2">By state</h2>
 <div class="mapbox" aria-label="Map of states by units stamped">
