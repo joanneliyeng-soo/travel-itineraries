@@ -67,11 +67,6 @@ h1{font:400 clamp(2.6rem,8vw,4.6rem)/.9 var(--display);letter-spacing:.02em;marg
 .track .done{background:var(--c)}
 .track .soon{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 6px);transition:opacity .15s}
 .goal .note{font-size:.76rem;color:var(--ink-2);min-height:1.1em}
-.holes{display:flex;flex-wrap:wrap;gap:5px}
-.hole{font:600 .68rem var(--body);padding:3px 8px;border-radius:999px;border:1.5px solid var(--perf);color:var(--ink-3);transition:all .15s}
-.hole.done{background:var(--c);border-color:var(--c);color:var(--paper)}
-.hole.pend{border:1.5px dashed var(--c);color:var(--c)}
-.hole.hot{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot);color:var(--ink)}
 .sub-line{font-size:.74rem;color:var(--ink-2);padding-top:8px;border-top:1px dashed var(--perf)}
 .sub-line b{color:var(--ink)}
 
@@ -133,6 +128,18 @@ h1{font:400 clamp(2.6rem,8vw,4.6rem)/.9 var(--display);letter-spacing:.02em;marg
 @media (max-width:440px){.kitcard .pic{height:92px}.kitcard b{font-size:1.25rem}}
 a:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+/* Disney goals: segmented bars */
+.segs{display:flex;gap:3px;height:10px}
+.segs i{position:relative;flex:1;background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--perf);border-radius:2px;outline:none;cursor:default}
+.segs i:first-child{border-radius:5px 2px 2px 5px}.segs i:last-child{border-radius:2px 5px 5px 2px}
+.segs .on{background:var(--c);box-shadow:none}.segs .soon{background:repeating-linear-gradient(135deg,var(--c) 0 3px,transparent 3px 6px)}
+.segs i::before{content:"";position:absolute;inset:-12px -1.5px}
+.segs i::after{content:attr(data-n);position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);padding:4px 9px;border-radius:5px;background:var(--ink);color:var(--paper);font:600 .76rem/1.25 var(--body);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:5}
+.segs i:first-child::after{left:0;transform:none}.segs i:last-child::after{left:auto;right:0;transform:none}
+.segs i:hover,.segs i:focus{z-index:5;outline:2px solid var(--hot);outline-offset:1px}
+.segs i:hover::after,.segs i:focus::after{opacity:1}
+.segs:hover i:focus:not(:hover){outline:none}.segs:hover i:focus:not(:hover)::after{opacity:0}
 
 /* Background: one of five patterns, picked at random on each load (see script in head). */
 body{background-attachment:fixed}
@@ -252,7 +259,10 @@ var RES=['Anaheim','Orlando','Paris','Tokyo','Shanghai','Hong Kong'],RES_DONE=['
 var hover=null;
 
 function segs(key,total){return UP.map(function(id){var w=T[id][key]/total*100;var o=(!hover||hover===id)?1:.25;return '<i class="soon" style="width:'+w.toFixed(2)+'%;opacity:'+o+'"></i>'}).join('')}
-function holes(list,done,pend,hotList){return list.map(function(n){var c='hole'+(done.indexOf(n)>-1?' done':pend.indexOf(n)>-1?' pend':'')+(hotList&&hotList.indexOf(n)>-1?' hot':'');return '<span class="'+c+'">'+esc(n)+'</span>'}).join('')}
+/* one segment per ship or resort, done ones first; the name shows on hover or tap */
+function segBar(list,done,pend){
+  var rank=function(n){return done.indexOf(n)>-1?0:pend.indexOf(n)>-1?1:2},ord=[0,1,2].reduce(function(a,k){return a.concat(list.filter(function(n){return rank(n)===k}))},[]);
+  return '<div class="segs" role="img" aria-label="Done: '+esc(done.join(', '))+'. To go: '+esc(list.filter(function(n){return rank(n)}).join(', '))+'">'+ord.map(function(n){return '<i tabindex="-1" data-n="'+esc(n)+'" class="'+['on','soon',''][rank(n)]+'"></i>'}).join('')+'</div>'}
 function renderGoals(){
   var h=hover?T[hover]:null,short=h?h.name.split(',')[0].split(' +')[0]:'';
   var parkNote=h?(h.parks?'+'+h.parks+' with '+short:'No new parks on this one'):'+7 more already booked';
@@ -260,8 +270,8 @@ function renderGoals(){
   document.getElementById('goals').innerHTML=
    '<div class="goal'+(h&&h.parks?' hot':'')+'" style="--c:var(--nps)"><span class="k">National parks</span><span class="n">18<small> / 64</small></span><div class="track"><i class="done" style="width:28.1%"></i>'+segs('parks',64)+'</div><span class="note">'+esc(parkNote)+'</span></div>'+
    '<div class="goal'+(h&&h.stamps?' hot':'')+'" style="--c:var(--booked)"><span class="k">All NPS units</span><span class="n">73<small> / 427</small></span><div class="track"><i class="done" style="width:17.1%"></i>'+segs('stamps',427)+'</div><span class="note">'+esc(stampNote)+'</span></div>'+
-   '<div class="goal'+(h&&h.ships.length?' hot':'')+'" style="--c:var(--cruise)"><span class="k">Disney ships</span><span class="n">5<small> / 10</small></span><div class="holes">'+holes(SHIPS,SHIPS_DONE,SHIPS_PEND,h&&h.ships)+'</div>'+(h&&h.ships.length?'<span class="note">'+esc('+ '+h.ships.join(', '))+'</span>':'')+'</div>'+
-   '<div class="goal'+(h&&h.resorts.length?' hot':'')+'" style="--c:var(--dis)"><span class="k">Disney resorts</span><span class="n">4<small> / 6</small></span><div class="holes">'+holes(RES,RES_DONE,[],h&&h.resorts)+'</div>'+(h&&h.resorts.length?'<span class="note">'+esc('+ '+h.resorts.join(', '))+'</span>':'')+'</div>';
+   '<div class="goal'+(h&&h.ships.length?' hot':'')+'" style="--c:var(--cruise)"><span class="k">Disney ships</span><span class="n">5<small> / 10</small></span>'+segBar(SHIPS,SHIPS_DONE,SHIPS_PEND)+(h&&h.ships.length?'<span class="note">'+esc('+ '+h.ships.join(', '))+'</span>':'')+'</div>'+
+   '<div class="goal'+(h&&h.resorts.length?' hot':'')+'" style="--c:var(--dis)"><span class="k">Disney resorts</span><span class="n">4<small> / 6</small></span>'+segBar(RES,RES_DONE,[])+(h&&h.resorts.length?'<span class="note">'+esc('+ '+h.resorts.join(', '))+'</span>':'')+'</div>';
 }
 document.getElementById('upcoming').innerHTML=UP.map(function(id){var t=T[id],c=COL[t.kind][0];
   return '<a class="tix trip" href="'+url(t.href)+'" data-id="'+id+'" style="--c:'+c+'"><div class="main"><span class="kind">'+(t.label||(t.ships.length?'NPS + Disney':'NPS stamp run'))+'</span><h3>'+t.icon+' '+esc(t.name)+'</h3><p>'+esc(t.sub)+'</p><div class="chips">'+t.chips.map(function(ch){return '<span class="chip" style="--cs:'+CHIP[ch[1]][0]+';--cc:'+CHIP[ch[1]][1]+'">'+esc(ch[0])+'</span>'}).join('')+'</div></div><div class="perf stub" style="background:'+(t.status==='Booked'?'var(--booked)':'var(--plan)')+'"><span class="mo">'+t.month+'</span><span class="dd">'+esc(t.dates)+'</span>'+(t.dates2?'<span class="dd2">'+esc(t.dates2)+'</span>':'')+'<span class="st" style="color:'+(t.status==='Booked'?'var(--booked)':'var(--plan)')+'">'+t.status.toUpperCase()+'</span><span class="admit">ADMIT '+(t.admit||2)+'</span></div></a>'}).join('');
