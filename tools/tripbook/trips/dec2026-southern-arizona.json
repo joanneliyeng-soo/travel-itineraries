@@ -101,16 +101,12 @@
     32.253
    ],
    [
-    "Goodyear",
-    -112.3577,
-    33.4498
+    "Gila Bend",
+    -112.7168,
+    32.9478
    ]
   ],
   "points": {
-   "gy": [
-    -112.3577,
-    33.4498
-   ],
    "orpi": [
     -112.8008,
     31.9545
@@ -136,12 +132,16 @@
     32.139
    ],
    "phxh": [
-    -112.0116,
-    33.4346
+    -112.0154,
+    33.4511
    ],
    "phx": [
     -112.0116,
     33.4346
+   ],
+   "gb": [
+    -112.7133,
+    32.9478
    ]
   }
  },
@@ -152,7 +152,7 @@
   ]
  ],
  "route": [
-  "gy",
+  "gb",
   "orpi",
   "tuma",
   "sv",
@@ -171,7 +171,7 @@
    "title": "Fly to Phoenix",
    "color": "#4B3F5C",
    "meta": "No stamps · travel only",
-   "html": "<div class=\"moon\" style=\"margin-top:18px\">✈︎</div>\n<h2 class=\"serif\" style=\"font-size:21px;margin-top:4px\">OAK → PHX after work</h2>\n<p><b>Southwest WN296</b> · OAK 7:40 PM PT → PHX 10:40 PM MST. Conf. <b>2CH258</b> · Basic fare, seats assigned at check-in, so check in right at the 24-hour mark.</p>\n<p>Pick up the rental car at PHX, then <b>25 min · 22 mi</b> on I-10 W to the <b>Best Western Phoenix Goodyear Inn</b> (55 N Litchfield Rd). Arrive ~11:30 PM. The west side puts you straight onto AZ-85 in the morning.</p>\n<div class=\"actions\"><a href=\"https://www.google.com/maps/dir/?api=1&destination=Best+Western+Phoenix+Goodyear+Inn,+55+N+Litchfield+Rd,+Goodyear,+AZ+85338\" target=\"_blank\" rel=\"noopener\">Navigate to Goodyear ↗</a></div>\n<div class=\"cut\"><b>Time zone:</b> Arizona stays on MST all year, one hour ahead of California in winter. Every time in this book is local.</div>\n<div class=\"note warn\"><b>Book around Dec 17:</b> the rental car and all three hotels (Goodyear, Sierra Vista, near PHX).</div>"
+   "html": "<div class=\"moon\" style=\"margin-top:18px\">✈︎</div>\n<h2 class=\"serif\" style=\"font-size:21px;margin-top:4px\">OAK → PHX after work</h2>\n<p><b>Southwest WN296</b> · OAK 7:40 PM PT → PHX 10:40 PM MST. Conf. <b>2CH258</b> · Basic fare, seats assigned at check-in, so check in right at the 24-hour mark.</p>\n<p>Sky Train to the Rental Car Center for the <b>Alamo</b> car (conf. <b>85546833</b>, Costco Travel C513602474). Then <b>~1h 10m · 72 mi</b> on I-10 W and AZ-85 S to the <b>Best Western Space Age Lodge</b> in Gila Bend (conf. <b>871157796</b>). Arrive ~12:20 AM. Happy New Year on the road.</p>\n<div class=\"actions\"><a href=\"https://www.google.com/maps/dir/?api=1&destination=Best+Western+Space+Age+Lodge,+401+E+Pima+St,+Gila+Bend,+AZ+85337\" target=\"_blank\" rel=\"noopener\">Navigate to Gila Bend ↗</a></div>\n<div class=\"cut\"><b>Time zone:</b> Arizona stays on MST all year, one hour ahead of California in winter. Every time in this book is local.</div>\n<div class=\"note warn\"><b>Late arrival:</b> the room is guaranteed, but call the hotel at (928) 683-2273 before you fly to say you’ll arrive after midnight.</div>"
   },
   {
    "n": 1,
@@ -181,14 +181,14 @@
    "title": "Border country",
    "sub": "Organ Pipe → Tumacácori → Sierra Vista",
    "color": "#2F7D7A",
-   "drive": "5h 52m",
+   "drive": "~5h 17m",
    "stamps": 2,
-   "start": "gy",
+   "start": "gb",
    "end": "sv",
    "tzline": "all MST",
    "cutLabel": "Good to know",
    "cut": "Organ Pipe and Tumacácori stay open on New Year’s Day. Services are sparse for about 100 miles after Organ Pipe, so top up gas in Why.",
-   "gmaps": "https://www.google.com/maps/dir/Best+Western+Phoenix+Goodyear+Inn,+55+N+Litchfield+Rd,+Goodyear,+AZ+85338/Organ+Pipe+Cactus+National+Monument,+10+Organ+Pipe+Dr,+Ajo,+AZ+85321/Tumacacori+National+Historical+Park,+1891+I-19+Frontage+Rd,+Tumacacori,+AZ+85640/Best+Western+Plus+Sun+Canyon,+260+N+Garden+Ave,+Sierra+Vista,+AZ+85635"
+   "gmaps": "https://www.google.com/maps/dir/Best+Western+Space+Age+Lodge,+401+E+Pima+St,+Gila+Bend,+AZ+85337/Organ+Pipe+Cactus+National+Monument,+10+Organ+Pipe+Dr,+Ajo,+AZ+85321/Tumacacori+National+Historical+Park,+1891+I-19+Frontage+Rd,+Tumacacori,+AZ+85640/Best+Western+Plus+Sun+Canyon,+260+N+Garden+Ave,+Sierra+Vista,+AZ+85635"
   },
   {
    "n": 2,
@@ -198,13 +198,13 @@
    "title": "Cochise County",
    "sub": "Coronado → Chiricahua → Fort Bowie → Phoenix",
    "color": "#3D6FB6",
-   "drive": "6h 31m",
+   "drive": "~6h 28m",
    "stamps": 3,
    "start": "sv",
    "end": "phxh",
    "tzline": "all MST",
    "cut": "Coronado 8–4, Chiricahua 8:30–4:30, Fort Bowie 8:30–4. All three were closed Jan 1, which is why they’re today. Fort Bowie’s schedule changes often, so recheck the week before.",
-   "gmaps": "https://www.google.com/maps/dir/Best+Western+Plus+Sun+Canyon,+260+N+Garden+Ave,+Sierra+Vista,+AZ+85635/Coronado+National+Memorial,+4101+E+Montezuma+Canyon+Rd,+Hereford,+AZ+85615/Chiricahua+National+Monument+Visitor+Center,+Willcox,+AZ/Fort+Bowie+National+Historic+Site,+3500+S+Apache+Pass+Rd,+Bowie,+AZ+85605/Phoenix+Sky+Harbor+International+Airport"
+   "gmaps": "https://www.google.com/maps/dir/Best+Western+Plus+Sun+Canyon,+260+N+Garden+Ave,+Sierra+Vista,+AZ+85635/Coronado+National+Memorial,+4101+E+Montezuma+Canyon+Rd,+Hereford,+AZ+85615/Chiricahua+National+Monument+Visitor+Center,+Willcox,+AZ/Fort+Bowie+National+Historic+Site,+3500+S+Apache+Pass+Rd,+Bowie,+AZ+85605/SureStay+by+Best+Western+Phoenix+Airport,+3037+E+Van+Buren+St,+Phoenix,+AZ+85008"
   },
   {
    "n": 3,
@@ -224,18 +224,18 @@
    "kind": "stop",
    "k": "orpi",
    "color": "#2F7D7A",
-   "from": "Goodyear",
-   "leave": "7:10 AM",
-   "drive": "1h 50m",
+   "from": "Gila Bend",
+   "leave": "7:45 AM",
+   "drive": "~1h 15m",
    "arrive": "9:00 AM",
    "z": "MST",
-   "via": "I-10 W to AZ-85 S through Gila Bend, Ajo and Why · 111 mi.",
+   "via": "AZ-85 S through Ajo and Why · 77 mi. Breakfast at the hotel first.",
    "name": "Organ Pipe Cactus NM",
    "type": "National Monument",
    "place": "Kris Eggle Visitor Center, Ajo",
    "addr": "Organ Pipe Cactus National Monument, 10 Organ Pipe Dr, Ajo, AZ 85321",
    "where": "Kris Eggle Visitor Center",
-   "hrs": "Open New Year’s Day; closes only Thanksgiving and Christmas. Posted opening time varies (8 or 9 AM), so confirm in the NPS app.",
+   "hrs": "9 AM – 5 PM in winter. Open New Year’s Day; closes only Thanksgiving and Christmas.",
    "acc": "Accessible paved nature trail behind the visitor center.",
    "about": "Protects a stretch of Sonoran Desert where the organ pipe cactus, common in Mexico, grows wild in the U.S. The monument runs right along the border."
   },
@@ -269,7 +269,7 @@
    "via": "Leave ~1:15. I-19 S to Rio Rico, AZ-82 E through Patagonia, then AZ-90 to Sierra Vista · 74 mi.",
    "name": "Sierra Vista, AZ",
    "addr": "Best Western Plus Sun Canyon, 260 N Garden Ave, Sierra Vista, AZ 85635",
-   "note": "Best Western Plus Sun Canyon, 260 N Garden Ave. Free afternoon. Tomorrow starts at 7:30 AM for Coronado."
+   "note": "Best Western Plus Sun Canyon, 260 N Garden Ave · (520) 335-0404 · Conf. 513157095 (prepaid, non-refundable). Free afternoon. Tomorrow starts at 7:30 AM for Coronado."
   },
   {
    "d": 2,
@@ -335,25 +335,25 @@
    "kind": "night",
    "k": "phxh",
    "from": "Fort Bowie",
-   "drive": "3h 28m",
+   "drive": "~3h 25m",
    "arrive": "~5:45 PM",
    "z": "MST",
-   "via": "Leave ~2:15, off the gravel road in daylight. Apache Pass Rd to Bowie, then I-10 W · 229 mi.",
-   "name": "Phoenix, near the airport",
-   "addr": "Phoenix Sky Harbor International Airport",
-   "note": "Hotel close to PHX for the early flight (book around Dec 17). Set an alarm: the car goes back at ~4:15 AM."
+   "via": "Leave ~2:15, off the gravel road in daylight. Apache Pass Rd to Bowie, then I-10 W · 227 mi.",
+   "name": "SureStay by Best Western Phoenix Airport",
+   "addr": "SureStay by Best Western Phoenix Airport, 3037 E Van Buren St, Phoenix, AZ 85008",
+   "note": "3037 E Van Buren St · (602) 273-1601 · Conf. 425157397 · $200 incidental hold at check-in. About 5 minutes from the Rental Car Center. Alarm at 3:30: the car goes back by ~4:00 AM."
   },
   {
    "d": 3,
    "kind": "home",
    "k": "phx",
    "from": "the hotel",
-   "leave": "~4:00 AM",
-   "drive": "a few minutes",
+   "leave": "~3:50 AM",
+   "drive": "~5 min",
    "arriveLabel": "Flight",
    "arrive": "5:30 AM",
    "z": "MST",
-   "via": "Return the rental car by ~4:15 AM.",
+   "via": "Return the Alamo car by ~4:00 AM (booked for 5:00, but that’s too late for the flight), then Sky Train to Terminal 4.",
    "title": "Phoenix → home",
    "note": "Southwest WN3468 · PHX 5:30 AM MST → OAK 6:30 AM PT. Conf. 2CH258.",
    "navTo": "Phoenix Sky Harbor Rental Car Center",
