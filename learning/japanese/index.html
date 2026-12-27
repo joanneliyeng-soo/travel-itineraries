@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hiragana Sentence Practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a station name sign. Big kana on the board, romaji revealed underneath, and the line below it is the round, one stop per sentence. */
+:root{--ground:#E9E3F5;--paper:#FFFDF8;--ink:#24203A;--ink-2:#5E5873;--rule:#CFC6E0;--line:#1C7F78;--on-line:#FFFDF8;
+--good:#1B6E4A;--good-bg:#D8F0E2;--bad:#A3293F;--bad-bg:#F9DDE2;
+--body:'Work Sans','Helvetica Neue',Arial,sans-serif;--jp:'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif}
+@media (prefers-color-scheme:dark){:root{--ground:#17142A;--paper:#2A2542;--ink:#F3EEFF;--ink-2:#BDB4D6;--rule:#4A4366;--line:#4FC9BE;--on-line:#17142A;
+--good:#9BE7BF;--good-bg:#1D4637;--bad:#FFB3C1;--bad-bg:#57263A;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.45 var(--body)}
+main{max-width:760px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font:600 20px/1.2 var(--body);margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+.modes{display:flex;border:1.5px solid var(--rule);border-radius:8px;overflow:hidden}
+.modes button{min-height:44px;padding:0 16px;border:0;background:none;color:var(--ink-2);font-size:16px}
+.modes button:focus-visible{outline-offset:-4px}
+.modes [aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:600}
+.sign{background:var(--paper);border-radius:8px;overflow:hidden}
+#kana{display:flex;flex-wrap:wrap;justify-content:center;gap:4px .4em;padding:18px 8px 14px;min-height:140px;align-content:center}
+.chunk{text-align:center;word-break:keep-all}
+.chunk .dot{margin-right:-.55em}
+.chunk b{display:block;font:500 1em/1.25 var(--jp)}
+.chunk i{display:block;font:500 18px/1.4 var(--body);color:var(--ink-2)}
+#mean{text-align:center;padding:0 16px 16px;font-size:19px;margin:0;text-wrap:balance}
+.off,#mean.off,.chunk i.off,#opts .gone{display:none}
+.stops{display:flex;align-items:center;background:var(--line);height:28px;padding:0 14px;justify-content:space-between}
+.stops span{width:12px;height:12px;border-radius:50%;border:2px solid var(--on-line)}
+.stops .ok{background:var(--on-line)}
+.stops .no{border-radius:0;width:12px;height:3px;border:0;background:var(--on-line)}
+.stops .now{width:18px;height:18px;border-width:4px}
+#opts{display:grid;gap:10px;margin-top:16px}
+#opts button{min-height:58px;padding:12px 16px;text-align:left;background:var(--paper);border:1.5px solid var(--rule);border-radius:8px;font-size:20px;line-height:1.35}
+@media (hover:hover){#opts button:not([aria-disabled]):hover{border-color:var(--line)}}
+#opts .good{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+#opts .bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+#say{min-height:28px;margin:14px 0 10px;font-weight:500}
+.go{width:100%;min-height:56px;border:0;border-radius:8px;background:var(--line);color:var(--on-line);font-weight:600;font-size:19px}
+.go.alt{background:none;border:1.5px solid var(--line);color:var(--ink);margin-top:10px}
+#end h2:focus{outline:none}
+#end h2{font-size:30px;margin:28px 0 4px;line-height:1.2}
+#end p{margin:0 0 20px;color:var(--ink-2)}
+#end ul{list-style:none;margin:0 0 20px;padding:0}
+#end li{padding:14px 0;border-top:1.5px solid var(--rule)}
+#end li b{display:block;word-break:keep-all;font:500 30px/1.4 var(--jp)}
+#end li span{display:block}
+#end li span+span{color:var(--ink-2)}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+<header><h1>Hiragana sentences</h1>
+<div class="modes" role="group" aria-label="Quiz type"><button id="m-read" aria-pressed="true">Reading</button><button id="m-mean" aria-pressed="false">Meaning</button></div></header>
+<section id="quiz">
+<div class="sign"><div id="kana" lang="ja"></div><p id="mean" class="off">&nbsp;</p><div class="stops" id="stops" role="img"></div></div>
+<div id="opts"></div>
+<div id="say" aria-live="polite" aria-atomic="true"></div>
+<button class="go off" id="next">Next</button>
+</section>
+<section id="end" hidden><h2 id="score" tabindex="-1"></h2><p id="note"></p><ul id="missed"></ul>
+<button class="go" id="again">10 new sentences</button><button class="go alt" id="retry">Retry the ones I missed</button></section>
+<noscript>This quiz needs JavaScript turned on.</noscript>
+</main>
+<script src="sentences.js"></script>
+<script>
+const $=id=>document.getElementById(id),N=10;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let mode=load('jp-mode','read')==='mean'?'mean':'read',seen=load('jp-seen',[]),round=[],i=0,marks=[],done=false;
+if(!Array.isArray(seen))seen=[];
+function fresh(){
+  const r=[],kinds=HS.shuffle(HS.patterns.map((_,x)=>x));
+  for(let t=0;r.length<N&&t<2000;t++){
+    const s=HS.make(kinds[t%kinds.length]);
+    if((t<500&&seen.includes(s.kana))||r.some(x=>x.kana===s.kana))continue;
+    r.push(s);
+  }
+  seen=seen.concat(r.map(s=>s.kana)).slice(-400);save('jp-seen',seen);return r;
+}
+function start(list){round=list;i=0;marks=[];$('end').hidden=true;$('quiz').hidden=false;show()}
+function fit(){
+  const k=$('kana'),w=k.clientWidth-18,cs=()=>round[i].chunks;if(w<=0||!round[i])return;
+  const long=Math.max(...cs().map((c,x)=>{const n=HS.text(c).length;return(n>8?c.split('|')[0].length:n)+(x===cs().length-1?.5:0)}));
+  k.style.fontSize=Math.min(innerWidth>700?76:58,Math.floor(w/long))+'px';
+}
+function stops(){
+  $('stops').textContent='';
+  round.forEach((_,x)=>{const s=document.createElement('span');s.className=x<marks.length?(marks[x]?'ok':'no'):x===i?'now':'';$('stops').append(s)});
+  $('stops').setAttribute('aria-label','Sentence '+(i+1)+' of '+round.length);
+}
+function show(){
+  done=false;const s=round[i],k=$('kana');k.textContent='';
+  s.chunks.forEach((c,x)=>{const d=document.createElement('div'),b=document.createElement('b'),r=document.createElement('i');
+    d.className='chunk';c.split('|').forEach((t,y)=>{if(y)b.append(document.createElement('wbr'));b.append(t)});
+    if(x===s.chunks.length-1){const z=document.createElement('span');z.className='dot';z.textContent='。';b.append(z)}r.textContent=HS.romaji(c);r.className='off';r.lang='en';d.append(b,r);k.append(d)});
+  fit();stops();
+  $('mean').textContent=s.en;$('mean').className='off';$('say').textContent='';$('next').classList.add('off');
+  const right=mode==='read'?s.ro:s.en;
+  $('opts').textContent='';
+  HS.shuffle([right,...(mode==='read'?HS.misread(s):HS.mismean(s))]).forEach(t=>{
+    const b=document.createElement('button');b.textContent=t;b.onclick=()=>answer(b,t===right,right);$('opts').append(b)});
+}
+function answer(b,ok,right){
+  if(done)return;done=true;marks.push(ok);
+  [...$('opts').children].forEach(x=>{x.setAttribute('aria-disabled','true');if(x.textContent===right)x.classList.add('good')});
+  if(!ok)b.classList.add('bad');
+  /* hide the other wrong answers so the revealed romaji doesn't push Next off a phone screen */
+  [...$('opts').children].forEach(x=>{if(x!==b&&x.textContent!==right)x.classList.add('gone')});
+  document.querySelectorAll('.chunk i').forEach(x=>x.classList.remove('off'));$('mean').classList.remove('off');
+  $('say').textContent=ok?'Correct.':'Not quite. It’s “'+right.replace(/[.]$/,'')+'”.';
+  $('next').textContent=i===round.length-1?'See score':'Next';$('next').classList.remove('off');stops();
+}
+function finish(){
+  const good=marks.filter(Boolean).length,miss=round.filter((_,x)=>!marks[x]);
+  $('quiz').hidden=true;$('end').hidden=false;$('score').textContent=good+' of '+round.length+' correct';
+  $('note').textContent=miss.length?'Read these once more:':'You got every one.';
+  $('missed').textContent='';
+  miss.forEach(s=>{const l=document.createElement('li'),b=document.createElement('b'),r=document.createElement('span'),e=document.createElement('span');
+    b.lang='ja';b.textContent=s.kana;r.textContent=s.ro;e.textContent=s.en;l.append(b,r,e);$('missed').append(l)});
+  $('retry').hidden=!miss.length;$('retry').onclick=()=>start(HS.shuffle(miss));
+  scrollTo(0,0);$('score').focus({preventScroll:true});
+}
+function setMode(m){
+  mode=m;save('jp-mode',m);$('m-read').setAttribute('aria-pressed',m==='read');$('m-mean').setAttribute('aria-pressed',m==='mean');
+}
+function next(){if(!done)return;if(++i<round.length){show();scrollTo(0,0)}else finish()}
+$('next').onclick=next;$('again').onclick=()=>start(fresh());
+['read','mean'].forEach(m=>$('m-'+m).onclick=()=>{if(m===mode)return;setMode(m);if(!$('quiz').hidden&&!done)show()});
+addEventListener('keydown',e=>{if($('quiz').hidden||e.metaKey||e.ctrlKey||e.altKey)return;if(!done&&/^[1-4]$/.test(e.key))$('opts').children[e.key-1].click();
+  else if(done&&e.key==='Enter'&&e.target.tagName!=='BUTTON')next()});
+addEventListener('resize',fit);
+setMode(mode);start(fresh());
+</script></body></html>
