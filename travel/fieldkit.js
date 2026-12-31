@@ -68,12 +68,12 @@
   }).catch(function(){});
 
   function setT(id,v){var e=mount.querySelector('#'+id);if(e&&v!=null&&!isNaN(v))e.textContent=v}
-  function trail(pic,done,soon){ /* parks card: the trail up the mountain is 64 parks long */
+  function trail(pic,done,soon){ /* parks card: the trail up the mountain is 65 parks long */
     var a=pic&&pic.querySelector('.tr-done'),b=pic&&pic.querySelector('.tr-soon'),f=pic&&pic.querySelector('.tr-flag');if(!a||!b||!f)return;
     a.setAttribute('stroke-dasharray',done+' 100');a.style.setProperty('--n',done);b.setAttribute('stroke-dasharray','0 '+done+' '+soon+' 100');
-    var q=a.getPointAtLength(a.getTotalLength()*done/64);f.setAttribute('transform','translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+')')}
+    var q=a.getPointAtLength(a.getTotalLength()*done/65);f.setAttribute('transform','translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+')')}
   function refresh(){
-    /* 64 parks: visited count and trail progress (booked stretch keeps index's count) */
+    /* 65 parks: visited count and trail progress (booked stretch keeps index's count) */
     get('nationalparks.html').then(function(d){
       var pv=d.querySelectorAll('article.park.visited').length,pbEl=mount.querySelector('#kit-pb'),pb=pbEl?parseInt(pbEl.textContent,10)||0:0,pic=mount.querySelector('#kit-parks');
       if(!pv)return;setT('kit-pv',pv);trail(pic,pv,pb)}).catch(function(){});
