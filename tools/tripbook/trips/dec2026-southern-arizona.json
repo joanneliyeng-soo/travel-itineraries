@@ -15,6 +15,9 @@
   "All times MST"
  ],
  "itinerary": "dec2026-southern-arizona.html",
+ "collected": [
+  "orpi"
+ ],
  "theme": {
   "#1E1D33": "#211A30",
   "#26243F": "#2B2240",
